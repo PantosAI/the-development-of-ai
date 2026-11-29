@@ -54,6 +54,14 @@ h3{margin:0;font-size:18px}
 .warn{margin-top:16px;background:var(--card);border:1.5px solid #DC2626;border-radius:16px;padding:16px 18px}
 .warn h3{margin:0 0 6px;color:#DC2626;font-size:16px}
 .warn p{margin:4px 0;font-size:14px}
+.qa{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.qa h3{margin:0 0 4px;font-size:17px}
+.qa .sub{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.qa ol{margin:6px 0 0;padding-left:20px;font-size:14px}
+.qa li{margin:9px 0}
+.qa li b{display:block;font-size:14.5px}
+.qa .fix{margin-top:12px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
+.qa .fix b{color:var(--teal)}
 .foot{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.7}
 </style>
 </head>
@@ -271,6 +279,18 @@ h3{margin:0;font-size:18px}
     <h3>避坑提醒（视频原话）</h3>
     <p><b>原版 Clash：</b>版本永远冻结在 3 年前，很多人还在跟着网上的破教程去下载这个停止维护的空壳。</p>
     <p><b>Clash for Windows（CFW）：</b>网上所谓的汉化版、优化版，十个里面八个都被恶意注入了挖矿木马或者远控后门，用了等于白送个人信息，还帮别人烧电费。</p>
+  </section>
+
+  <section class="qa">
+    <h3>顺带一问：为什么挂着代理还会暴露真实 IP？</h3>
+    <p class="sub">这部分是视频之外的补充说明（一般知识），不是视频原话。最常见的原因是：那次查 IP 的流量根本没走代理，或者浏览器从别的通道绕过去了。</p>
+    <ol>
+      <li><b>分流规则把测 IP 的网站走了直连（最常见）</b>Clash 这类客户端默认是规则模式，只把匹配规则的流量（一般是国外网站）走代理，其他走直连。如果测 IP 的那个网站被规则判定为直连，请求就是从你的真实 IP 发出去的，看到的当然是真实 IP。这不是代理坏了，是规则就是这么定的。</li>
+      <li><b>WebRTC 泄露</b>浏览器里的 WebRTC 会发 STUN 请求去拿你的真实 IP，有些测 IP 的网站就是靠这个拿到真实地址，哪怕你挂了代理也能看到。</li>
+      <li><b>DNS / UDP（QUIC）绕过</b>DNS 查询没走代理，或者浏览器用的 QUIC（HTTP/3，走 UDP）没走代理，真实 IP 就可能从这些地方露出去。</li>
+      <li><b>TUN 没开，或应用不走系统代理</b>如果没开 TUN 模式，只有走系统代理的流量才进代理；有些应用根本不认系统代理，就直接出去了。另外代理只管 IPv4、IPv6 直连，也会漏。</li>
+    </ol>
+    <p class="fix"><b>快速定位：</b>先把客户端切到全局模式再测一次 IP。如果全局模式下显示的是代理 IP，那就是分流规则的问题；如果还是真实 IP，大概率是 WebRTC 泄露或 TUN 没开。</p>
   </section>
 
   <p class="foot">内容来源：TikTok 视频（@153331287w3）原声转录 + 原画面截图整理。<br>价格、星数均为视频发布时（2026 年）所说的情况，仅供参考。</p>
