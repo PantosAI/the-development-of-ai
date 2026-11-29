@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI 导致的行业消失与新生行业 — 全球视角</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f7;--surface:#fff;--surface2:#eef2ef;--ink:#16211c;--muted:#5a6b62;--line:#d9e2dc;--teal:#0e6b5c;--teal2:#e6f2ee;--amber:#9a5b00;--amberbg:#fff3d6;--red:#9e2b25;--redbg:#fdecea;--blue:#1d4e6b;--radius:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1513;--surface:#18201d;--surface2:#1f2a26;--ink:#e9efec;--muted:#a7b8b0;--line:#2c3a35;--teal:#4ec9b0;--teal2:#17332d;--amber:#f0b95a;--amberbg:#332a14;--red:#ff9a94;--redbg:#3a1e1c;--blue:#7fc4e8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--teal);word-break:break-all}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+.hero{padding:36px 0 10px}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(28px,5.5vw,46px);line-height:1.15;margin:0 0 14px;font-weight:900}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:820px;margin:0}
+.meta{font-size:13px;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+h2{font-family:"Noto Serif SC",serif;font-size:26px;margin:44px 0 6px;line-height:1.3}
+h2 .no{color:var(--teal);font-size:15px;display:block;font-family:"Noto Sans SC";letter-spacing:.08em}
+h3{font-size:18px;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi>b{font-size:26px;display:block;line-height:1.1}.kpi span b{font-size:inherit}
+.kpi span{font-size:13px;color:var(--muted);display:block;margin-top:6px;line-height:1.5}
+.callout{background:var(--teal2);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+.callout strong{color:var(--teal)}
+.warn{background:var(--amberbg);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.tag.red{background:var(--redbg);color:var(--red);border-color:transparent}
+.tag.amber{background:var(--amberbg);color:var(--amber);border-color:transparent}
+.tag.teal{background:var(--teal2);color:var(--teal);border-color:transparent}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-size:13px}
+tr:last-child td{border-bottom:none}
+@media(max-width:760px){table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border-bottom:2px solid var(--line);padding:8px 0}td{border:none;padding:6px 12px}td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--muted)}}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.chart figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.policy{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.policy{grid-template-columns:1fr}}
+.policy article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.policy h3{margin-top:0;display:flex;justify-content:space-between;align-items:center}
+.policy ul{margin:8px 0;padding-left:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs button{min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.panel{display:none}.panel.active{display:block}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin:10px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+.sources{font-size:13px;color:var(--muted)} .sources li{margin:6px 0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 52px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+@media(max-width:600px){.bar-row{grid-template-columns:118px 1fr 44px}}
+.track{height:14px;background:var(--surface2);border-radius:999px;overflow:hidden}.fill{height:100%;background:var(--teal)}.fill.neg{background:#c65a4a}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>AI 正在让哪些工作消失，<br>又真的催生了哪些新行业？</h1>
+<p class="lead">结论先行：2024–2026 年，没有证据表明哪个大行业“整体消失”；真实发生的是标准化初级岗位在全球同步收缩、招聘门槛抬高，同时一批有真实订单、薪资与政策认定的新岗位在多国出现。本文最后给出四条平行路线，四条路线等权重并列。</p>
+<div class="meta">调研截止：2026 年 11 月 · 阅读日期：2026 年 11 月 29 日 · 每条数字标注统计方与口径，无法核实的标 <span class="tag amber">未核实</span></div>
+<div class="kpis">
+<div class="kpi"><b>1.7 亿 / 9200 万</b><span>WEF《未来就业报告 2025》预测 2025–2030 全球创造 / 取代岗位，净增 7800 万，22% 岗位结构性变革。是雇主调查<b>预测</b>，不是已发生事实。调查 1000+ 雇主、55 个经济体。</span></div>
+<div class="kpi"><b>40% · 60% · 26%</b><span>IMF（2024）：全球约 40% 岗位暴露于 AI；发达经济体约 60%，新兴市场约 40%，低收入国家约 26%。“暴露”≠消失，约一半暴露岗位可能受益于互补。</span></div>
+<div class="kpi"><b>−13%</b><span>斯坦福 ADP 研究（美国，2021.1–2025.7）：22–25 岁在 AI 高暴露职业中就业相对低暴露同龄群体下降 13%，主机制是<b>少招人</b>，不是大规模解雇。</span></div>
+<div class="kpi"><b>+100% vs −10~30%</b><span>中国 300 城市监测（劳科院，2025 年 1–8 月）：AI 相关岗位需求同比 &gt;100%；销售/行政/财务/法务需求同比下降 10%–30%。是中国一地证据，与欧美数据并列看。</span></div>
+</div>
+<div class="callout"><strong>判断方法：</strong>本文区分三件事——① 岗位数量减少（有招聘/在岗数据） ② 任务被自动化（初筛、录入、检索等环节） ③ 行业消失（需求、机构、职业身份基本不复存在）。12 个受冲击领域中，<strong>没有一个达到③</strong>。把①写成③，是目前多数自媒体标题的主要夸大方式。</div>
+</header>
+
+<section>
+<h2><span class="no">01 · GLOBAL CHART</span>全球增减图：涨得最快与跌得最快的岗位</h2>
+<p class="sub">WEF 2025 按百分比口径（2025–2030 雇主预期）。按绝对量看，增长最大的是农工、配送司机、软件开发、建筑、护理与教师；减少量最大的是收银/票务、行政助理。</p>
+<figure class="chart">
+<div id="chart"></div>
+<figcaption>数据：WEF《未来就业报告 2025》图 2.2，经 Euronews 等转述的百分比：大数据专家 +113%、金融科技工程师 +93%、AI/机器学习专家 +82%、软件开发 +57%、安全管理 +53%；邮政文员 −34%、银行柜员 −31%、数据录入 −26%、收银/票务 −20%、行政助理 −20%。来源：<a href="https://totalveteran.com/journal/wef-2030-jobs-forecast" target="_blank" rel="noopener noreferrer">totalveteran.com/journal/wef-2030-jobs-forecast</a> · WEF 转述 <a href="https://www.b20globalinstitute.org/future_of_jobs_report_2025" target="_blank" rel="noopener noreferrer">b20globalinstitute.org</a></figcaption>
+</figure>
+</section>
+
+<section>
+<h2><span class="no">02 · DISPLACEMENT</span>正在被压缩的 12 个领域 — 全球与中国证据并列</h2>
+<p class="sub">同一现象在不同国家的速度与原因不同：美国先砍初级白领入口，印度先压 IT 外包入门岗，日本因缺人反而把 AI 当补人工具，中国则叠加政策因素（如 K12）。</p>
+
+<div class="card"><h3>1. 客服与呼叫中心 <span class="tag red">岗位减少 · 证据最硬</span></h3><p><b>全球：</b>瑞典 Klarna 2024-02-27 官方披露 AI 助手 1 个月处理 230 万次对话、占聊天 2/3，相当于 700 名全职客服的<b>等效工作量</b>（不是裁 700 人），处理时长 11 分钟→&lt;2 分钟；2025 年 Klarna 又称要重新重视人工、做小规模人工试点。美国 Salesforce CEO 2025 年 9 月称客服约 9000→5000 人、AI 处理约 50% 对话，公司补充称数百人转岗至专业服务/销售，成本自 2025 年初降 17%——含转岗与自然减员，不等于解雇 4000 人。印度约 400 万、菲律宾约 150 万呼叫中心就业暴露度高，是全球外包客服的集中地。</p><p><b>中国：</b>ILO 2026 年中国企业研究转述：一家保险公司客服 300 人规模不变，AI 使日处理量 6000→15000 件——机制是“同等人力处理更多量 → 新增招聘必要性下降”。复杂投诉、纠纷、监管场景仍需人工。</p><p class="small">来源：<a href="https://blog.pragmaticengineer.com/klarnas-ai-chatbot/" target="_blank" rel="noopener noreferrer">Klarna 披露转述</a> · <a href="https://www.ciodive.com/news/salesforce-future-customer-service-people-ai/759542/" target="_blank" rel="noopener noreferrer">CIO Dive / Salesforce</a> · <a href="https://finance.sina.cn/stock/jdts/2026-10-29/detail-iniwwifc5368510.d.html" target="_blank" rel="noopener noreferrer">ILO 中国研究转述（新浪）</a></p></div>
+
+<div class="card"><h3>2. 翻译 <span class="tag red">通用量价齐跌</span></h3><p><b>全球：</b>英国作家协会 2024 调查 787 人：36% 译者称因生成式 AI 失去工作，43% 收入下降。英国特许语言学家协会 2024-12 调查：近半数自由译者工作量显著下降、另 21% 小幅下降，合计 &gt;70%；剩余工作多为机器翻译译后编辑（MTPE），报酬约为全译的 50%–60%。牛津研究（美国 695 个地方劳动力市场，2010–2023）：机器翻译扩散使译者岗位比原增长路径少约 2.8 万个。</p><p><b>中国：</b>分岗位官方招聘降幅 <span class="tag amber">未核实</span>，不宜把英美调查直接套用。法律、医学、文学、认证翻译与同传未见消失证据。</p><p class="small">来源：<a href="https://www.savethecreators.org/creators/translation-localization" target="_blank" rel="noopener noreferrer">Save the Creators 汇总</a> · <a href="https://lingoservice.com/blog/will-ai-replace-translators" target="_blank" rel="noopener noreferrer">LingoService 转述牛津研究</a></p></div>
+
+<div class="card"><h3>3. 基础文案与平面设计 <span class="tag red">执行层收缩</span></h3><p><b>全球：</b>WEF 2025 将平面设计师列入下降较快职业。模板化海报、批量文案、修图等执行工作被压缩最明显；品牌策略、UX/UI、创意总监等需判断与客户沟通的岗位未见消失证据。美国 BLS “文案/设计/翻译下降 23%/17%/31%”说法仅见中文自媒体转述、无 BLS 原文，标 <span class="tag amber">未核实</span>，不作定论。</p><p><b>中国：</b>分行业招聘量变化 <span class="tag amber">未核实</span>。</p></div>
+
+<div class="card"><h3>4. 数据录入与基础财会 <span class="tag red">基础核算收缩</span></h3><p><b>全球：</b>WEF 将数据录入员、会计/审计列入下降最快；澳洲会计师公会 2025 调查转述：32% 企业过去 12 个月减少初级财会招聘，同时 18% 扩招具 AI 素养的财务人才——是结构替换，不是行业消失。</p><p><b>中国：</b>300 城市监测财务需求同比 −10%~30%；麦可思 2025 报告转述 2024 届毕业生从事财务/审计/税务/统计类占比本科 7.2%、高职 6.3%；复旦等《2025 中国财务人员 AI 应用蓝皮书》称 84% 受访企业已在财务中用 AI 工具。需求转向管理会计、风控、业财融合。</p><p class="small">来源：<a href="https://finance.sina.com.cn/jjxw/2025-11-25/doc-infyqunh3132827.shtml" target="_blank" rel="noopener noreferrer">新浪财经转述</a> · <a href="https://www.163.com/dy/article/KU99H7OU05218435.html" target="_blank" rel="noopener noreferrer">网易转述麦可思</a></p></div>
+
+<div class="card"><h3>5. 电话销售 / 电销 <span class="tag red">批量外呼收缩</span></h3><p><b>全球：</b>WEF 将电话销售员（telemarketers）列入下降榜；语音 Agent 已能做自由对话、知识库问答、意向判断、预约与 CRM 记录（Salesforce Agentforce 等厂商自述）。</p><p><b>中国：</b>销售岗位整体需求 −10%~30%（含全部销售，不等于电销单独降幅）；全国电销裁员总量 <span class="tag amber">未核实</span>。金融、保险、医疗、教育等强监管、高信任销售未见消失证据。</p></div>
+
+<div class="card"><h3>6. 内容审核 <span class="tag amber">证据不足</span></h3><p>全球平台的 AI 图文/视频初筛已大规模应用可以确认，但中国及全球审核员总人数、裁员公告、招聘量变化的权威统计本轮均未找到，相关“取代 X%”说法 <span class="tag amber">未核实</span>。人工复核、涉政涉法与高风险判断、申诉处理仍需人工，且受生成内容标识等合规要求牵引（见政策部分）。</p></div>
+
+<div class="card"><h3>7. 初级程序员 <span class="tag red">入口收窄 · 全球同步</span></h3><p><b>美国：</b>斯坦福 ADP：22–25 岁软件开发就业截至 2025-07 比 2022 年底峰值低近 20%。</p><p><b>印度：</b>ICRIER 调查 651 家 IT 企业转述：55% 报告入门级就业下降、35% 上升，高级岗大体稳定——印度 IT 外包模式的入门层最先受压。</p><p><b>中国（反向分化）：</b>智联 2025 前三季度全平台前端 +39%、测试 +36%、运维 +11%、AI 工程师 +13%——“程序员整体”未同步萎缩，分化在经验层级。SignalFire “应届生在大科技公司招聘占比仅 7%”为单一机构报告，原文 <span class="tag amber">未核实</span>。</p><p class="small">来源：<a href="https://www.theregister.com/software/2025/08/26/ai-robs-jobs-from-recent-college-grads-no-wage-compression/956799" target="_blank" rel="noopener noreferrer">The Register 转述斯坦福研究</a> · <a href="https://striveedgeias.in/indias-ai-gap-early-it-advantage-is-not-enough/" target="_blank" rel="noopener noreferrer">印度 IT 调查转述</a> · <a href="https://www.163.com/dy/article/KCVCC9A30519C6T9.html" target="_blank" rel="noopener noreferrer">智联报告转述</a></p></div>
+
+<div class="card"><h3>8. 医学影像与病理初筛 <span class="tag teal">任务被辅助 · 医生岗未减</span></h3><p><b>中国取证最硬：</b>JMIR 回顾（截至 2025-06-30）：中国批准 154 款 AI 医疗器械，2020 年 9 款→2024 年 45 款，79.9% 为三类器械，放射科占 68.8%。另一口径 122 款影像辅助诊断软件获 NMPA 证，两口径范围不同不可混用。国家药监局披露截至 2025-10 已批超 110 款深度学习三类独立软件。</p><p><b>全球：</b>变化是“日读片量上升、阴性初筛前置、医生做复杂判断与签字担责”，放射/病理医生岗位减少无证据。AI 定位为辅助，最终责任在执业医师——中、美、欧皆然。</p><p class="small">来源：<a href="https://medinform.jmir.org/2026/1/e85538" target="_blank" rel="noopener noreferrer">JMIR Medical Informatics</a></p></div>
+
+<div class="card"><h3>9. 网约车 / 货运司机（自动驾驶） <span class="tag amber">分层分流刚开始</span></h3><p><b>中国：</b>百度萝卜快跑 2025 Q1 全无人订单 320 万单、累计超 2300 万单、28 城（媒体汇总财报）；文远、小马车队均千辆级。全国司机总数因此减少多少 <span class="tag amber">未核实</span>。武汉 2025-03-31 系统故障后区域暂停、深圳称严格控制投放并推动转岗，说明牌照与就业政策决定速度。</p><p><b>全球对照：</b>日本恰恰相反——Recruit Works Institute 预测 2040 年缺工 1100 万，AI/自动驾驶被当作补缺工具；美国 Robotaxi 亦从机场、园区、固定干线等标准化场景先分流。夜间/园区/干线先被分流，市区复杂场景仍需人。</p><p class="small">来源：<a href="https://news.qq.com/rain/a/20261114A07YQ800" target="_blank" rel="noopener noreferrer">腾讯新闻汇总</a> · <a href="https://www.orfonline.org/expert-speak/japan-s-ai-pivot-navigating-labour-scarcity-in-an-ageing-society" target="_blank" rel="noopener noreferrer">ORF 日本分析</a></p></div>
+
+<div class="card"><h3>10. 零售收银与银行柜员 <span class="tag red">长期优化</span></h3><p><b>全球：</b>WEF 预测银行柜员 −31%、收银员 −20%（2025–2030 雇主预期）。</p><p><b>中国：</b>媒体梳理 34 家可比银行 2024 年报：合计增员不到 7000 人为近年最低，新增集中在营销与信息科技，柜员持续优化；工商银行整体减员超 8300 人。2025 年报梳理称六大行专科及以下员工合计减少超 3.8 万（含退休因素）。减员含转岗、退休、派遣结构变化，不能全归因于 AI。</p></div>
+
+<div class="card"><h3>11. 法律检索与尽调助理 <span class="tag red">助理任务压缩</span></h3><p><b>全球：</b>英国 A&amp;O 2023 年接入 Harvey，约 3500 名律师试用期提约 4 万个问题，输出须律师审阅。斯坦福测试两款商用法律检索 AI 错误率 17%–33%（转述，原文 <span class="tag amber">未核实</span>）；2023 年美国律师提交 ChatGPT 编造的 6 个案例被罚 5000 美元。</p><p><b>中国：</b>最高法法发〔2022〕33 号明确“AI 不得代替法官裁判”；300 城市法务需求 −10%~30%（未单列尽调助理）。判断、谈判、庭审、担责仍需人。</p></div>
+
+<div class="card"><h3>12. K12 教辅 <span class="tag amber">主因是政策，不是 AI</span></h3><p><b>中国特例，必须分清因果：</b>收缩主因是 2021 年“双减”，不是生成式 AI。新东方 2025 财年营收 56.61 亿美元已超双减前，好未来 30.09 亿美元扭亏、学习机等 AI 硬件贡献近三成——行业转型而非消失。AI 是第二波重构：压缩标准化讲授与批改，需求转向高中个性化、素质教育、AI 学习硬件与 ToB 智慧教育。把 K12 收缩全归因于 AI 是错误的。其他国家无“双减”式政策，AI 辅导更多是增量市场，不可类比。</p><p class="small">来源：<a href="https://www.tmtpost.com/8089546.html" target="_blank" rel="noopener noreferrer">钛媒体财报梳理</a></p></div>
+
+<h3>小结表</h3>
+<table><thead><tr><th>领域</th><th>判断</th><th>最硬证据</th></tr></thead><tbody>
+<tr><td data-label="领域">客服</td><td data-label="判断">初级岗位减少</td><td data-label="证据">企业官方披露（瑞典/美国）</td></tr>
+<tr><td data-label="领域">翻译</td><td data-label="判断">通用岗位减少</td><td data-label="证据">英国行业协会调查</td></tr>
+<tr><td data-label="领域">文案/设计</td><td data-label="判断">执行层减少</td><td data-label="证据">WEF 预测，量化弱</td></tr>
+<tr><td data-label="领域">录入/财会</td><td data-label="判断">基础核算减少</td><td data-label="证据">中澳招聘监测 + WEF</td></tr>
+<tr><td data-label="领域">初级程序员</td><td data-label="判断">入口收窄</td><td data-label="证据">美印薪资/企业调查</td></tr>
+<tr><td data-label="领域">医学影像</td><td data-label="判断">任务辅助，医生未减</td><td data-label="证据">NMPA 取证统计</td></tr>
+<tr><td data-label="领域">司机</td><td data-label="判断">分层分流中</td><td data-label="证据">运营订单 + 牌照政策</td></tr>
+<tr><td data-label="领域">柜员/收银</td><td data-label="判断">持续优化</td><td data-label="证据">年报梳理 + WEF</td></tr>
+<tr><td data-label="领域">法律助理</td><td data-label="判断">助理任务压缩</td><td data-label="证据">司法政策 + 律所披露</td></tr>
+<tr><td data-label="领域">K12</td><td data-label="判断">政策主导 + AI 重构</td><td data-label="证据">政策文件 + 上市财报</td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2><span class="no">03 · NEW INDUSTRIES</span>真的催生了：有招聘、薪资、订单或政策认定的新行业</h2>
+<p class="sub">收录标准：只有概念、融资故事或培训广告的不算真催生，单列在炒作甄别表中。薪资必须看统计方——同一岗位中美口径差 5–10 倍很正常，因为统计的是不同市场。</p>
+<table><thead><tr><th>新职业 / 领域</th><th>真实需求证据（全球 + 中国）</th><th>门槛</th><th>薪资参考（注明统计方）</th></tr></thead><tbody>
+<tr><td data-label="职业"><b>AI 训练 / 数据标注 / 评测</b></td><td data-label="证据">中国：人社部 2020 年新职业 + 2021 国家标准；国家数据局 7 大基地从业 5.8 万人、标注 17282 TB、产值超 83 亿元（截至 2025-03）。全球：Scale AI、Appen、Surge AI 大量招垂直专家训练师（医疗/法律/代码）。智联：该岗招聘 +29%。</td><td data-label="门槛">底层曾中专可入，现大模型岗普遍本科+；高级需行业知识 + 评测/对齐/红队能力。底层正被自动标注挤压。</td><td data-label="薪资">中国 6479 元/月（智联 2025 前三季度，三大 AI 岗最低；北京 9063 元）。美国专家训练师时薪 $20–100+（平台转述）。</td></tr>
+<tr><td data-label="职业"><b>AI 产品经理</b></td><td data-label="证据">中国智联 +178%（AI 行业口径；全平台 +144%）。全球 LinkedIn 转述需求同比大涨，属增长最快相邻岗之一。</td><td data-label="门槛">本科 + 3–5 年经验为主，须懂评测与模型边界</td><td data-label="薪资">中国 19459 元/月，杭州 28659 元（智联）。美国大厂中位 $140k–180k（LinkedIn 转述）。</td></tr>
+<tr><td data-label="职业"><b>AI Agent 落地 / 运维工程师</b></td><td data-label="证据">猎聘在招 JD 要求 2 年+ LLM/Agent 落地、LangGraph/Dify/AutoGen、RAG、Function Calling、异常兜底并承担上线运维；中国 2026-09 第八批新工种“智能体开发员”。全球 MLOps/AI Ops 岗位同步增长。</td><td data-label="门槛">本科 + Python/RAG/工具调用/权限安全/业务流程。纯会搭聊天机器人不够。</td><td data-label="薪资">中国 AI 工程师 21439 元/月（智联）；合肥 Agent 示例 12–16k/月（单个汇总）。美国 LLM 应用开发中位约 $152k（14k 岗位样本转述，口径弱）。</td></tr>
+<tr><td data-label="职业"><b>具身智能 / 人形机器人应用</b></td><td data-label="证据">中国信通院：2025 融资超 400 亿元、企业 350+ 家、已建 27 家数据采集场；第八批新职业“具身智能机器人应用技术员”，北京人形机器人创新中心已有上百名从业者。日本制造业与护理机器人需求由缺工驱动。</td><td data-label="门槛">极高：多模态 + 强化学习 + 控制，或工艺 + 安全 + 现场调试</td><td data-label="薪资">猎头称溢价 30%–40%、缺口 50–80 万、博士起薪 60–80 万/年——单一猎头估算 <span class="tag amber">未核实</span></td></tr>
+<tr><td data-label="职业"><b>大模型 Infra / 智算运维</b></td><td data-label="证据">中国信通院：AI 核心产业 2024 超 9000 亿元、2025 有望超 1.2 万亿。美国 AI 行动计划把数据中心审批与电工/HVAC 列为高需求。稀缺的是液冷、InfiniBand、万卡集群岗，基础运维供给充足。</td><td data-label="门槛">GPU 集群 / RDMA / 液冷 / PUE 复合能力，传统机房经验不能平移</td><td data-label="薪资">无统一统计 <span class="tag amber">未核实</span>；“零基础遍地招”是炒作</td></tr>
+<tr><td data-label="职业"><b>AI 医疗（影像 / 手术机器人）</b></td><td data-label="证据">中国 NMPA 154 款 AIMD。全球：直观医疗 2025 营收 100.6 亿美元 +21%、da Vinci 约 315 万例；国产微创 5.51 亿元 +114%、精锋 4.56 亿元 +185%、天智航 2.83 亿元 +58%（仍亏或刚盈利）。反面：2025 骨科机器人全年仅售 168 台、80+ 产品争夺，多数长尾企业公立医院中标为 0。</td><td data-label="门槛">医 + 工 + 监管复合；注册、临床、数据合规缺一不可</td><td data-label="薪资">无统一统计，须看企业取证与装机/手术量，不看融资新闻</td></tr>
+<tr><td data-label="职业"><b>AI 合规与安全</b></td><td data-label="证据">监管真实创造工作：欧盟 AI 法案、中国生成式 AI 办法与标识办法、韩国 AI 基本法均产生评估/备案/标识/审计需求。但独立岗位全国/全球总量 <span class="tag amber">未核实</span>，多内嵌于法务/风控/安全/算法团队。</td><td data-label="门槛">原有法务/安全/质检 + AI 合规能力</td><td data-label="薪资">无权威统计；“独立蓝海大规模招人” <span class="tag amber">未核实</span></td></tr>
+<tr><td data-label="职业"><b>AI 内容（短剧 / 数字人）</b></td><td data-label="证据">中国：中研普华 2025 AI 动画微短剧 189.8 亿元 +276%；DataEye 口径 AI 漫剧 168 亿元——口径不同不可比。IDC：2024 中国 AI 数字人约 41.2 亿元 +85.3%。</td><td data-label="门槛">工具门槛低，可变现门槛高：剧本/IP、投流（约占成本 70%）、分发、合规决定生死</td><td data-label="薪资">高度分化：DataEye-ADX 转引估算 2026 上半年抖音新增 AI 剧 22.19 万部，破亿仅 1055 部（0.48%），以 5000 万播放为盈亏线达标仅 1.3%，即 <b>98.7% 半年无法回本</b></td></tr>
+<tr><td data-label="职业"><b>AI 讲师 / 教育</b></td><td data-label="证据">智联经新华网：2025 春节后一月 AI 讲师招聘 +112.4%。全球高校 AI 通识、企业内训同步扩张。</td><td data-label="门槛">高校多要求硕士+；市场化看实战作品</td><td data-label="薪资">15792 元/月（智联，短期窗口）；课时费 80–260 元为单个机构 JD，非行业标准</td></tr>
+<tr><td data-label="职业"><b>自动驾驶安全员 / 远程接管</b></td><td data-label="证据">Robotaxi、干线卡车、港区无人集卡均有招聘，岗位真实存在</td><td data-label="门槛">C1 + 3 年驾龄 + 无重大事故；远程岗需多屏处理与夜班</td><td data-label="薪资">无锡 8–15k、远程 10–18k、茂名 6–12k——地方招聘汇总 <span class="tag amber">未核实</span>。过渡性强，天花板低，不宜作 10 年主业</td></tr>
+<tr><td data-label="职业"><b>算力 + 能源配套</b></td><td data-label="证据">CNNIC 报告转述：截至 2026 上半年智能算力 2185 EFLOPS +177%。中美欧均卡在电力、液冷、电网接入。</td><td data-label="门槛">电气/暖通/液冷/储能 × 算力调度交叉</td><td data-label="薪资">增量在复合岗，非泛“数据中心运维”；电力缺口 GW 数 <span class="tag amber">未核实</span></td></tr>
+</tbody></table>
+
+<div class="warn"><b>提示词工程师 — 单独说清：作为独立岗位已明显降温，不是新风口。</b>中工网 2025-05-14 调查：Indeed 搜索量从 2023-04 峰值每百万次 144 次回落至 20–30 次（降 &gt;80%）；智联/BOSS 2025 岗位较 2023 锐减约 70%。残存高薪岗 70% 集中在医疗、政务、金融等垂直领域，要求 1–3 年行业经验 + 编程（猎聘转述）。能力没消失——它沉为各岗位标配（提示词 → 上下文工程 → Agent 驾驭），但不要以它为唯一职业目标。美国市场同理：该头衔多并入 AI 工程/产品岗。</div>
+
+<h3>概念炒作甄别表</h3>
+<table><thead><tr><th>说法</th><th>判定</th><th>依据</th></tr></thead><tbody>
+<tr><td data-label="说法">提示词工程师是百万年薪新贵</td><td data-label="判定"><span class="tag red">炒作/过时</span></td><td data-label="依据">岗位 −70%、搜索 −80%（见上）</td></tr>
+<tr><td data-label="说法">底层标注低门槛高薪、缺口 4000 万</td><td data-label="判定"><span class="tag red">夸大</span></td><td data-label="依据">平均 6479 元/月（智联）；“4000 万”为培训机构宣传嫁接</td></tr>
+<tr><td data-label="说法">人形机器人运维遍地招、零基础可入</td><td data-label="判定"><span class="tag amber">概念超前</span></td><td data-label="依据">岗位在研发与数据采集侧，量产未到</td></tr>
+<tr><td data-label="说法">AI 短剧/数字人人人赚钱</td><td data-label="判定"><span class="tag red">炒作</span></td><td data-label="依据">98.7% 项目半年无法回本（转引估算）</td></tr>
+<tr><td data-label="说法">MCP/Skills 开发者已成独立大规模职业</td><td data-label="判定"><span class="tag amber">未核实</span></td><td data-label="依据">腾讯 SkillHub 逾 28000 个 Skill 真实，但开发者收入与岗位总量无权威统计</td></tr>
+<tr><td data-label="说法">“AI 替代 2.2 亿中国岗位”=2.2 亿人失业</td><td data-label="判定"><span class="tag red">误读预测</span></td><td data-label="依据">麦肯锡口径为“岗位被重塑、约半数工时可自动化”，且该数字为媒体转述，原文 <span class="tag amber">未核实</span></td></tr>
+</tbody></table>
+</section>
+
+<section>
+<h2><span class="no">04 · POLICY — SIX ECONOMIES IN PARALLEL</span>政策加持：六大经济体同等篇幅并列</h2>
+<p class="sub">路线分野很清楚：美国放松管制促基建、欧盟风险分级强合规、中国产业动员 + 新职业认定、日本促进优先补缺工、韩国做全球第二部综合法、印度以国家任务补算力。政策给出方向和补贴工具，但政策 ≠ 岗位。</p>
+<div class="policy">
+<article><h3>中国 <span class="tag">产业动员型</span></h3><p><b>总纲：</b>国务院《关于深入实施“人工智能+”行动的意见》国发〔2025〕11 号（2025-08-21）：6 大行动 + 8 项支撑；目标 2027 年智能终端/智能体普及率 &gt;70%、2030 年 &gt;90%。</p><ul><li><b>专项：</b>“AI+医疗卫生”五部门意见（2025-11-04）：2027 年形成专病垂直大模型与中试基地，2030 年基层智能辅助基本全覆盖；“AI+制造”八部门意见（2026-01-07，转引，未直接核对工信部原文）；“AI+教育”五部门计划（2026-04，转引）；数据标注四部门意见：2027 年规模年均复合 &gt;20%。</li><li><b>新职业：</b>2020 人工智能训练师；2024 生成式 AI 系统应用员；2025 增设系统测试员、AI 动画制作员等（近年 17 个新职业与 AI 直接相关）；2026-09-09 第八批：具身智能机器人应用技术员 + “智能体开发员”工种。</li><li><b>就业缓冲：</b>国办发〔2026〕29 号（2026-10-23）就业友好型意见：稳慎把握 AI 在劳动密集型行业的应用范围、力度、节奏，建立就业风险评估与失业缓冲期。</li><li><b>监管底座：</b>《生成式 AI 服务管理暂行办法》（2023-08-15 施行）、《生成合成内容标识办法》（2025-09-01 施行，显式+隐式双轨）。</li><li><b>补贴：</b>算力券/训力券/模型券多地标配，但比例上限差异极大且多只对企业：北京最高补 50%/上限 3000 万元、深圳训力券最高 60%/年上限 1000 万元、上海租算力最高补 30%（均为媒体汇总转述，未逐项核对原文）。个人须先注册企业主体才能申领，不是个人现金补贴。</li></ul><p class="small">原文：<a href="https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html" target="_blank" rel="noopener noreferrer">gov.cn 国发〔2025〕11 号</a></p></article>
+
+<article><h3>美国 <span class="tag">去监管 + 基建 + 出口型</span></h3><p><b>转向：</b>拜登 EO 14110（2023-10-30，要求前沿模型安全测试、设 AI 安全研究所）于 2025-01-20 被撤销；特朗普 EO 14179（2025-01-23）转向“消除领导力障碍”。</p><ul><li><b>行动计划：</b>《赢得 AI 竞赛：美国 AI 行动计划》（2025-07-23）：90+ 项联邦行动，三支柱——加速创新、建设 AI 基础设施、引领国际外交与安全；含加快数据中心审批、培养电工/HVAC 等高需求职业、出口全栈美国 AI。</li><li><b>就业含义：</b>联邦层面无统一综合 AI 法、未直接对雇主设 AI 就业强制义务；机会集中在基建（数据中心、能源、芯片）、国防与企业落地，州法拼图（如科罗拉多 AI 法）逐项适用 <span class="tag amber">未核实</span>。</li><li><b>对个人：</b>全球远程与美元薪资池的源头市场，AI 工程师/产品岗薪资显著高于其他市场（见第 03 节），但竞争与签证/合规门槛也最高。</li></ul><p class="small">来源：<a href="https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/" target="_blank" rel="noopener noreferrer">whitehouse.gov AI 行动计划</a></p></article>
+
+<article><h3>欧盟 <span class="tag">风险分级强合规型</span></h3><p><b>总纲：</b>条例 (EU) 2024/1689《人工智能法案》，2024-08-01 生效，分阶段适用，四级风险（不可接受/高/有限/最小）+ 通用 AI 单独规制。</p><ul><li><b>时间线（经 2026 修订后）：</b>2025-02-02 禁止性做法与 AI 素养义务生效；2025-08-02 通用 AI 义务生效；透明度义务 2026-08-02；高风险义务经《数字综合法案》延期至 <b>2027-12-02（附件 III）/ 2028-08-02（附件 I 嵌入式产品）</b>——延期为 2026 年二手法律解读，须以 EUR-Lex 合并文本为准。</li><li><b>就业含义：</b>招聘、绩效、解雇等场景的 AI 多属高风险，直接创造合规、审计、人工监督岗位；同时抬高在欧部署成本。罚则最高全球营业额 7% 或 3500 万欧元（口径细节 <span class="tag amber">未核实</span>合并文本）。</li><li><b>对个人：</b>“法务/安全/质检 + AI 合规”是欧洲最确定的增量技能组合。</li></ul><p class="small">来源：<a href="https://www.i-scoop.eu/eu-ai-act-timeline-digital-omnibus/" target="_blank" rel="noopener noreferrer">i-Scoop 欧盟时间线（2026 修订）</a> · <a href="https://connectontech.bakermckenzie.com/eu-ai-act-published-dates-for-action/" target="_blank" rel="noopener noreferrer">Baker McKenzie</a></p></article>
+
+<article><h3>日本 <span class="tag">促进优先 · 补缺工型</span></h3><p><b>总纲：</b>《AI 相关技术研发与利用促进法》（AI Promotion Act）2025-05-28 国会通过、2025-09-01 全面施行；内阁 2025-12-23 通过首个《人工智能基本计划》。</p><ul><li><b>风格：</b>主要经济体中最宽松——软法框架，无罚款、无禁令、无强制义务，靠指引与声誉约束；政府可对恶性事件开展情况调查（2026-01 首次用于 AI 深伪色情内容审查）。</li><li><b>驱动力是缺人，不是抢人：</b>65 岁以上约占人口 30%，工作年龄人口较 1995 峰值已降 16%；Recruit Works Institute 预测 2040 年缺工 1100 万（运输、建筑、制造、护理、医疗）。瑞穗称 AI 将在十年内吸收约 5000 个行政岗位等效工作，员工转岗至销售与客户岗而非解雇。</li><li><b>缺口：</b>预计 2030 年 AI 专业人才缺口最高 12.4 万人；强项在制造 AI、机器人、护理机器人与 Society 5.0 场景。</li></ul><p class="small">来源：<a href="https://www.orfonline.org/expert-speak/japan-s-ai-pivot-navigating-labour-scarcity-in-an-ageing-society" target="_blank" rel="noopener noreferrer">ORF 日本 AI 转向分析</a> · <a href="https://mailmate.jp/blog/japan-ai-regulation-news" target="_blank" rel="noopener noreferrer">MailMate 日本 AI 规制解读</a></p></article>
+
+<article><h3>韩国 <span class="tag">全球第二部综合法</span></h3><p><b>总纲：</b>《人工智能发展与信任基础建立基本法》（AI Basic Act）2024-12 国会通过，<b>2026-01-22 生效</b>，为继欧盟之后全球第二个综合 AI 规制 regime，目标“AI G3”。</p><ul><li><b>治理：</b>设总统直属国家 AI 战略委员会为控制塔，各机构设首席 AI 官（CAIO）。</li><li><b>义务：</b>按生成式 AI / 高影响 AI（医疗、能源、交通、招聘、生物识别等）/ 高性能 AI（训练算力 ≥10²⁶ FLOPs）分层：透明告知、生成内容标识、安全与影响评估努力义务；域外适用，无韩办公室的大型境外業者须指定本地代理。</li><li><b>执行：</b>至少 1 年宽限期 + AI Basic Act 支援台答疑；罚金上限 3000 万韩元（约 2.1 万美元），可责令停服。</li><li><b>对个人：</b>韩企与在韩外企的合规、本地化、AI 产品岗需求由该法直接催生。</li></ul><p class="small">来源：<a href="https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mld=4&mPid=2&nttSeqNo=1214&sCode=eng" target="_blank" rel="noopener noreferrer">韩国 MSIT 官方通告</a> · <a href="https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways" target="_blank" rel="noopener noreferrer">Cooley 解读</a></p></article>
+
+<article><h3>印度 <span class="tag">国家任务补算类型</span></h3><p><b>总纲：</b>IndiaAI Mission 2024-03 内阁批准，五年拨款 10371.92 千万卢比（约 12 亿美元），建共享算力、数据集、基础模型与技能体系；共享 GPU 已扩至 45000+ 张、以补贴价供初创与研究者（转述口径）。</p><ul><li><b>体量与落差：</b>NITI Aayog 估计 AI 到 2035 年可为印度 GDP 增加 5000–6000 亿美元（预测）；但印度研发支出仅约占 GDP 0.84%，远低于中美，Mission 预算与头部模型公司年训练成本量级差距大。</li><li><b>就业冲击点：</b>印度是全球 IT 外包与客服后台中心，入门层最先承压（见第 02 节 ICRIER 55% 企业入门岗下降）；高级岗与全球能力中心（GCC）的 AI 岗反而扩张。</li><li><b>对个人：</b>印度案例说明“英语 + 远程交付 + 垂直专家训练师”已是全球化分工——中国求职者面对的竞争者与客户同样是全球的。</li></ul><p class="small">来源：<a href="https://maargxupsc.com/study-material/indian-economy/jobs-and-careers-in-the-ai-era-2026-macro-economic-transition-labour-market-disruption-ai-ready-workforce-global-leadership-and-way-forward/" target="_blank" rel="noopener noreferrer">IndiaAI Mission 综述</a> · <a href="https://government.economictimes.indiatimes.com/news/digital-india/meity-gets-52-boost-in-union-budget-outlay-at-21936-crore-thrust-on-chips-ai-pli-scheme/112268420?ag=leaderspeak_listing&utm_source=leaderspeak_listing&utm_medium=leaderSpeakListing" target="_blank" rel="noopener noreferrer">Economic Times / MeitY 访谈</a></p></article>
+</div>
+<p class="small" style="margin-top:10px">另：中国“十五五”规划建议（2025-10-23 四中全会通过）提出前瞻布局具身智能、脑机接口、6G 等未来产业与全国一体化算力网——这是“规划建议”，纲要全文表述 <span class="tag amber">未核实</span>，勿与已通过纲要混用。来源：<a href="https://www.mee.gov.cn/zcwj/zyygwj/202510/t20251030_1131008.shtml" target="_blank" rel="noopener noreferrer">生态环境部转载建议全文</a></p>
+</section>
+
+<section>
+<h2><span class="no">05 · YOUR ROUTES — GLOBAL</span>我以后能干啥：四条平行路线</h2>
+<p class="sub">四条路线面向全球机会：远程工作、全球平台、出海与跨国市场都在可选范围内。共同底盘先建：① 保住可迁移硬凭证（已有专业学位与职业资格、英语读写、Python 与数据基础、可公开核查的作品集） ② 3 个真实小项目 &gt; 10 张证书，每个项目留问题、工具、效果指标、复盘与合规说明 ③ 合规红线前置（不提供个体化医疗、法律、金融建议，AI 内容按所在地规则标识、客户数据不上传公开模型、合同写清责任与数据归属）。</p>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="a">A · 专业纵深路线</button>
+<button role="tab" aria-selected="false" data-t="b">B · AI 技术与运维</button>
+<button role="tab" aria-selected="false" data-t="c">C · 内容与知识 IP</button>
+<button role="tab" aria-selected="false" data-t="d">D · 跨界复合</button>
+</div>
+
+<div class="panel active" id="p-a">
+<div class="card"><h3>路线 A：专业纵深 + AI 复合 — 在一个已有专业里做深</h3>
+<p>做法是先选定一个已有专业或长期积累的领域，再叠加 AI 能力，而不是从零转行。可选的行业赛道示例（四选一深耕，地位平行，按已有积累、付费需求与个人兴趣选一）：① 医疗健康（机构信息化、健康数据治理、AI 产品评测与落地验收、临床应用支持等） ② 法律（检索与尽调辅助、合规审查、合同智能化） ③ 金融（报表分析、风控建模、投研辅助） ④ 教育（智能辅导、课程研发、学习数据分析）。</p>
+<p><b>合规边界（全球通用）：</b>强监管行业普遍有准入与责任要求——相关软件与服务须符合所在地的注册、备案与行业规范，无相应资质时只能作科研、参考或辅助用途；不提供个体化医疗、法律、金融建议，最终结论由具备相应资质的专业人士签发担责；敏感数据出境与二次利用另有审批（具体条款未逐项核实，以合规部门意见为准）。</p>
+<p><b>1–3 年：</b>第 1 年不中断已有专业积累，选定 1 个赛道，用公开或脱敏数据复现 1 个模型的评测分析并写复盘 → 第 1–2 年争取该赛道内机构或企业的实习/项目机会，交付“1 份标注或评测规范 + 1 份验证报告” → 第 2–3 年聚焦 1 个子路径，发表 1 篇案例，建立领域专家 + 工程师双圈人脉。全球增量：英文垂直领域 AI 评测/训练师是 Scale AI 等平台的长期招募方向，涵盖医疗、法律、代码等多个领域，可远程兼职验证。</p>
+<p><b>收入与风险：</b>以工资为主，稳定但涨幅慢、地域差大；无统一“专业 + AI 复合岗年薪”统计，任何具体数字 <span class="tag amber">未核实</span>，不引用培训广告。风险：培养周期长、准入与采购周期长、长尾企业订单稀少、行业支付与监管规则直接决定岗位量。</p></div>
+</div>
+<div class="panel" id="p-b">
+<div class="card"><h3>路线 B：AI 技术与运维 — 把“会用 AI”变成“能交付可运行的系统”</h3>
+<p>三条子路径：① <b>企业 AI 落地/Agent 运维</b>（客服、销售、知识库、审批流 Agent 的搭建、监控、成本、权限、异常兜底与 SLA） ② <b>MCP/Skills 生态开发者</b>（把行业流程封装为 Skill 与 MCP 服务器全球分发；腾讯 SkillHub 逾 28000 个 Skill 为平台口径，官方口径未核实；MCP 管“能用什么工具”，Skill 管“按什么步骤用”） ③ <b>个人/团队 AI 助手服务（一人公司）</b>——可跨境接单，但收入证据最弱。</p>
+<p><b>1–3 年：</b>0–6 月学 Python、API、RAG、Function Calling、权限与日志，复现 3 个可部署 Agent 并公开评测与成本复盘 → 6–18 月找 2–3 家中小企业做<b>收费</b> POC（签保密与数据协议），交付效果指标+运维手册+回滚方案，沉淀 3–5 个可复用模板并上架 1 个平台记录真实调用量；同步在全球远程平台建档试单 → 18–36 月选 1 个垂直场景做标准化交付包，从散单转订阅/年运维费。</p>
+<table><thead><tr><th>收入模式</th><th>证据</th><th>稳定性</th></tr></thead><tbody>
+<tr><td data-label="模式">企业工资</td><td data-label="证据">中国 AI 工程师 21439 元/月、产品经理 19459 元/月（智联）；美国同类岗见第 03 节美元口径</td><td data-label="稳定性">相对稳定</td></tr>
+<tr><td data-label="模式">项目交付费</td><td data-label="证据">中小企业 POC 市场价无统一统计 <span class="tag amber">未核实</span></td><td data-label="稳定性">一次性，需持续获客</td></tr>
+<tr><td data-label="模式">订阅/运维年费</td><td data-label="证据">理想模式，实际续费率 <span class="tag amber">未核实</span></td><td data-label="稳定性">跑通则稳，否则断粮</td></tr>
+<tr><td data-label="模式">Skills/模板分成</td><td data-label="证据">平台数量真实，分成收入 <span class="tag amber">未核实</span>，不可作收入预期</td><td data-label="稳定性">极不确定</td></tr></tbody></table>
+<p><b>风险：</b>简单搭建溢价会被平台与模型厂商挤压；MIT 报告称 95% 生成式 AI 试点无可衡量 P&amp;L 回报（媒体转述，原文口径未核实）；Agent 越权/泄密的运维责任须合同明确；平台规则与推理成本波动直接压利润。刹车数据：北京 OPC 调研（36 氪研究院，2026-09）称 56.2% 北京一人公司月收入不足 2 万元、56.4% 称获客是主要制约（样本口径未完整披露）。来源：<a href="https://www.yydm.cn/article/3994.html" target="_blank" rel="noopener noreferrer">运营动脉解读</a></p></div>
+</div>
+<div class="panel" id="p-c">
+<div class="card"><h3>路线 C：内容与知识 IP — 把“兴趣广 + 系统学习”本身做成产品</h3>
+<p><b>市场（繁荣与分化并看）：</b>艾媒：知识付费 2022 年 1126.5 亿元、预计 2025 年 2808.8 亿元（<b>2025 为 2023 年的预测值，非实测</b>，且口径含职业培训等大类）；B 站 2026 Q2 营收 79.4 亿元、广告 +28%、近 200 万 UP 主获得收入（财报转述），创作激励约 2–4 元/千次播放为 UP 主分享、官方单价未核实。全球同构平台：YouTube、TikTok、Substack、播客平台。</p>
+<div class="warn"><b>本路线最重要的风险证据：</b>CPA 中文播客白皮书 2026（2025-11 调研，创作者 N=545）：51.3% 创作者亏本/用爱发电，仅 12.1% 收益符合预期。多数人不赚钱，是常态而非例外。</div>
+<p><b>1–3 年：</b>0–90 天只选 1 个窄垂直（如“某个专业领域如何用 Agent 做文献学习”），每周长内容 1 + 短内容 1、多形态复用，考核完播/收藏/私信提问与付费意愿，不看粉丝数 → 3–12 月做 1 个系统免费系列 + 模板下载，开小社群，被主动问价 3 次以上再卖课 → 1–3 年变现顺序：咨询/陪跑 → 付费专栏/课程 → 企业内训/商单 → 出版/线下，每个产品先 10 人 MVP。</p>
+<p><b>门槛与风险：</b>技术门槛低，信任与持续性门槛极高；最大敌人是选题漂移（兴趣广者易 3 个月换题）。涉及医疗、法律、金融等强监管领域的科普另有资质与审核要求（统一标准未核实，以平台与主管部门规则为准）；AI 内容泛滥拉低付费意愿；平台规则可变。</p></div>
+</div>
+<div class="panel" id="p-d">
+<div class="card"><h3>路线 D：跨界复合 — AI × 一个有付费能力的垂直领域（选一深耕）</h3>
+<p><b>D1 AI + 金融/商业分析：</b>金融 Agent 评测岗示例（成都，硕士，8–11k/月，智联 JD，要求金融理论+财务分析，CPA/CFA/FRM 优先）；金融 AI 出题兼职单案例 500–1000 元为单个 JD，非市场标准价。行动：6 个月补 Python/SQL + 报表拆解 + 1 个财报问答评测集。风险：合规责任重、市场周期决定招聘、评测岗本身会被更强模型替代，须向业务判断升级。</p>
+<p><b>D2 AI + 出海工具与电商（天然全球路线）：</b>海关总署 2025 年跨境电商进出口 2.75 万亿元（36 氪转述）；以 3%–5% 技术服务支出测算的“千亿空间”为推算，非官方统计。行动：选 1 品类 + 1 平台（TikTok/亚马逊）跑通选品→素材→Listing→客服全链路真实案例，做 1 个可订阅小工具。风险：平台规则与封号、汇率关税地缘、数据出境合规；多家服务商“收入环比 +300%”为单家自述，未核实。</p>
+<p><b>D3 AI + 教育与培训：</b>需求见 AI 讲师 +112.4%。行动：先有路线 B 的交付再去教，做 1 门 4–6 小时带作业与评测的实战小课试讲，再扩为企业内训/高校合作。风险：需求随热度波动，“AI 速成课”口碑与退款风险高。</p>
+<p><b>共通风险：</b>每个方向都要“第二专业”的真实积累；议价来自“领域 know-how × AI 落地”的乘积，缺一无壁垒。广而不深 = 没有壁垒。</p></div>
+</div>
+
+<h3>兴趣广，怎么选：判断框架</h3>
+<div class="grid3">
+<div class="card"><b>三层过滤器</b><p>① 付费验证：90 天内有人愿付费（哪怕很少）？只有点赞、无人问价 = 淘汰信号。② 精力可持续：每周稳定 8–10 小时、持续 6 个月不靠硬撑？第 3 周就想换题 = 降级副业。③ 可逆性：失败后作品、技能、人脉能否迁移？只换来一张无法验证的证书 = 不投主时间。三条全过才深耕。</p></div>
+<div class="card"><b>时间配比</b><p>1–6 月：硬凭证 50% + 两条候选各 20% 试错 + 作品集 10%。6–18 月：主路线 70% + 副业 20% + 其他路线 10%。18–36 月：主路线 80% + 内容放大器 20%。已有主业已占满时，试验压缩为“每周 1 个小交付”，不以中断已有专业积累 All in AI 为默认选项——已有专业资格的沉没与机会成本最高。</p></div>
+<div class="card"><b>两道决策门 + 止损线</b><p>Gate 1（6 月）：至少 1 个付费客户 / 1 次企业面试 / 1 个完整项目，三者皆无 → 换主路线。Gate 2（18 月）：收入覆盖最低生活成本 50%+ 或有明确晋升路径，皆无 → 收缩为主业+副业，重新评估四条路线并选定新的主路线。止损：不借贷投培训/算力/投流，不买“包就业包高薪”课，不以健康与主业换流量。</p></div>
+</div>
+<div class="callout"><strong>“一核多翼”：</strong>一核 = 1 个可被市场定价的核心能力（优先从路线 B 的 Agent 交付或路线 D 的垂直分析中选，最易被验证）；多翼 = 内容（路线 C）是所有路线的放大器而非独立主业，学什么做什么都沉淀为可复用的笔记与复盘。专业纵深是核还是翼，由 Gate 决定：18 个月后若已有专业的确定性与收入仍更高，专业纵深升核、AI 退翼——这是框架的正常输出，不是失败。</div>
+<details><summary>可直接执行的 90 天试验计划（点开）</summary>
+<p>第 1–2 周：为 4 条路线各定 1 个“最小可验证交付”——1 份专业领域 AI 评测小报告、1 个可部署 Agent、3 篇系统学习笔记、1 份金融财报评测样本。第 3–10 周：每周交付 1 个小项目并公开复盘，记录付费意愿信号（问价、试用、面试邀约）数量。第 11–13 周：用三层过滤器打分，选 1 条主路线 + 1 条副业，其余两条只保留每月 1 次观察更新。</p></details>
+<aside class="card" style="margin-top:14px;padding:16px 18px">
+<p style="margin:0 0 6px;font-family:'Noto Serif SC',serif;font-size:17px;line-height:1.6">“务必要疯狂地怀抱雄心，同时要疯狂地真诚。”<span style="white-space:nowrap">——特吕弗</span></p>
+<p class="small" style="margin:0 0 8px">出处：幻方在宣布集中资源转向 AGI 研究的信中引用的这句话，为其一家之言；截图出自 B 站「冲浪普拉斯」的解读视频。</p>
+<p style="margin:0;font-size:14px;line-height:1.7">放在本节的框架里看：雄心对应敢选大方向，真诚对应以付费验证、决策门、止损线诚实检验自己；信中“不做中庸的事”，对应一次只深耕一个垂直。张力也要说清——幻方是集中全部资源 All-in 一件事，普通人的打法是先低成本试错再聚焦，学的是态度，不学做法。</p>
+</aside>
+</section>
+
+<section>
+<h2><span class="no">06 · OPEN QUESTIONS</span>未核实与开放问题</h2>
+<ul>
+<li>内容审核、电话销售、基础文案/设计的中国及全球全国总量与降幅：无权威统计。</li>
+<li>具身智能缺口 50–80 万、溢价 30%–40%：单一猎头估算。MCP/Skills 开发者收入、AI 合规官招聘量：无权威统计。</li>
+<li>AI 制药统一市场规模、算力能源缺口 GW 数、美国州级 AI 就业法逐项适用：未核实。</li>
+<li>斯坦福研究 2026-08 更新版“差距 19%”、欧盟延期细节：仅二手转述，须以原文/EUR-Lex 为准。</li>
+<li>中国“AI+制造”“AI+教育”专项与多地算力券数字：本轮为政策汇总转述，未逐项核对部委/地方原文，申领前以官网为准。</li>
+</ul>
+</section>
+
+<footer>
+<h3>主要来源（完整调研含 76 条来源，此处列核心）</h3>
+<ol class="sources">
+<li>WEF《未来就业报告 2025》转述 — <a href="https://www.b20globalinstitute.org/future_of_jobs_report_2025" target="_blank" rel="noopener noreferrer">b20globalinstitute.org/future_of_jobs_report_2025</a>；增减幅转述 — <a href="https://totalveteran.com/journal/wef-2030-jobs-forecast" target="_blank" rel="noopener noreferrer">totalveteran.com/journal/wef-2030-jobs-forecast</a></li>
+<li>IMF《GenAI 与工作的未来》— <a href="https://www.imf.org/-/media/files/news/seminars/2024/12th-statistical-forum/p2sessioniinov20marina-tavaresgenaiartificial-intelligence-and-the-future-of-work.pdf" target="_blank" rel="noopener noreferrer">imf.org 报告 PDF</a></li>
+<li>莫荣《求是》2025-11-16（中国 300 城市监测）— <a href="https://www.qstheory.cn/20251114/06791931f1ea4df988dcba01eb7667fb/c.html" target="_blank" rel="noopener noreferrer">qstheory.cn</a></li>
+<li>斯坦福 ADP 研究转述 — <a href="https://www.theregister.com/software/2025/08/26/ai-robs-jobs-from-recent-college-grads-no-wage-compression/956799" target="_blank" rel="noopener noreferrer">theregister.com</a></li>
+<li>智联《2025 人工智能产业人才发展报告》转述 — <a href="https://www.163.com/dy/article/KCVCC9A30519C6T9.html" target="_blank" rel="noopener noreferrer">163.com</a>；AI 讲师数据（新华网）— <a href="https://xz.chsi.com.cn/xz/zyts/202503/20250326/2293367302.html" target="_blank" rel="noopener noreferrer">xz.chsi.com.cn</a></li>
+<li>提示词降温调查（中工网）— <a href="https://xz.chsi.com.cn/xz/zyts/202505/20250514/2293380910.html" target="_blank" rel="noopener noreferrer">xz.chsi.com.cn</a></li>
+<li>JMIR 中国 AI 医疗器械回顾 — <a href="https://medinform.jmir.org/2026/1/e85538" target="_blank" rel="noopener noreferrer">medinform.jmir.org/2026/1/e85538</a></li>
+<li>国家数据局数据标注解读 — <a href="https://www.nda.gov.cn/sjj/zwgk/zjjd/0117/20250117143728100702581_pc.html" target="_blank" rel="noopener noreferrer">nda.gov.cn</a></li>
+<li>中国“人工智能+”意见原文 — <a href="https://www.gov.cn/gongbao/2025/issue_12266/202509/content_7039598.html" target="_blank" rel="noopener noreferrer">gov.cn</a>；就业友好型意见转述 — <a href="https://zwfw.gansu.gov.cn/qingshui/sbqd/gg/art/2026/art_391e604df2714b9dbfe4e8ca596edb6f.html" target="_blank" rel="noopener noreferrer">甘肃政务服务网</a></li>
+<li>美国 AI 行动计划 — <a href="https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan/" target="_blank" rel="noopener noreferrer">whitehouse.gov</a></li>
+<li>欧盟 AI 法案时间线 — <a href="https://connectontech.bakermckenzie.com/eu-ai-act-published-dates-for-action/" target="_blank" rel="noopener noreferrer">Baker McKenzie</a>；2026 修订时间线 — <a href="https://www.i-scoop.eu/eu-ai-act-timeline-digital-omnibus/" target="_blank" rel="noopener noreferrer">i-scoop.eu</a></li>
+<li>日本 AI Promotion Act 分析 — <a href="https://www.orfonline.org/expert-speak/japan-s-ai-pivot-navigating-labour-scarcity-in-an-ageing-society" target="_blank" rel="noopener noreferrer">orfonline.org</a></li>
+<li>韩国 AI Basic Act — <a href="https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&mld=4&mPid=2&nttSeqNo=1214&sCode=eng" target="_blank" rel="noopener noreferrer">msit.go.kr 官方</a></li>
+<li>印度 IndiaAI Mission — <a href="https://maargxupsc.com/study-material/indian-economy/jobs-and-careers-in-the-ai-era-2026-macro-economic-transition-labour-market-disruption-ai-ready-workforce-global-leadership-and-way-forward/" target="_blank" rel="noopener noreferrer">maargxupsc.com 综述</a></li>
+<li>人社部新职业 — <a href="https://www.ithome.com/0/785/283.htm" target="_blank" rel="noopener noreferrer">IT 之家（2024 批次）</a> · <a href="https://chinajob.mohrss.gov.cn/c/2026-11-18/644747.shtml" target="_blank" rel="noopener noreferrer">中国就业网（第八批印证）</a></li>
+</ol>
+<p class="small">说明：部分来源为媒体转述或行业报告二手引用，正文已注明口径差异；凡标“未核实”的数字均未作为定论使用。本页不含投资建议或择业保证；所有收入数字均为他人统计或单个招聘信息，不是承诺。</p>
+</footer>
+</div>
+<script>
+var data=[["大数据专家",113,1],["金融科技工程师",93,1],["AI / 机器学习专家",82,1],["软件开发",57,1],["安全管理专家",53,1],["邮政文员",-34,0],["银行柜员",-31,0],["数据录入员",-26,0],["收银 / 票务员",-20,0],["行政助理",-20,0]];
+var el=document.getElementById('chart');
+data.forEach(function(d){var row=document.createElement('div');row.className='bar-row';var w=Math.min(100,Math.abs(d[1])/113*100);row.innerHTML='<span>'+d[0]+'</span><div class="track"><div class="fill '+(d[2]?'':'neg')+'" style="width:'+w+'%"></div></div><b>'+(d[1]>0?'+':'')+d[1]+'%</b>';el.appendChild(row);});
+var tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected','false')});b.setAttribute('aria-selected','true');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});document.getElementById('p-'+b.dataset.t).classList.add('active');});});
+</script>
+</body>
+</html>

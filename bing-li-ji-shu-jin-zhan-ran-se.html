@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>病理技术进展 · 染色 — 详细讲义</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#f0ede6; --ink:#1a2220; --muted:#5b6b66; --line:#ddd8cc;
+  --teal:#0f766e; --teal2:#115e59; --amber:#b45309; --rose:#be123c; --blue:#1d4ed8;
+  --chip:#e6f2f0; --warn:#fef3c7; --warn-ink:#92400e;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121614; --surface:#1b2220; --surface2:#232b28; --ink:#e8ecea; --muted:#9fb0aa; --line:#33403c; --chip:#17332f; --warn:#2e2410; --warn-ink:#fbbf24; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--teal)}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 64px}
+.hero{padding:28px 0 18px;border-bottom:2px solid var(--ink)}
+.kicker{font-size:13px;letter-spacing:.14em;font-weight:700;color:var(--teal);text-transform:uppercase}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:8px 0 6px;font-weight:900}
+.hero h1 span{color:var(--teal)}
+.lead{font-size:17px;color:var(--muted);max-width:760px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:22px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+nav.toc{position:sticky;top:14px;align-self:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+@media(max-width:860px){nav.toc{position:static}}
+nav.toc h3{margin:0 0 10px;font-size:15px}
+nav.toc a{display:block;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+nav.toc a:hover{background:var(--surface2)}
+nav.toc .sub{padding-left:18px;font-size:13px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.toolbar button,.toolbar input{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;font-size:14px}
+.toolbar input{flex:1;min-width:200px;border-radius:999px}
+.toolbar button{cursor:pointer;font-weight:700}
+.toolbar button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+section.chapter{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin-bottom:20px}
+section.chapter>h2{font-size:26px;margin:0 0 4px}
+.ch-sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+h3.method{font-size:21px;margin:26px 0 6px;padding-top:18px;border-top:1px dashed var(--line)}
+h3.method:first-of-type{border-top:none;padding-top:4px}
+h4{font-size:16px;margin:16px 0 6px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--teal2);margin-right:6px;vertical-align:2px}
+@media(prefers-color-scheme:dark){.tag{color:#5eead4}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--surface2);border-radius:12px;padding:14px 16px}
+.box h4{margin-top:0}
+.warn{background:var(--warn);color:var(--warn-ink);border-radius:12px;padding:12px 16px;font-size:14.5px}
+ol.steps{padding-left:22px;margin:8px 0}
+ol.steps li{margin:6px 0}
+ol.steps b.time{color:var(--teal);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0 16px;display:block;overflow-x:auto}
+thead,tbody,tr{display:table;width:100%;table-layout:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:800;white-space:nowrap}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.2);vertical-align:-2px;margin-right:6px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+ul{padding-left:20px;margin:6px 0} li{margin:4px 0}
+.frontier{border-left:4px solid var(--amber);background:var(--surface2);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.frontier b{color:var(--amber)}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.timeline span{font-size:13px;font-weight:700;background:var(--chip);border-radius:999px;padding:6px 10px}
+.framework{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.framework div{border:1.5px dashed var(--line);border-radius:12px;padding:14px}
+.framework b{display:block}
+.framework span{font-size:13px;color:var(--muted)}
+.done{border-style:solid!important;border-color:var(--teal)!important}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px 0}
+.checklist{list-style:none;padding:0}
+.checklist li{padding-left:26px;position:relative}
+.checklist li:before{content:"✓";position:absolute;left:4px;color:var(--teal);font-weight:900}
+.hidden{display:none!important}
+.src{font-size:12.5px;color:var(--muted);margin:4px 0 10px;line-height:1.5}
+.src a{word-break:break-all}
+.src b{color:var(--teal2)}
+.note{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14.5px;background:var(--surface)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.kv{grid-template-columns:1fr}}
+.refs{font-size:13.5px;line-height:1.7}.refs li{margin:6px 0;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">《病理技术进展》 · 课程讲义</div>
+  <h1>染色：从 HE 到<span>空间多组学</span></h1>
+  <p class="lead">染色是病理诊断的基础技术：从 HE 看形态、特殊染色定成分，到免疫组化与原位杂交检测蛋白和基因，再到多重荧光与空间多组学。本讲义按总论与前处理、HE、特殊染色、IHC、免疫荧光、原位杂交、前沿进展与质控的顺序，逐一讲解每种方法的原理、适用场景、详细步骤、结果判读与故障排查，关键阈值与规范均注明指南出处。</p>
+  <div class="meta"><span class="pill">HE 常规染色</span><span class="pill">特殊染色</span><span class="pill">IHC · 免疫荧光 · 原位杂交</span><span class="pill">空间多组学 · 数字病理</span></div>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索本页：如 PAS、抗原修复、CODEX、脱蜡…" aria-label="搜索本页">
+    <button data-f="all" class="active">全部</button><button data-f="routine">常规</button><button data-f="special">特殊染色</button><button data-f="ihc">免疫类</button><button data-f="frontier">前沿</button>
+  </div>
+  <div class="box"><h4>🎯 学习目标</h4><ul><li>能按「化学本质 / 方法学 / 靶标」三条轴分类任何染色，并说清进行性 vs 退行性、直接 vs 间接、浸镀法的区别。</li><li>能背出前处理 Top Six：冷缺血 ≤1 h、10% 中性缓冲福尔马林、标本 ≤4–5 mm、固定液:组织 ≥4:1（优选 10:1）等，并分清乳腺 6–72 h 与分子 6–36 h 的适用对象。</li><li>能完整复述 HE、PAS/PAS-D/AB-PAS、Masson、网状纤维、VVG、刚果红、Perls、ZN/Fite、GMS/PASM、Gram、Oil Red O、von Kossa/Alizarin 的原理、关键步骤、判读与陷阱。</li><li>能按 CAP 2024 完成 IHC 验证设计（非预测性 10+10、预测性 20+20、符合率 ≥90%），并正确判读 ER/HER2/PD-L1/Ki-67/MMR/ALK/MET。</li><li>能区分 DIF 与 IIF、FISH 五组 HER2 判读、ALK/ROS1 的 15%/50 核阈值，并知道何时必须用 NGS 确认。</li><li>能比较 TSA-Opal、CODEX、IMC/MIBI、Visium/Visium HD、Xenium/CosMx/MERFISH、GeoMx 的通道数、分辨率与临床定位，明确 RUO ≠ 临床金标准。</li></ul></div>
+</header>
+
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <h3>本页目录</h3>
+  <a href="#overview">0 总论：分类与原理</a>
+  <a href="#pre">1 染色前处理通用规范</a>
+  <a href="#he">2 HE 常规染色</a>
+  <a href="#special">3 特殊染色总览</a>
+  <a href="#special" class="sub">PAS / AB-PAS · Masson · 网状纤维</a>
+  <a href="#special" class="sub">弹力纤维 · 刚果红 · 铁 · 抗酸</a>
+  <a href="#special" class="sub">GMS / PASM · Gram · 脂肪 · 钙</a>
+  <a href="#ihc">4 免疫组织化学 IHC</a>
+  <a href="#if">5 免疫荧光 IF</a>
+  <a href="#ish">6 原位杂交 ISH / FISH</a>
+  <a href="#frontier">7 前沿进展总览</a>
+  <a href="#qc">8 质控 · 故障排查 · 安全</a>
+  <a href="#summary">9 小结与思考题</a>
+  <a href="#refs">参考文献与出处</a>
+</nav>
+
+<main>
+<!-- 0 -->
+<section class="chapter" id="overview" data-cat="routine special ihc frontier">
+<h2>0 总论：染色到底在染什么？</h2>
+<p class="ch-sub">组织本身近乎透明、无色。染色的本质，是让不同的结构带上不同的颜色或信号，使形态、成分、蛋白、核酸变得可分辨、可定位、可定量。</p>
+<h4>三大基本原理</h4>
+<div class="grid2">
+<div class="box"><h4>① 酸碱 / 电荷结合</h4><p>苏木精（碱性染料）结合酸性的核酸 → 核蓝紫；伊红（酸性染料）结合碱性的胞质蛋白 → 胞质粉红。这是 HE 的底层逻辑。</p></div>
+<div class="box"><h4>② 化学反应显色</h4><p>染料或试剂与特定化学基团反应生成有色产物：如高碘酸氧化糖原的邻二醇基 → Schiff 试剂呈品红（PAS）；亚铁氰化钾与 Fe³⁺ 生成普鲁士蓝。</p></div>
+<div class="box"><h4>③ 亲和 / 免疫结合</h4><p>抗体特异结合抗原、探针特异结合核酸序列，再经酶显色或荧光标记放大信号。特异性最高，是 IHC、IF、ISH 的共同基础。</p></div>
+<div class="box"><h4>④ 物理吸附与嗜银性</h4><p>银盐被网状纤维吸附后还原为黑色金属银（嗜银）；脂肪被脂溶性染料溶解着色（油红 O）。不依赖酸碱，也不依赖抗体。</p></div>
+</div>
+<h4>分类总图</h4>
+<table><tr><th>类别</th><th>回答的问题</th><th>代表方法</th><th>信号形式</th></tr>
+<tr><td><b>常规染色</b></td><td>组织长什么样？</td><td>HE</td><td>蓝紫 + 粉红</td></tr>
+<tr><td><b>特殊染色</b></td><td>含什么成分 / 病原？</td><td>PAS、Masson、刚果红、抗酸、GMS 等</td><td>化学显色</td></tr>
+<tr><td><b>免疫组织化学</b></td><td>表达什么蛋白？在哪？</td><td>IHC（DAB）</td><td>棕黄沉淀</td></tr>
+<tr><td><b>免疫荧光</b></td><td>免疫复合物沉积在哪？</td><td>直接 / 间接 IF</td><td>荧光</td></tr>
+<tr><td><b>原位杂交</b></td><td>基因 / RNA 有无扩增、易位？</td><td>FISH、CISH、RNAscope</td><td>荧光 / 显色点状信号</td></tr>
+<tr><td><b>空间多组学染色</b></td><td>多靶标在空间上如何共定位？</td><td>mIF、CODEX、IMC、空间转录组</td><td>多通道数字化信号</td></tr></table>
+<p class="warn">⚠️ 临床选染口诀：<b>先 HE 看形态 → 特殊染色补成分 → IHC 定蛋白与来源 → ISH / 分子定基因</b>。跳步选染是浪费切片和时间的最常见原因。</p>
+<h4>0.1 染料按化学本质分类</h4>
+<table><tr><th>分类</th><th>化学本质</th><th>染什么</th><th>例子</th></tr>
+<tr><td>碱性染料</td><td>阳离子，染阴离子基团（羧基/硫酸基/磷酸基）</td><td>核酸、核糖体 → 嗜碱性，蓝/紫</td><td>苏木素（需媒染）、结晶紫、亚甲蓝、碱性品红、番红</td></tr>
+<tr><td>酸性染料</td><td>阴离子，染阳离子基团（氨基）</td><td>胞质蛋白、胶原 → 嗜酸性，粉红/红</td><td>伊红、酸性品红、苦味酸、苯胺蓝</td></tr>
+<tr><td>中性染料</td><td>碱性+酸性复合物</td><td>核+质同时</td><td>Giemsa、Leishman、Wright（Romanowsky 类）</td></tr>
+<tr><td>天然 / 合成</td><td>植物动物来源 vs 苯系合成</td><td>—</td><td>苏木素（洋苏木心材）、卡红、苔红素 / 绝大多数现代染料</td></tr>
+<tr><td>异染性染料</td><td>染出与染液不同颜色</td><td>硫酸化黏多糖等</td><td>甲苯胺蓝：核深蓝、肥大细胞颗粒紫红</td></tr></table>
+<p class="src">来源：染料分类教学资料 — 25schools、DocsLib M.Sc. 讲义、TIU Microtechnique 讲义；经典依据 Bancroft &amp; Gamble 2008，Ch. 4, 6–15, 17–19, 21–24。</p>
+<h4>0.2 方法学分类（考试高频）</h4>
+<ul><li><b>直接 vs 间接：</b>直接=染料直接作用；间接=需媒染剂或增强剂（ZN 的苯酚、Gram 的碘）。</li><li><b>进行性 vs 退行性：</b>进行性染至目标即停（如 Mayer 苏木素，无分化）；退行性先过度染色再分化脱色（如 Harris + 酸酒精）。<b>两者不可互换</b>——进行性方案用强酸分化会脱尽，退行性省去分化则核过深、胞质亦着色。</li><li><b>复染：</b>主染后的衬染（HE 中伊红衬苏木素，PAS 中苏木素衬品红）。</li><li><b>浸镀法：</b>银盐沉积，非单纯染料结合。Argyrophil 需外加还原剂，argentaffin 组织自身还原银。</li><li><b>组织化学 vs IHC vs ISH：</b>前者靠化学反应显特定基团，IHC 靠抗原-抗体，ISH 靠核酸探针。WHO 第 5 版正是在「HE 形态 + IHC 表型 + 分子遗传」三维上定义肿瘤实体，并为每个实体列必需（essential）与期望（desirable）标准。</li></ul>
+<p class="src">来源：WHO 第 5 版肾肿瘤综述 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11120103/" target="_blank" rel="noopener noreferrer">MDPI Cancers 2024（PMC 全文）</a>；WHO CNS5 与 EANO 指南 <a href="https://pubmed.ncbi.nlm.nih.gov/37279174/" target="_blank" rel="noopener noreferrer">Neuro-Oncology 2023（PubMed）</a>。</p>
+<h4>0.3 结合机制（勿过度简化）</h4>
+<p>静电/库仑引力（HE 核心）、氢键、疏水/溶解分配（脂肪染料 lysochrome 机理）、共价键、金属络合（苏木素须氧化为 haematein 再与 Al³⁺ 络合才有染色力，未成熟则色淡）、氧化还原（银染、PAS 过碘酸氧化）。pH、分子大小、温度、时间共同决定亲和力与穿透。<b>一句话：染色不是上色，而是可控的化学反应 + 可控的脱色。</b></p>
+</section>
+
+<!-- 1 -->
+<section class="chapter" id="pre" data-cat="routine">
+<h2>1 染色前处理：决定成败的通用规范</h2>
+<p class="ch-sub">80% 的染色失败发生在染色之前。固定、脱水、包埋、切片任何一步出问题，后面再标准的染色流程也救不回来。</p>
+<table><tr><th>环节</th><th>规范要点</th><th>做错的后果</th></tr>
+<tr><td>取材与固定</td><td>离体后尽快固定；10% 中性缓冲福尔马林，体积为组织 10 倍以上；固定 <b>6–24 h</b>（小活检可短，大标本需剖开）；厚度 ≤5 mm</td><td>固定不足：自溶、抗原丢失、核细节差；过固定：抗原掩蔽、IHC 假阴性、核酸降解</td></tr>
+<tr><td>脱水与透明</td><td>梯度乙醇 70%→80%→95%→100% 逐级脱水，二甲苯透明；程序不可跳级</td><td>脱水不净：切片发白、染色不均、封片后浑浊</td></tr>
+<tr><td>浸蜡与包埋</td><td>石蜡 58–60 ℃，浸蜡充分；包埋面平整、方向正确（皮肤、肠黏膜需立埋）</td><td>方向错：切不到目标层面，需重包</td></tr>
+<tr><td>切片</td><td>常规 <b>3–5 μm</b>；IHC 3–4 μm；特殊染色按要求（刚果红需 6–10 μm 才显偏光苹果绿）；水浴 40–45 ℃ 展片，防皱</td><td>过厚：重叠、显色过深；过薄：刚果红偏光不显、信号弱</td></tr>
+<tr><td>烤片与脱蜡</td><td>60–65 ℃ 烤片 30–60 min；二甲苯脱蜡 2×5–10 min → 梯度乙醇至水</td><td>脱蜡不净是 HE / IHC 背景高、斑驳的第一原因</td></tr></table>
+<ul><li><b>防脱片：</b>IHC、ISH、需热修复的切片必须用防脱（多聚赖氨酸 / 硅化）载玻片。</li><li><b>全程忌干片：</b>从脱蜡至水之后，切片任何阶段不得干燥，否则出现边缘效应与非特异着色。</li><li><b>对照同步：</b>特殊染色与 IHC 的阳性对照应与待测切片同批处理、同批染色。</li></ul>
+<h4>1.1 CAP 前处理 Top Six（Compton 等 2019，精准病理）</h4>
+<table><tr><th>#</th><th>因素</th><th>推荐</th></tr>
+<tr><td>1</td><td>冷缺血时间</td><td><b>≤1 小时</b></td></tr>
+<tr><td>2</td><td>固定方法</td><td><b>10% 磷酸缓冲福尔马林 pH 7.0；总固定 ≥6 h、≤24–36 h（高脂可 48 h）</b>；酸性脱钙禁用于核酸分析，优先 EDTA</td></tr>
+<tr><td>3</td><td>取材/处理</td><td>标本厚度 <b>≤4–5 mm</b>；固定液:组织 <b>≥4:1，优选 10:1</b>，完全浸没</td></tr>
+<tr><td>4</td><td>脱水机变量</td><td>每日按厂家维护；严控处理液质量；<b>低熔点石蜡（&lt;60 °C）</b></td></tr>
+<tr><td>5</td><td>储存</td><td>干燥、防虫、室温 18–25 °C；干燥/储存不当视为不适合分子检测</td></tr>
+<tr><td>6</td><td>记录</td><td>癌症标本应逐步实现前处理变量的控制与记录</td></tr></table>
+<p class="src">来源：Compton CC et al. Arch Pathol Lab Med. 2019;143(11):1346–1363. DOI: 10.5858/arpa.2019-0009-SA — <a href="https://www.cap.org/article/the-imprecision-in-precision-medicine/" target="_blank" rel="noopener noreferrer">CAP 摘要</a>；CAP TODAY 2021 报道其纳入检查表 ANP.10039/ANP.10041。</p>
+<div class="warn"><b>⚠️ 数值冲突必须讲清：</b>乳腺 ASCO/CAP 要求固定 <b>6–72 h</b>（基于乳腺 IHC 证据）；Compton 的 6–36 h 是为分子/核酸完整性的更严上限（&gt;36 h 开始出现 DNA 人工突变/片段化）。<b>做乳腺 IHC 按 6–72 h；做 NGS/分子尽量 ≤36 h 并记录实际时间，不可混用。</b>子宫内膜癌研究（Haight et al. Gynecol Oncol 2024;191:194–200）提示冷缺血延长未必改变 ER/PR/HER2/MMR 结果，但不能外推为可放宽记录。</div>
+<h4>1.2 切片厚度与脱蜡细则</h4>
+<ul><li>常规 HE/多数特殊染色 <b>4–5 µm</b>；IHC <b>3–6 µm</b>（常用 ~4 µm，CLDN18.2 说明书引述 3–6 µm）；FISH <b>2–4 µm</b>（ALK 文献用 2 µm）；肾穿 PASM/银染常 <b>2–3 µm</b>；刚果红 <b>8 µm 较厚为佳</b>（见 §3.6）。</li><li>贴于带正电/防脱玻片（APES/多聚赖氨酸），<b>60 °C 烤片 60 min 或室温充分干燥</b>；白片尽快染色，抗原性随存放下降。</li><li>脱蜡：二甲苯 2–3 次 × 3–10 min → 100%→95%→70% 乙醇 → 水。<b>残蜡是苍白、斑驳的第一原因。</b>脂肪染色不经石蜡与二甲苯，须冰冻切片。</li><li>脱钙：酸脱钙快但伤核酸/抗原，EDTA 慢而温和，分子检测优先 EDTA 并记录方法。</li></ul>
+<p class="src">中国对照：国家病理质控中心 2024 版指标 PATH-03 规范化固定率、PATH-04 HE 优良率、PATH-05 IHC 优良率（参照《临床技术操作规范—病理学分册》或 CNAS-GL048）— <a href="https://hnsjzs.chinapathology.cn/UploadFiles/2026/07/pqcc.pdf" target="_blank" rel="noopener noreferrer">pqcc.pdf</a>。</p>
+</section>
+
+<!-- 2 HE -->
+<section class="chapter" id="he" data-cat="routine">
+<h2>2 HE 染色 — 苏木精-伊红染色</h2>
+<p class="ch-sub">病理诊断的基石，每一张切片的第一张染色。看的是「形态」，不是某一种成分。</p>
+<p><span class="tag">原理</span>苏木精经氧化成熟为苏木红，带正电，结合带负电的核酸（DNA/RNA）呈蓝紫色；分化去掉多余染料，碱性环境返蓝。伊红带负电，结合带正电的胞质蛋白、胶原呈粉红色。</p>
+<div class="grid2"><div class="box"><h4>适用</h4><p>所有常规石蜡切片、冰冻切片、细胞学涂片的第一诊断染色；炎症、肿瘤分型、坏死、纤维化的初步判断均始于 HE。</p></div>
+<div class="box"><h4>结果速览</h4><p><span class="swatch" style="background:#4b3f8f"></span>细胞核 蓝紫色 &nbsp;<span class="swatch" style="background:#e88aa0"></span>胞质 粉红色<br><span class="swatch" style="background:#e35d7a"></span>红细胞 / 胶原 鲜红–粉红 &nbsp;<span class="swatch" style="background:#c9a86a"></span>软骨 / 钙化 蓝紫–深蓝</p></div></div>
+<h4>详细步骤（石蜡切片，手工法；自动染色机参数与此对应）</h4>
+<div class="timeline"><span>脱蜡</span><span>→ 苏木精</span><span>→ 分化</span><span>→ 返蓝</span><span>→ 伊红</span><span>→ 脱水透明</span><span>→ 封片</span></div>
+<ol class="steps">
+<li><b>脱蜡至水：</b>二甲苯 Ⅰ、Ⅱ 各 <b class="time">5–10 min</b> → 无水乙醇 Ⅰ、Ⅱ 各 2 min → 95%、80%、70% 乙醇各 1–2 min → 自来水洗。</li>
+<li><b>苏木精染色：</b>Harris 或 Mayer 苏木精 <b class="time">3–8 min</b>（新液短、旧液长，需预实验定本室时间）。</li>
+<li><b>水洗：</b>流水冲洗 1–2 min，洗去浮色。</li>
+<li><b>分化（最关键一步）：</b>1% 盐酸乙醇 <b class="time">数秒至 30 s</b>，镜下控制：核清晰、胞质近无色即停。宁少勿多，过分化不可逆。</li>
+<li><b>返蓝：</b>流水冲洗 5–10 min，或稀氨水 / Scott 液数秒后水洗，核由紫红转为鲜亮蓝紫。</li>
+<li><b>伊红染色：</b>0.5%–1% 水溶性或醇溶性伊红 <b class="time">1–3 min</b>。</li>
+<li><b>脱水：</b>95% 乙醇快速过（兼分化伊红）→ 无水乙醇 Ⅰ、Ⅱ 各 2–3 min。</li>
+<li><b>透明：</b>二甲苯 Ⅰ、Ⅱ 各 3–5 min。</li>
+<li><b>封片：</b>中性树胶封片，盖玻片一侧缓放排气，避免气泡；平放晾干。</li>
+</ol>
+<details><summary>冰冻切片快速 HE（术中，约 5–10 min）— 与石蜡版的区别</summary><p>冰冻切片（5–8 μm）不经脱蜡：直接水洗 → 苏木精 1–2 min → 快速分化返蓝 → 伊红 30 s–1 min → 快速梯度脱水透明封片。时间压缩靠提高染液浓度与减少水洗，代价是核细节略逊于石蜡，判读时需结合这一局限。</p></details>
+<h4>注意事项与故障排查</h4>
+<table><tr><th>现象</th><th>常见原因</th><th>处理</th></tr>
+<tr><td>核染色过浅</td><td>分化过度；苏木精氧化不足/过久；固定过久</td><td>缩短分化；更换/活化苏木精；退染后重染</td></tr>
+<tr><td>核过深、胞质也蓝</td><td>分化不足；苏木精时间过长</td><td>延长分化数秒并镜下复查</td></tr>
+<tr><td>全片发白、斑驳</td><td>脱蜡或脱水不彻底</td><td>延长二甲苯/无水乙醇时间，染液定期更换</td></tr>
+<tr><td>粉红过艳、红蓝不分</td><td>伊红过浓/过久，95% 乙醇分化不足</td><td>缩短伊红，95% 乙醇多过几下</td></tr>
+<tr><td>沉淀颗粒满片</td><td>苏木精未过滤、表面氧化膜带入</td><td>每日过滤染液，染色前撇去氧化膜</td></tr></table>
+<h4>HE 标准流程表（常规范围汇总，须本室验证）</h4>
+<table><tr><th>步骤</th><th>试剂/条件</th><th>常规时间</th></tr>
+<tr><td>脱蜡</td><td>二甲苯 ×2–3</td><td>各 3–10 min</td></tr>
+<tr><td>苏木素</td><td>Harris（退行性）/ Mayer（进行性）</td><td>Harris 3–5 min；Mayer 5–10 min</td></tr>
+<tr><td>分化（仅退行性）</td><td>0.5–1% 酸酒精</td><td><b>1–5 次快速浸蘸，以秒计</b>，核转红即止</td></tr>
+<tr><td>蓝化</td><td>氨水 0.5% / Scott 液 / 流动自来水</td><td>30 s–2 min</td></tr>
+<tr><td>伊红</td><td>伊红 Y（数滴冰醋酸可使色更脆）</td><td>1–3 min（常规 2 min）</td></tr>
+<tr><td>脱水/透明/封片</td><td>95%→100% 乙醇；二甲苯 ×2；DPX 等</td><td>各 1–5 min / 3–5 min</td></tr></table>
+<p class="src">来源：<a href="https://casrai.org/guides/h-and-e-staining" target="_blank" rel="noopener noreferrer">CASRAI H&amp;E 指南</a>；<a href="https://www.protocols.io/view/621-1-htc-h-amp-e-stain-paraffin-or-cryosections-cxfexjje.pdf" target="_blank" rel="noopener noreferrer">Pryhuber et al. protocols.io 2023 V.3</a>；Washington 大学方案（Delafield 配方：苏木素 6.4 g、硫酸铝铵 60 g、乙醇 200 mL、甘油 160 mL、水 640 mL，暗处成熟 6–8 周；酸酒精 4 mL 浓 HCl/396 mL 95% 乙醇）<a href="http://depts.washington.edu/rubelab/protocols/H&amp;E.html" target="_blank" rel="noopener noreferrer">depts.washington.edu</a>。<b>Harris vs Mayer 不可互换：</b>Harris 浓度高、对比锐利、最常用；Mayer 稀、选择性高、无需分化，适合 IHC 复染与冰冻快速染色。</p>
+<table><tr><th>HE 故障</th><th>原因</th><th>纠正</th></tr>
+<tr><td>核苍白/弱</td><td>苏木素老化/过氧化、时间短、分化过度、固定不足、脱蜡不全</td><td>换新液、延长染色、减少分化蘸数、查固定</td></tr>
+<tr><td>核发红、蓝化不良</td><td>蓝化液失效/时间短、水质偏酸</td><td>换氨水/Scott 液、延长蓝化、充分冲洗</td></tr>
+<tr><td>苏木素滴水试验变红/棕</td><td>染液失效（合格应立即变蓝紫）</td><td>弃用</td></tr></table>
+<div class="frontier"><b>前沿 · </b>全自动 HE 染色-封片一体机已实现单片追踪与染色时间闭环控制；AI 虚拟染色（见第 7 节）正尝试从无标记图像直接生成 HE 效果图，但目前仅作辅助，不能替代真实 HE 的诊断地位。</div>
+</section>
+
+<!-- 3 Special -->
+<section class="chapter" id="special" data-cat="special">
+<h2>3 特殊染色 — 每种只盯一类物质</h2>
+<p class="ch-sub">共同规则：① 必须同步做已知阳性对照，无对照的阴性结果不可信；② 多数需专用切片厚度与固定要求，见各法；③ 结果必须回到 HE 形态上定位，不能只看颜色下结论。</p>
+<table><tr><th>方法</th><th>靶物质</th><th>阳性颜色</th><th>典型用途</th></tr>
+<tr><td>PAS</td><td>糖原、中性黏液、真菌、基底膜</td><td>品红</td><td>糖原贮积、真菌、肾小球基底膜</td></tr>
+<tr><td>AB-PAS</td><td>酸性黏液（AB）+ 中性黏液（PAS）</td><td>蓝 + 品红</td><td>肠化生分型、黏液肿瘤鉴别</td></tr>
+<tr><td>Masson 三色</td><td>胶原纤维</td><td>蓝/绿（胶原）vs 红（肌/胞质）</td><td>肝纤维化分期、心肌/肾纤维化</td></tr>
+<tr><td>网状纤维</td><td>Ⅲ型胶原（网状纤维）</td><td>黑</td><td>肝小叶框架、肿瘤巢周框架破坏</td></tr>
+<tr><td>弹力纤维 EVG</td><td>弹力纤维</td><td>黑蓝（弹力）+ 红（胶原）</td><td>血管壁、肺气肿、皮肤弹力病变</td></tr>
+<tr><td>刚果红</td><td>淀粉样物质</td><td>橙红 + 偏光苹果绿</td><td>淀粉样变确诊</td></tr>
+<tr><td>普鲁士蓝</td><td>含铁血黄素 Fe³⁺</td><td>蓝</td><td>出血、铁过载、骨髓铁染色</td></tr>
+<tr><td>抗酸（Z-N）</td><td>结核等抗酸杆菌</td><td>红（菌）/ 蓝底</td><td>结核、麻风、非结核分枝杆菌</td></tr>
+<tr><td>GMS 六胺银</td><td>真菌、肺孢子菌</td><td>黑</td><td>侵袭性真菌、PCP</td></tr>
+<tr><td>PASM</td><td>基底膜</td><td>黑</td><td>肾小球钉突、双轨征</td></tr>
+<tr><td>Gram</td><td>细菌</td><td>紫（G⁺）/ 红（G⁻）</td><td>组织内细菌初步分类</td></tr>
+<tr><td>油红 O</td><td>中性脂肪</td><td>橙红</td><td>脂肪变、脂性肿瘤（须冰冻切片）</td></tr>
+<tr><td>Von Kossa</td><td>钙盐（磷酸/碳酸根）</td><td>黑</td><td>钙化、骨样组织鉴别</td></tr></table>
+
+<div class="note"><b>特殊染色总原则：</b>每批设阳性对照 + 阴性/试剂对照；试剂新鲜配制、棕色瓶、标有效期；严格按固定要求；结果必须结合 HE 形态判读，<b>特殊染色阳性 ≠ 病原种属鉴定</b>（如 GMS 黑色真菌不能定种，需培养/分子确认）。<b>说明：特殊染色尚无单一国际统一指南</b>，以下时间与浓度为 Bancroft、大学/医院 SOP 与试剂盒说明书中的常用范围，具体以试剂盒说明书与本实验室验证为准；国内依据为《临床技术操作规范—病理学分册》、CNAS-GL048 与各实验室 SOP。</div>
+<p class="src">来源：Bancroft 6th ed. 2008；Krishna M. Clin Liver Dis 2013 肝脏特殊染色综述；Utah WebPath 等 SOP（详见各论与文末参考文献）。</p>
+<h3 class="method">3.1 PAS 染色（过碘酸-Schiff）</h3>
+<p><span class="tag">原理</span>高碘酸氧化糖类邻二醇基为醛基，Schiff 试剂（无色品红）与醛结合生成品红色化合物。淀粉酶消化对照可区分糖原（可消化）与中性黏液/真菌（不消化）。</p>
+<ol class="steps"><li>脱蜡至水。</li><li>1% 高碘酸氧化 <b class="time">5–10 min</b>，蒸馏水洗。</li><li>Schiff 试剂避光 <b class="time">15–30 min</b>，流水冲洗 5 min 显色。</li><li>苏木精淡染核 1–2 min，分化返蓝。</li><li>脱水、透明、封片。</li></ol>
+<p><b>判读：</b>糖原、真菌壁、肾小球系膜基质与基底膜、腺腔中性黏液呈品红；核蓝。<b>注意：</b>Schiff 试剂失效（已变粉红）不可用；氧化不足是假阴性主因；糖尿病肾病、糖原累积病需结合酶消化片对照。</p>
+<p><b>PAS-D（淀粉酶消化）鉴别：</b>淀粉酶先消化糖原——糖原：PAS+、PAS-D−；黏蛋白/基底膜/真菌/α1-抗胰蛋白酶小球：PAS-D 仍 +。PAS-D 是鉴别糖原的<b>必需对照</b>，不能省略。细化参数：过碘酸常用 0.5–1%、5–15 min，Schiff 10–30 min 避光。AB-PAS 先 Alcian Blue pH 2.5 染 30 min 再 PAS。对照：正常肝/肾或已知真菌组织。陷阱：过碘酸过久致背景、含糖固定液干扰。</p>
+<p class="src">来源：<a href="https://www.urmc.rochester.edu/MediaLibraries/URMCMedia/musculoskeletal-research/core-services/histology/documents/CMSR-PAS.pdf" target="_blank" rel="noopener noreferrer">Rochester 大学 PAS 方案 PDF</a>；Krishna 2013（doczz 转载）。</p>
+
+<h3 class="method">3.2 AB-PAS（阿尔辛蓝-过碘酸 Schiff）</h3>
+<p><span class="tag">原理</span>阿尔辛蓝在 pH 2.5 结合酸性黏液（唾液酸/硫酸黏液）呈蓝色，再行 PAS 使中性黏液呈品红，一张片区分两类黏液。</p>
+<ol class="steps"><li>脱蜡至水 → 3% 醋酸 3 min。</li><li>阿尔辛蓝液（pH 2.5）<b class="time">30 min</b>，3% 醋酸快洗、蒸馏水洗。</li><li>1% 高碘酸 5 min → Schiff 15 min → 水洗显色。</li><li>苏木精淡染核，脱水封片。</li></ol>
+<p><b>判读：</b>酸性黏液蓝、中性黏液品红、混合紫。胃肠化生分型（完全型 vs 不完全型）、Barrett 食管杯状细胞确认、黏液腺癌鉴别常用。<b>注意：</b>pH 是关键，pH 1.0 时仅硫酸化黏液着色，可作进一步分型。</p>
+
+<h3 class="method">3.3 Masson 三色染色</h3>
+<p><span class="tag">原理</span>利用染料分子大小与组织孔隙差异分步染色：小分子染料染肌纤维与胞质，大分子染料置换进入疏松的胶原。</p>
+<ol class="steps"><li>脱蜡至水，Bouin 液或 Bouin 替代媒染液媒染（可省略但色彩更艳）。</li><li>Weigert 铁苏木精染核 <b class="time">5–10 min</b>（抗酸醇分化），分化返蓝。</li><li>丽春红-酸性品红染肌纤维/胞质 <b class="time">5–10 min</b>。</li><li>1% 磷钼酸分化 <b class="time">3–5 min</b>（胶原褪色、肌纤维保留红色为度）。</li><li>苯胺蓝或亮绿染胶原 <b class="time">5 min</b>，1% 醋酸快洗固色。</li><li>脱水、透明、封片（避免长时间无水乙醇褪色）。</li></ol>
+<p><b>判读：</b><span class="swatch" style="background:#2563eb"></span>胶原 蓝（或绿） <span class="swatch" style="background:#dc2626"></span>肌纤维/胞质/角蛋白 红 <span class="swatch" style="background:#1f2937"></span>核 黑蓝。<b>应用：</b>肝纤维化 METAVIR/Ishak 分期、心肌纤维化定量、肾间质纤维化面积比。<b>注意：</b>磷钼酸分化是成败点，需镜下控制；固定不足的组织胶原着色偏红，易误判。</p>
+
+<h3 class="method">3.4 网状纤维染色（Gomori 银氨法）</h3>
+<p><span class="tag">原理</span>网状纤维嗜银：银氨液中的银被纤维吸附，经甲醛还原为黑色金属银沉积。</p>
+<ol class="steps"><li>脱蜡至水 → 1% 高锰酸钾氧化 5 min → 2% 草酸漂白至无色。</li><li>2% 铁明矾敏化 5 min，水洗。</li><li>银氨液浸染（镜下控制至纤维呈清晰黑色），蒸馏水速洗。</li><li>20% 甲醛还原 2 min → 0.2% 氯化金调色 2 min → 5% 硫代硫酸钠定影 2 min。</li><li>核固红复染，脱水封片。</li></ol>
+<p><b>判读：</b>网状纤维黑，胶原淡黄/灰，核红。<b>应用：</b>肝硬化时小叶框架塌陷与假小叶判断；肝细胞癌巢周网状框架缺失/减少是重要辅助依据；骨髓纤维化分级（MF-0～3）。<b>注意：</b>全程用蒸馏水、忌金属器械接触银液；银液现配、避光。</p>
+
+<h3 class="method">3.5 弹力纤维染色（EVG，Verhoeff- Van Gieson）</h3>
+<p><span class="tag">原理</span>Verhoeff 铁苏木精特异结合弹力纤维呈黑蓝色，Van Gieson 品红-苦味酸复染胶原为红、肌为黄。</p>
+<ol class="steps"><li>脱蜡至水 → Verhoeff 液 <b class="time">15–30 min</b> 至全片深黑。</li><li>2% 三氯化铁分化，镜下控制：弹力纤维黑而清晰、背景灰黄即停（数秒至数分钟，最关键）。</li><li>5% 硫代硫酸钠去余碘 5 min，水洗。</li><li>Van Gieson 液复染 1–3 min，无水乙醇快速脱水（VG 易被乙醇洗脱，动作要快）。</li><li>透明、封片。</li></ol>
+<p><b>判读：</b>弹力纤维蓝黑、胶原红、肌/胞质黄。<b>应用：</b>动脉内弹力板断裂/复制（血管炎、动脉夹层）、静脉侵犯确认（结直肠癌 EVG 辅助判读静脉侵犯可提高检出率）、肺气肿弹力破坏。</p>
+
+<h3 class="method">3.6 刚果红染色（淀粉样物质）</h3>
+<p><span class="tag">原理</span>刚果红分子平行插入淀粉样蛋白的 β-折叠结构，普通光下橙红，偏振光下呈特征性苹果绿双折光——后者才是确诊依据。</p>
+<ol class="steps"><li>切片须 <b>6–10 μm</b>（薄于 6 μm 偏光不显），脱蜡至水。</li><li>碱性刚果红液 <b class="time">20–30 min</b>。</li><li>碱性乙醇快速分化数秒，水洗。</li><li>苏木精淡染核，脱水封片（或水性封片保留色彩更久）。</li></ol>
+<p><b>判读：</b>淀粉样物质橙红，偏振光下苹果绿。沉积部位：血管壁、肾小球、间质、心肌细胞间。<b>注意：</b>胶原在偏光下呈银白/淡黄，不可误作苹果绿；确诊后需进一步分型（见前沿：IHC 分型与质谱分型，AL vs ATTR 治疗完全不同）。脂肪抽吸、直肠黏膜、心内膜活检是常用取材。</p>
+<p><b>刚果红操作要点：</b>推荐 Puchtler 碱性法，NaCl 饱和液可提高特异性；切片 <b>8 µm 为佳</b>（Elghetany 1989：4–12 µm 均可，8 µm 对小沉积更敏感）。<b>光镜橘红仅为提示，偏光苹果绿双折光才是特异性标准。</b>偏光陷阱（El-Meanawy et al. Diagn Pathol 2019）：塑料盖片散射、带 λ 补偿器的检偏器致胶原假绿、非无应力物镜、封片剂/酒精分化干扰、镜台角度——须用偏光显微镜 + 360° 旋转镜台 + 玻璃盖片 + 已知阳性对照。刚果红<b>不能分型</b>，须结合质谱分型（AL vs AA 等）。</p>
+<p class="src">来源：<a href="https://casrai.org/guides/congo-red-staining" target="_blank" rel="noopener noreferrer">CASRAI Congo Red</a>；Elghetany et al. Ann Clin Lab Sci 1989;19(3):190；El-Meanawy et al. 2019（Springer 摘要）。</p>
+
+<h3 class="method">3.7 普鲁士蓝（Perls 铁染色）</h3>
+<p><span class="tag">原理</span>盐酸游离出组织中的 Fe³⁺，与亚铁氰化钾生成不溶性蓝色亚铁氰化铁（普鲁士蓝）。</p>
+<ol class="steps"><li>脱蜡至水。</li><li>Perls 液（2% 亚铁氰化钾 + 2% 盐酸等量现配）<b class="time">20–30 min</b>，蒸馏水洗。</li><li>核固红复染 5 min，脱水封片。</li></ol>
+<p><b>判读：</b>含铁血黄素呈蓝色颗粒，位于巨噬细胞/上皮胞质。<b>应用：</b>陈旧出血与色素鉴别（与黑色素、福尔马林色素区分）、血色病肝铁分级、骨髓可染铁（缺铁性贫血时消失）。<b>注意：</b>器皿忌铁锈污染造成假阳性；酸性固定液可溶出铁造成假阴性。</p>
+
+<h3 class="method">3.8 抗酸染色（Ziehl-Neelsen，Z-N）</h3>
+<p><span class="tag">原理</span>分枝杆菌壁含分枝菌酸，石炭酸复红加热/高浓度下穿透菌壁，酸性乙醇不能脱色（抗酸性），复染背景为蓝。</p>
+<ol class="steps"><li>脱蜡至水。</li><li>石炭酸复红 <b class="time">加热法 3–5 min</b>（或冷染法 Kinyoun 延长至 20–30 min），水洗。</li><li>3% 盐酸乙醇分化至背景近无色（镜下控制，过度分化菌体脱色）。</li><li>亚甲蓝复染 1–2 min，脱水封片。</li></ol>
+<p><b>判读：</b>抗酸杆菌鲜红、直或微弯、串珠状；背景与组织蓝。<b>注意：</b>组织中菌量远少于痰涂片，需多张连续切片、油镜多视野搜寻，阴性不能排除结核；弱抗酸菌（奴卡菌）需改良抗酸（1% 硫酸分化）；荧光法金胺 O 筛查更快，阳性再以 Z-N 确认。前沿补充见 PCR / Xpert MTB/RIF 与宏基因组测序（mNGS）在组织上的应用。</p>
+<p><b>Fite-Faraco 改良：</b>麻风杆菌抗酸性弱，脱蜡用矿物油:二甲苯（2:1），脱色用 <b>5% 硫酸</b>（更温和），勿用强酸酒精。ZN 细化：石炭酸品红加热蒸汽 10–15 min 或 56–60 °C 30 min，1% 酸酒精分化至无色，美蓝/孔雀绿衬染。分化不足假阳性、分化过度假阴性、衬染过深掩盖杆菌。</p>
+
+<h3 class="method">3.9 六胺银 GMS 与 PASM</h3>
+<p><span class="tag">原理</span>真菌壁多糖（GMS）或基底膜糖蛋白（PASM）经铬酸/高碘酸氧化出醛基，还原六胺银为黑色金属银。</p>
+<ol class="steps"><li>脱蜡至水 → 4% 铬酸（GMS）或 1% 高碘酸（PASM）氧化。</li><li>六胺银工作液 <b class="time">56–60 ℃，30–60 min</b>，镜下控制至菌体/基底膜黑而背景淡黄。</li><li>氯化金调色 → 硫代硫酸钠定影 → 亮绿（GMS）或 HE 复染（PASM）。</li><li>脱水封片。</li></ol>
+<p><b>判读：</b>GMS：曲霉（45° 分支分隔菌丝）、毛霉（宽大无隔、直角分支）、隐球菌、肺孢子菌包囊（杯状/塌陷乒乓球状）均黑染。PASM：肾小球基底膜黑，钉突、双轨征清晰。<b>注意：</b>银染温度与时间双控，过染背景全黑无法判读；GMS 不能区分菌种存活状态，需结合培养/分子。</p>
+<p><b>GMS 操作细化（Utah WebPath）：</b>2% 铬酸氧化（微波 45 s + 静置 5 min，或常规 4–5% 铬酸 60 °C 1 h）→ 1% 偏重亚硫酸钠 1 min → 六胺银工作液微波 70 s 或 60 °C 水浴 15–20 min 至棕黄 → 0.5% 金氯化 1 min → 5% 硫代硫酸钠 3 min → 亮绿衬染 1 min。首选对照：含曲霉+肺孢子菌的组织块。<b>铬酸为腐蚀/致癌物，银液须酸洗玻璃器皿，热液在通风橱操作；银液浑浊/镜面析出须重配。</b>组织 Gram 细化：结晶紫 1 min → 碘 30 s → 酒精分化 1–2 蘸 → 番红 45 s；分枝杆菌 Gram 不着色。钙染色细化：Alizarin Red S pH 4.2 直接螯合钙呈橘红，与 von Kossa（间接法）互为佐证。</p>
+<p class="src">来源：Utah WebPath GMS 卡 <a href="https://www.tau.ac.il/medicine/tau-only/webpath/histhtml/manuals/gms.pdf" target="_blank" rel="noopener noreferrer">tau.ac.il PDF</a>；<a href="https://casrai.org/guides/gms-stain" target="_blank" rel="noopener noreferrer">CASRAI GMS</a>。</p>
+
+<h3 class="method">3.10 Gram 染色（组织 Gram，Brown-Brenn 法）</h3>
+<p>结晶紫-碘媒染 → 丙酮-乙醇分化（数秒，最关键）→ 沙黄/复红复染。G⁺ 菌蓝紫、G⁻ 菌红。组织切片背景干扰大，判读须在坏死/脓肿区寻找成簇菌体；结果仅作初步分类，菌种以培养与质谱（MALDI-TOF）为准。</p>
+
+<h3 class="method">3.11 油红 O（脂肪染色）</h3>
+<p><span class="tag">关键限制</span>脂肪会被石蜡流程的乙醇/二甲苯溶掉，<b>必须用冰冻切片</b>。步骤：冰冻切片 8–10 μm → 60% 异丙醇润湿 → 油红 O 工作液 10–15 min → 60% 异丙醇分化 → 苏木精淡染核 → 水性封片（不可用树胶与二甲苯）。脂肪滴橙红、核蓝。用于肝脂肪变定量、脂肪肉瘤、皮脂腺肿瘤、肾/心肌脂质沉积。</p>
+
+<h3 class="method">3.12 Von Kossa（钙染色）</h3>
+<p>硝酸银与钙盐中的磷酸/碳酸根反应，经光照/还原剂还原为黑色金属银。注意：染的是阴离子而非钙离子本身，尿酸盐也可阳性，需结合偏光与临床。用于钙化灶确认、甲状旁腺/骨病变、钙化防御（钙化性尿毒症性小动脉病）。</p>
+<div class="frontier"><b>前沿 · 特殊染色的变化：</b>① 商品化即用型试剂盒 + 全自动特殊染色机（如 BenchMark Special Stains、Artisan）使银染、抗酸等手工差异大的项目实现标准化温控与计时；② 数字定量：Masson 胶原面积比、铁染色分级已可由图像分析软件自动测算，减少主观分级差异；③ 特殊染色不再单独判读，常与 IHC / 分子组成「形态-成分-蛋白-基因」证据链。</div>
+</section>
+
+<!-- 4 IHC -->
+<section class="chapter" id="ihc" data-cat="ihc">
+<h2>4 免疫组织化学 IHC</h2>
+<p class="ch-sub">在组织原位检测特定蛋白：是什么肿瘤、什么来源、什么分型、能否用某种靶向药，很多答案来自 IHC。</p>
+<div class="note"><b>核心指南 — CAP IHC 分析验证更新（2024）：</b>Goldsmith JD et al. Arch Pathol Lab Med. 2024;148(6):e111–e153. DOI: 10.5858/arpa.2023-0483-CP。所有 LDT 须分析验证，FDA 批准/cleared 检测须验证后方可报告；初始验证/核查应达 <b>≥90% 总体符合率</b>；<b>非预测性 LDT 最少 10 阳 + 10 阴，预测性 LDT 最少 20 阳 + 20 阴</b>，每种评分系统（如 HER2、PD-L1）须分别验证（各 20+20），主任认为可减少时须书面记录理由；验证组织应与临床病例相同固定/处理，细胞学固定不同须分别验证；改变检测条件后须再验证。另有 CLSI I/LA28-A2 为 FDA 认可共识标准。</div>
+<p class="src">来源：<a href="https://pubmed.ncbi.nlm.nih.gov/38391878/" target="_blank" rel="noopener noreferrer">PubMed 38391878</a>；<a href="https://aplm.kglmeridian.com/view/journals/arpa/148/6/article-pe111.xml" target="_blank" rel="noopener noreferrer">全文</a>；<a href="https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfStandards/detail.cfm?standard__identification_no=29272" target="_blank" rel="noopener noreferrer">CLSI I/LA28-A2 FDA 记录</a>。</p>
+<h4>抗原修复对照表</h4>
+<table><tr><th>方法</th><th>条件</th><th>注意</th></tr>
+<tr><td>HIER 热修复</td><td>枸橼酸盐 pH 6.0 或 Tris-EDTA pH 9.0，95–125 °C 15–40 min，冷却 20–30 min 至 &lt;40 °C</td><td>pH 9.0 对核抗原（ER、Ki-67）常更强但背景亦高；按说明书选择，不可随意互换</td></tr>
+<tr><td>PIER 酶修复</td><td>胰蛋白酶/胃蛋白酶/蛋白酶 K，37 °C 数分钟</td><td>过度消化致脱落/形态破坏</td></tr>
+<tr><td>无修复/联合</td><td>按验证数据</td><td>某些抗原修复反而破坏</td></tr></table>
+<p class="src">来源：HIER 缓冲液比较（引 Shi et al. J Histochem Cytochem 1997;45:327–343）；Imperial College IHC SOP。</p>
+<h4>检测系统与显色</h4>
+<ul><li><b>一抗必须报告克隆号</b>（如 ALK D5F3、ROS1 D4D6、HER2 4B5、ER SP1、PR 1E2）；单克隆 vs 多克隆、稀释度、孵育时间/温度均须验证。</li><li><b>ABC</b>（内源性生物素可致背景）→ <b>聚合物-HRP</b>（灵敏、无生物素干扰，当前主流）→ <b>TSA 放大</b>（见 §7）。</li><li><b>HRP+DAB → 棕色</b>（不溶于酒精/二甲苯，可永久封片、适合扫描；DAB 致癌 1B，见 §8）；<b>AP+Fast Red → 红色</b>（酒精可溶，须水性封片）。</li><li><b>内源性干扰：</b>过氧化物酶（红细胞/粒细胞）、生物素（肝/肾）、色素（黑色素/含铁血黄素/脂褐素）——须封闭与对照。</li></ul>
+<p><span class="tag">原理</span>一抗特异结合组织抗原 → 酶标二抗/聚合物检测系统结合一抗 → 底物显色（HRP + DAB → 棕黄；AP + Fast Red → 红）→ 苏木精复染定位。信号经聚合物/链霉亲和素多级放大。</p>
+<h4>详细步骤（HRP-DAB 法，石蜡切片）</h4>
+<ol class="steps">
+<li><b>切片与烤片：</b>3–4 μm 防脱片，60–65 ℃ 烤片 60 min。</li>
+<li><b>脱蜡至水：</b>二甲苯 2×10 min → 梯度乙醇至水（同 HE，须彻底）。</li>
+<li><b>抗原修复（决定成败）：</b>福尔马林交联掩蔽了抗原表位，需打开。① 热诱导表位修复 HIER（最常用）：柠檬酸盐缓冲液 pH 6.0 或 EDTA/Tris-EDTA pH 9.0，高压锅/微波/水浴 95–100 ℃ <b class="time">15–25 min</b>，自然冷却至室温；pH 9.0 修复强、适合多数核抗原，pH 6.0 较温和。② 酶修复 PIER：胰蛋白酶/胃蛋白酶 37 ℃ 数分钟，适用于少数对热敏感抗原。修复液选择必须按抗体说明书与本室验证，不可随意互换。</li>
+<li><b>阻断内源性酶：</b>3% H₂O₂ <b class="time">10 min</b>，灭活内源性过氧化物酶（红细胞、嗜酸粒细胞丰富组织尤为重要）。</li>
+<li><b>封闭：</b>正常血清/商品封闭液 10–20 min，减少非特异吸附（聚合物系统可简化）。</li>
+<li><b>一抗孵育：</b>按预实验确定的稀释度，室温 30–60 min 或 4 ℃ 过夜；全程湿盒防干。</li>
+<li><b>二抗/聚合物孵育：</b>HRP 聚合物二抗室温 <b class="time">20–30 min</b>，PBS 冲洗 3×3 min（每步之间均需充分冲洗）。</li>
+<li><b>DAB 显色：</b>现配 DAB，镜下控制 <b class="time">3–10 min</b>，阳性呈棕黄、背景将起未起时及时水洗终止。</li>
+<li><b>复染与封片：</b>苏木精淡染核 30 s–2 min → 分化返蓝 → 脱水透明 → 中性树胶封片。红色 AP 系统则用水性封片。</li>
+</ol>
+<h4>对照设置（缺一不可）</h4>
+<table><tr><th>对照</th><th>做法</th><th>不合格意味着</th></tr>
+<tr><td>阳性对照</td><td>已知阳性的组织（可与待测片同载玻片做在片对照）</td><td>全批结果不可信，可能假阴性</td></tr>
+<tr><td>阴性对照</td><td>以缓冲液/同型 IgG 代替一抗，其余同流程</td><td>有信号 = 非特异背景，不能判阳性</td></tr>
+<tr><td>内对照</td><td>切片内正常成分应有的表达（如血管内皮 CD31、淋巴细胞 CD3）</td><td>内对照不着色提示该片修复/染色失败</td></tr></table>
+<h4>判读四要素</h4>
+<ul><li><b>定位：</b>核（如 Ki-67、ER、TTF-1）、胞质（如 CK、Hep Par 1）、胞膜（如 HER2、PD-L1）、或核膜/核仁——定位不对即非特异。</li><li><b>强度与比例：</b>常用半定量：ER/PR 的 Allred 评分、HER2 的 0/1+/2+/3+ 分级、Ki-67 热点区百分比。</li><li><b>阈值：</b>PD-L1 的 TPS / CPS、HER2 低表达（1+ 或 2+/ISH−）等阈值直接决定用药资格，必须按病种指南执行。</li><li><b>结合形态：</b>IHC 永远辅助 HE，不能脱离形态单独下诊断。</li></ul>
+<h4>常用抗体面板（示例逻辑）</h4>
+<table><tr><th>问题</th><th>一线面板思路</th></tr>
+<tr><td>低分化肿瘤来源不明</td><td>广谱 CK、CK7/CK20、TTF-1、P40/P63、CD45、SOX10、Syn/CgA 先分癌/淋巴瘤/黑色素瘤/肉瘤大方向</td></tr>
+<tr><td>肺腺癌 vs 鳞癌</td><td>TTF-1、Napsin A（腺） vs P40、CK5/6（鳞）</td></tr>
+<tr><td>乳腺癌分子分型替代</td><td>ER、PR、HER2、Ki-67</td></tr>
+<tr><td>肝细胞 vs 转移癌</td><td>Hep Par 1、Arginase-1、Glypican-3、AFP</td></tr>
+<tr><td>淋巴瘤分型</td><td>CD20、CD3、CD5、CD10、BCL6、MUM1、Cyclin D1 等按形态逐层加做</td></tr></table>
+<h4>故障排查</h4>
+<table><tr><th>现象</th><th>原因</th><th>对策</th></tr>
+<tr><td>全阴性（含对照）</td><td>修复不足、一抗失效、DAB 失效</td><td>核查修复温度时间、抗体效期、重配 DAB</td></tr>
+<tr><td>待测阴性但对照阳性</td><td>该组织固定过久/脱钙过度、抗原真阴性</td><td>换修复 pH、延长一抗；结合其他标记</td></tr>
+<tr><td>背景弥漫棕黄</td><td>H₂O₂ 阻断不足、一抗过浓、干片、冲洗不足</td><td>延长阻断、稀释一抗、杜绝干片</td></tr>
+<tr><td>边缘着色（边缘效应）</td><td>试剂未覆盖全片、孵育中干燥</td><td>足量试剂、湿盒、画圈笔疏水圈完整</td></tr>
+<tr><td>核抗原着色弱</td><td>pH 6.0 修复强度不足</td><td>改 pH 9.0 修复并重新验证</td></tr></table>
+<p class="warn">⚠️ 脱钙标本（骨、骨髓）酸脱钙会严重破坏抗原与核酸：优先 EDTA 脱钙，并在此类标本报告中注明 IHC/分子结果的局限。</p>
+<h4>判读与评分总表</h4>
+<table><tr><th>标志物</th><th>评分/阈值</th><th>指南出处</th></tr>
+<tr><td>ER / PgR（乳腺）</td><td><b>≥1% 核阳性=阳性；&lt;1%=阴性；ER 1–10%=ER 低阳性，须加注释</b>；DCIS 测 ER 推荐、PgR 可选</td><td>Allison et al. ASCO/CAP 2020, DOI 10.1200/JCO.19.02309</td></tr>
+<tr><td>HER2（乳腺）</td><td>0：无染色或 ≤10% 不完全微弱；1+：&gt;10% 不完全微弱；2+：&gt;10% 不完全弱–中或 ≤10% 完全强（<b>须 ISH</b>）；3+：&gt;10% 完全强。<b>HER2-low = 1+ 或 2+/ISH−</b></td><td>Wolff et al. ASCO/CAP 2023, J Clin Oncol 41:3867–3872</td></tr>
+<tr><td>HER2（胃癌）</td><td>3+ 或 2+/ISH+ = 阳性；2026 指南细分高/中/低/不表达</td><td>胃癌生物标志物指南 2026, Chin J Pathol 2026;55(9):803–811</td></tr>
+<tr><td>PD-L1</td><td><b>TPS</b>（NSCLC 肿瘤细胞%）、<b>CPS</b>（头颈/胃/宫颈等）、<b>IC</b>（SP142）、<b>TC</b>（SP263/28-8）。克隆 22C3/28-8/SP142/SP263 <b>不可互换</b>（Blueprint：前三者肿瘤染色相近，SP142 较少）。例：NSCLC TPS ≥1%/≥50%，TNBC CPS ≥10（22C3）</td><td>中国 PD-L1 共识 2021；Blueprint 研究</td></tr>
+<tr><td>Ki-67</td><td>核阳性%（热点计数 ≥500–1000 细胞）；阈值随瘤种</td><td>WHO 第 5 版各卷</td></tr>
+<tr><td>MMR</td><td>MLH1/PMS2/MSH2/MSH6 核缺失=dMMR，须内对照阳性方可判缺失</td><td>CAP/中国共识</td></tr>
+<tr><td>ALK（肺）</td><td>Ventana D5F3：任何%强颗粒胞质=阳性（二分类）；弱/局灶须 FISH/NGS 确认</td><td>Lindeman 2018</td></tr>
+<tr><td>MET（肺，中国）</td><td>SP44 常用；Clinical Score（强度×%），≥50% 强染色为多项研究入组阈值；报告须含平台/克隆号/二抗/各强度%</td><td>MET IHC 共识 2023；MET 异常诊疗共识 2025</td></tr></table>
+<p class="src">来源：Wolff 2023 <a href="https://pubmed.ncbi.nlm.nih.gov/37284804/" target="_blank" rel="noopener noreferrer">PubMed 37284804</a>；Ivanova et al. HER2 标准化报告 2024 <a href="https://link.springer.com/article/10.1007/s00428-023-03656-w" target="_blank" rel="noopener noreferrer">Springer</a>；Allison 2020 <a href="https://pubmed.ncbi.nlm.nih.gov/31928404/" target="_blank" rel="noopener noreferrer">PubMed 31928404</a>；PD-L1 综述 Thieme 10.1055/s-0042-1748797；MET 共识综述 <a href="https://news.qq.com/rain/a/20251030A05X9Z00" target="_blank" rel="noopener noreferrer">2025-10-30</a>。预测性标志物须报告对照状态，尤其 0–10% 病例（Allison 2020）。</p>
+<div class="frontier"><b>前沿 · </b>① 全自动 IHC 平台（BenchMark ULTRA、Leica BOND、Dako Omnis）实现修复-染色-复染全流程封闭标准化与单片质控追踪；② 双染/多染 IHC（一张片两种颜色，如 P40+TTF-1、Ki-67+CK）节省小活检组织；③ 伴随诊断标准化：PD-L1 不同克隆（22C3、28-8、SP263、SP142）与平台不可随意互换，实验室须做一致性验证并参加 NordiQC、CAP 等室间质评；④ AI 辅助判读：HER2、Ki-67、PD-L1 的 AI 计数已进入临床辅助，显著降低观察者间差异。</div>
+</section>
+
+<!-- 5 IF -->
+<section class="chapter" id="if" data-cat="ihc">
+<h2>5 免疫荧光 IF</h2>
+<p class="ch-sub">用荧光素代替酶显色，灵敏度高、可多标共定位，是肾活检与自身免疫性皮肤病的标准技术。</p>
+<p><span class="tag">原理</span>荧光素（FITC 绿、TRITC/Cy3 红、Cy5 远红等）标记抗体，激发光下发荧光。直接法：荧光一抗直达抗原，快但灵敏度低；间接法：未标一抗 + 荧光二抗，信号放大、可多标。</p>
+<ol class="steps"><li><b>取材（与石蜡完全不同）：</b>肾活检/皮肤组织须<b>新鲜冰冻</b>，OCT 包埋、−80 ℃ 保存，不可先经福尔马林固定（石蜡 IF 需特殊消化流程，灵敏度下降）。</li><li>冰冻切片 3–5 μm，丙酮固定 10 min，风干。</li><li>PBS 洗 → 一抗（肾活检常规面板：IgG、IgA、IgM、C3、C1q、C4d、κ、λ、纤维蛋白原）室温/37 ℃ 30–60 min，避光湿盒。</li><li>PBS 洗 3×5 min（间接法加荧光二抗再洗）。</li><li>甘油缓冲液水性封片，荧光显微镜立即观察并拍照存档（荧光会淬灭）。</li></ol>
+<p><b>判读：</b>部位（系膜区/毛细血管壁/基底膜/小管）、模式（颗粒状 vs 线状——抗 GBM 病为线状 IgG，是经典鉴别点）、强度（−～3+）、轻链限制性（κ/λ 单一着色提示单克隆）。<b>注意：</b>全程避光；切片不可久存；必须与光镜（HE/PAS/PASM/刚果红）+ 电镜三联判读，缺 IF 的肾活检是不完整的。</p>
+<h4>IF 细化：标本、面板与报告</h4>
+<ul><li><b>肾穿：</b>新鲜组织优先做 IF（取材时先分 IF 标本，避免福尔马林/戊二醛污染），OCT 包埋、冰冻切片 4–5 µm；常规 panel：<b>IgG、IgA、IgM、C3、C1q、白蛋白、纤维蛋白原、κ、λ</b>（直接法 FITC）；C4d 常用间接法。石蜡 IF（蛋白酶消化后）为无冰冻组织时的补救，对轻链/单克隆沉积有价值。</li><li><b>皮肤：</b>3–4 mm 环钻，<b>Michel 运输液</b>（饱和硫酸铵）保存运输最佳，洗去后速冻，或直接速冻（异戊烷/液氮）。DIF：PBS 洗 → FITC 单特异抗体 37 °C 45 min–1 h → PBS 洗 → 缓冲甘油封片镜检。IIF：患者血清稀释滴定 + 底物（猴食管/正常人皮肤），可滴定、灵敏度更高。</li><li><b>报告须含：</b>部位、强度（0–3+）、分布（颗粒/线形、节段/弥漫）。举例：IgA 肾病（系膜 IgA 为主）、狼疮「满堂亮」、膜性肾病（毛细血管壁 IgG 颗粒）、抗 GBM（线形 IgG）；皮肤：天疱疮（细胞间网状 IgG）、大疱性类天疱疮（基底膜带线形 IgG/C3）。</li></ul>
+<h4>自发荧光与淬灭</h4>
+<p>来源：福尔马林醛基、脂褐素、红细胞、胶原/弹性纤维、石蜡。对策：优选冰冻、缩短固定；化学淬灭——<b>Sudan Black B</b>（0.3% in 70% 乙醇，脂褐素最有效，但红/远红通道自身有荧光）、<b>TrueBlack®</b>（改良型，红/远红背景低，更适合多色，但可降低总信号，须验证）、NaBH₄、硫酸铜、台盼蓝、光漂白；选远红/近红外荧光素、窄带滤光片、光谱拆分；设未染色对照。Yang et al. Wellcome Open Res 2017;2:79 比较结论：Sudan Black B 与 TrueBlack 最稳定。</p>
+<p class="src">来源：肾 IF 综述 Glomerular Dis 2024;4:227–240 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11644094/" target="_blank" rel="noopener noreferrer">PMC11644094</a>；Biotium 自发荧光技术提示；Yang 2017；Nazir et al. J Immunol Methods 2021;496:113097（种属/组织依赖性提示）。</p>
+<div class="frontier"><b>前沿 · </b>石蜡免疫荧光（IF-P，经蛋白酶消化）在冰冻组织耗尽时可挽救肾活检诊断，并能揭露冰冻 IF 被掩蔽的轻链沉积（masked deposits）；共聚焦与多光谱成像使 IF 从定性走向定量共定位分析，并与第 7 节多重荧光衔接。</div>
+</section>
+
+<!-- 6 ISH -->
+<section class="chapter" id="ish" data-cat="ihc frontier">
+<h2>6 原位杂交 ISH：FISH / CISH / RNAscope</h2>
+<p class="ch-sub">在组织原位检测 DNA/RNA 序列：基因扩增、易位、缺失与病毒/基因表达。</p>
+<table><tr><th>技术</th><th>靶标</th><th>信号</th><th>典型应用</th></tr>
+<tr><td>FISH</td><td>DNA（扩增/易位/缺失）</td><td>荧光探针点</td><td>HER2 扩增、ALK/ROS1 易位、1p/19q 共缺失、MDM2 扩增</td></tr>
+<tr><td>CISH / SISH</td><td>DNA</td><td>显色（明场可看）</td><td>HER2 检测的明场替代，可与形态同视野</td></tr>
+<tr><td>EBER-ISH</td><td>病毒 RNA</td><td>显色核信号</td><td>EB 病毒相关肿瘤（鼻咽癌、EBV+ 淋巴瘤）金标准</td></tr>
+<tr><td>RNAscope</td><td>mRNA（单分子）</td><td>点状显色/荧光</td><td>低丰度转录本、HPV E6/E7 mRNA、新型标志物验证</td></tr></table>
+<h4>FISH 关键步骤（浓缩版）</h4>
+<ol class="steps"><li>3–5 μm 防脱片，脱蜡至水，预处理（热 + 蛋白酶消化，消化程度是成败关键）。</li><li>探针与靶 DNA 共变性（约 75–85 ℃，数分钟）→ 37 ℃ 杂交过夜。</li><li>严格洗涤去除非特异结合 → DAPI 复染核。</li><li>荧光显微镜计数：按指南计数规定数量肿瘤核（如 HER2 计 20 个核，算 HER2/CEP17 比值与平均拷贝数）。</li></ol>
+<p><b>注意：</b>消化不足信号弱、过度则核形态破坏；计数区须由病理医师在 HE 对照片上圈定肿瘤区；临界结果需增加计数或换方法复核。</p>
+<h4>HER2 ISH 五组判读（ASCO/CAP 2018，2023 肯定）</h4>
+<table><tr><th>组别</th><th>HER2/CEP17 比值</th><th>HER2 信号/细胞</th><th>结论</th></tr>
+<tr><td>Group 1</td><td>≥2.0</td><td>≥4.0</td><td>阳性</td></tr>
+<tr><td>Group 2</td><td>≥2.0</td><td>&lt;4.0</td><td rowspan="3"><b>须结合 IHC 综合判读、复核，必要时换块/换方法，不可单凭比值下结论</b></td></tr>
+<tr><td>Group 3</td><td>&lt;2.0</td><td>≥6.0</td></tr>
+<tr><td>Group 4</td><td>&lt;2.0</td><td>4.0–&lt;6.0</td></tr>
+<tr><td>Group 5</td><td>&lt;2.0</td><td>&lt;4.0</td><td>阴性</td></tr></table>
+<p>算法：IHC 2+ → reflex ISH；0/1+ 阴性、3+ 阳性一般不需 ISH。计数至少 20 个（常 20–60 个）肿瘤核。HER2-low（1+ 或 2+/ISH−）转移性患者可考虑 T-DXd，IHC 0 vs 1+ 区分现具临床意义，报告须加注释（Wolff 2023；DESTINY-Breast04 背景）。</p>
+<h4>ALK / ROS1 FISH 与肺癌分子指南</h4>
+<ul><li><b>Lindeman CAP/IASLC/AMP 2018：</b>所有晚期肺腺癌须测 ROS1（强推荐）；ALK IHC 为 FISH 等效替代；ROS1 IHC 为筛查，阳性须分子/细胞遗传学确认；NGS panel 优先于多单基因；检测须能检出 ≥20% 肿瘤细胞含量标本；<b>周转时间 ≤10 个工作日</b>。</li><li><b>FISH 阈值：</b>计数 ≥50 个非重叠肿瘤核；<b>≥15% 核出现分离信号（红绿间距 ≥2 个信号直径）或单个红色（3′)信号 = 阳性</b>；&lt;15% 阴性；临界 10–15% 加计数/复核。切片 2 µm。</li><li><b>其他 ISH：</b>胃癌 HER2（IHC 2+ 须 ISH）、1p/19q 共缺失、MYCN 扩增、HPV RNA-ISH、EBER-ISH。陷阱：自发荧光、固定过度/消化不当、核重叠、肿瘤异质性、CEP17 多体致比值假象（须看绝对拷贝数）。</li></ul>
+<p class="src">来源：Lindeman 2018 <a href="https://www.cap.org/wp-content/uploads/documents/2018-lung-update-summary.pdf" target="_blank" rel="noopener noreferrer">CAP 摘要 PDF</a>；ALK D5F3/FISH 文献 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11496193/" target="_blank" rel="noopener noreferrer">PMC11496193</a>。</p>
+<div class="frontier"><b>前沿 · </b>多重 FISH 与 RNAscope 多通道版已可在一张片上同时看 3–4 个转录本，是空间转录组（第 7 节）的单分子验证工具；自动化 FISH + AI 自动核计数正在替代纯人工计数。</div>
+</section>
+
+<!-- 7 Frontier -->
+<section class="chapter" id="frontier" data-cat="frontier">
+<h2>7 前沿进展：染色正在变成「空间数据」</h2>
+<p class="ch-sub">传统染色一张片看 1–2 个指标。前沿方向只有一个主线：同一张切片上同时看几十个指标，并保留空间位置，再由计算机定量。</p>
+
+<h3 class="method">7.1 多重免疫荧光 mIF 与酪胺信号放大（TSA）</h3>
+<p>原理：每轮「一抗 → HRP 二抗 → 酪胺-荧光素沉积（共价结合，不随抗体洗脱）→ 微波剥离抗体」，循环 6–9 轮，最后 DAPI 染核、多光谱成像拆分重叠光谱。代表方案：Opal 多色试剂盒 + Vectra/PhenoImager 多光谱成像。产出：PD-1、PD-L1、CD8、CD68、FoxP3、CK 等在同一组织微环境中的共定位与距离分析（如 CD8⁺ T 细胞距肿瘤细胞的距离），是肿瘤免疫微环境研究与免疫治疗标志物的主流工具。难点：每轮顺序与剥离验证、光谱串色校正、自发荧光扣除。</p>
+<p><b>量化参数：</b>TSA-Opal 标准 <b>6–8 plex（+DAPI 为 9 色）</b>，PhenoImager HT/Fusion 单次扫描成像；STAR Protocols 2026 报道顺序漂白–染色法可将 TSA-mIF 从 6 扩至 <b>16 plex</b>（FFPE 人癌/淋巴组织，QuPath 分析）。CODEX/PhenoCycler 约 <b>40–60 plex</b>；IMC/MIBI 约 <b>40 plex</b> 金属标记、无自发荧光/光谱重叠，但分辨率 ~1 µm、通量低、组织破坏性。GeoMx DSP：RNA ~18,000 基因 / 蛋白 ~100+，ROI 50–600 µm。</p>
+<p class="src">来源：Akoya PhenoImager Opal 手册；STAR Protocols 2026 S2666-1667(26)00459-4；Liu et al. Front Immunol 2025;16:1617906；空间蛋白质组学综述 Precis Clin Med 2025。</p>
+
+<h3 class="method">7.2 超多重成像：CODEX / PhenoCycler、IMC、MIBI</h3>
+<table><tr><th>技术</th><th>标记方式</th><th>通道数</th><th>特点</th></tr>
+<tr><td>CODEX / PhenoCycler</td><td>DNA 条形码抗体 + 荧光互补链循环显像</td><td>40–60+</td><td>荧光成像，分辨率高，循环温和</td></tr>
+<tr><td>成像质谱流式 IMC</td><td>金属同位素标记抗体 + 激光消融质谱</td><td>40+</td><td>无自发荧光、无串色；速度慢、组织被消融</td></tr>
+<tr><td>MIBI-TOF</td><td>金属标记抗体 + 离子束质谱成像</td><td>40+</td><td>分辨率可达亚细胞级，设备稀缺</td></tr></table>
+
+<h3 class="method">7.3 空间转录组与空间蛋白组</h3>
+<ul><li><b>10x Visium：</b>切片贴在带空间条形码的捕获区上，全转录组测序后把表达量映射回组织坐标——染色（HE 配准）是其空间定位的底图。</li><li><b>Xenium / MERFISH / CosMx：</b>原位单分子成像路线，亚细胞分辨率、数百至数千基因面板，与 RNAscope 同源逻辑的规模化。</li><li><b>GeoMx DSP：</b>在显微镜下圈选感兴趣区（ROI），紫外光切下条形码分别定量蛋白/RNA，适合 FFPE 临床样本回顾研究。</li><li>共同意义：病理医师的「圈区与形态判读」成为组学数据的入口，染色质量直接决定空间数据质量。</li></ul>
+
+<h4>空间转录组平台对照</h4>
+<table><tr><th>平台</th><th>原理</th><th>分辨率</th><th>规模</th></tr>
+<tr><td>Visium v1/v2</td><td>空间条形码捕获</td><td>55 µm（多细胞）</td><td>全转录组/靶向 ~20,000</td></tr>
+<tr><td>Visium HD</td><td>高密度条形码</td><td><b>2 µm（单细胞级）</b></td><td>靶向 ~20,000</td></tr>
+<tr><td>Xenium</td><td>垫锁探针+滚环扩增</td><td>亚细胞</td><td>靶向 5,000 基因</td></tr>
+<tr><td>CosMx SMI</td><td>分支探针杂交</td><td>亚细胞</td><td>6,000 基因 / 70 蛋白</td></tr>
+<tr><td>MERFISH</td><td>组合条形码 FISH</td><td>50–100 nm 亚细胞</td><td>100–1,000 基因</td></tr>
+<tr><td>Stereo-seq</td><td>DNA 纳米球阵列</td><td>亚细胞–单细胞</td><td>全转录组</td></tr></table>
+<p><b>2025 头对头基准：</b>Wang et al. Nat Commun 2025;16:10215 在 33 种 FFPE 肿瘤/正常组织微阵列比较 Xenium/MERSCOPE/CosMx：Xenium 每基因转录本数最高且特异性不降；三者均可空间分型，但假发现率/分割误差不同。Ozirmak Lermi et al. Nat Commun 2025;16:8499 提示探针设计是数据质量关键。<b>结论：无「最好」平台，只有最适合问题/样本/预算的平台。</b>临床转化现状：多为研究工具，FFPE 兼容是前提（&gt;90% 临床标本为 FFPE），尚无统一临床指南/质控标准——<b>研究前沿 ≠ 常规诊断</b>。</p>
+<p class="src">来源：<a href="https://www.nature.com/articles/s41467-025-64990-y" target="_blank" rel="noopener noreferrer">Nat Commun 2025;16:10215</a>。</p>
+<h3 class="method">7.4 数字病理与 AI 定量、虚拟染色</h3>
+<ul><li><b>全切片成像 WSI：</b>染色切片扫描为数字切片后，AI 做 Ki-67/HER2/PD-L1 自动计数、Masson 纤维化面积、肿瘤微环境细胞分类，工具如 QuPath（开源）、HALO。</li><li><b>虚拟染色（Virtual Staining）：</b>深度学习从自发荧光/定量相位等无标记图像直接生成 HE、PAS、Masson 等效果图，已有多项回顾性研究显示与真实染色高度一致；优势是省组织、省时间、可对同一组织生成多种「染色」，但监管与前瞻验证未完成，现阶段定位为研究与辅助。</li><li><b>受激拉曼组织学 SRH：</b>新鲜组织无染色、数分钟生成类 HE 图像用于术中快速诊断，是「不染色」的染色替代路线代表。</li></ul>
+<h4>WSI 验证与 FDA 里程碑</h4>
+<ul><li><b>CAP WSI 验证 2022 更新</b>（Evans et al. Arch Pathol Lab Med 2022;146:440–450）：每种应用 <b>≥60 例、同一观察者 WSI vs 玻片一致性 ≥95%、洗脱间隔 ≥2 周</b>（3 项强推荐 + 9 项良好实践）；另 +20 例覆盖 IHC/特殊染色等附加应用。</li>
+<li><b>FDA：</b>Paige Prostate Detect（2021，首个 de novo 病理 AI）；Ibex Galen Second Read（2025 年 2 月 510(k)）；<b>ArteraAI Prostate（2025 年 8 月 de novo，首个兼具预后与预测信息的 AI 病理工具，NCCN 前列腺 2A 类，含预定变更控制计划）</b>；Paige PanCancer Detect 2025 年 4 月获突破性器械认定。</li>
+<li><b>虚拟染色证据：</b>Latonen et al. Trends Biotechnol 2024;42(9):1177 综述；Pati et al. Nat Mach Intell 2024 VirtualMultiplexer（仅 HE 生成多重 IHC 虚拟图像，专家盲测难辨）；HKUST DGR（Nat Commun 2025–2026，盲测辨别准确率 ~52%，近随机）。<b>风险是「幻觉染色」——模型可能生成不存在的阳性，目前不可替代诊断染色。</b></li>
+<li><b>监管警示：</b>CAP 2025 检查表新增数字病理章节（GEN.50630），CAP 2026 年 2 月致 HHS 信函强调临床 AI 须在 CLIA 主任监督下本地验证；CMS 2025 年 7 月拟议规则方向相反——监管尚未定型，须跟踪最新版。</li></ul>
+<p class="src">来源：Evans 2022 <a href="https://pubmed.ncbi.nlm.nih.gov/34003251/" target="_blank" rel="noopener noreferrer">PubMed 34003251</a>；Latonen 2024 Trends Biotechnol；FDA 里程碑据 Medscape、PathologyOutlines 2026 年综述。</p>
+
+<h3 class="method">7.5 自动化、快速化与绿色化</h3>
+<ul><li>HE、IHC、特殊染色、ISH 已可在同一实验室自动化平台流水线完成，条码追踪每张切片的试剂批次与时间，满足 ISO 15189 溯源要求。</li><li>术中快速 IHC（约 20 min 级）用于冰冻诊断困难病例（如甲状腺、脑肿瘤术中辅助）。</li><li>二甲苯替代剂、甲醛中和与 DAB 规范处置等绿色病理措施逐步成为实验室评审项。</li></ul>
+</section>
+
+<!-- 8 QC -->
+<section class="chapter" id="qc" data-cat="routine special ihc">
+<h2>8 质控、通用故障排查与安全</h2>
+<h4>每日/每批质控清单</h4>
+<ul class="checklist"><li>HE 每日首染片镜下核查：核蓝紫清晰、红蓝对比分明</li><li>特殊染色与 IHC 阳性对照先行判读，对照不合格整批重做</li><li>染液效期与过滤记录、修复液 pH 实测、冰箱/水浴温度记录</li><li>参加室间质评（CAP、NordiQC、国内临检中心）并复盘失分项目</li></ul>
+<h4>质量体系</h4>
+<ul><li><b>ISO 15189:2022</b>（第 4 版，2022 年 12 月，替代 2012 版）：覆盖检验前–中–后全过程，新增风险管理、信息系统、患者安全；<b>第 7.3.7 条</b>保证结果有效性——7.3.7.1 总则、7.3.7.2 室内质控（基于风险的频率、失控不得放行）、7.3.7.3 室间质评（EQA）。实验室是「认可」而非「认证」。</li><li><b>CAP LAP + 中国 CNAS：</b>CAP 检查表将前处理、IHC 验证、WSI 验证纳入 ANP 检查项；中国按 CNAS-GL048 与 PATH-01–13 评审。</li><li><b>室内质控：</b>每日查试剂/仪器/水质/温湿度，记录批号/效期/操作者，定期统计 HE/IHC 优良率（PATH-04/05）；失控 → 停发、追溯、CAPA。</li></ul>
+<h4>EQA / 能力验证对照</h4>
+<table><tr><th>项目</th><th>频率/规模</th><th>特点</th></tr>
+<tr><td>NordiQC</td><td>每年 3 轮，每轮 5 标志物，90+ 抗体</td><td>金标准；Optimal/Good/Borderline/Poor 评分</td></tr>
+<tr><td>UK NEQAS ICC &amp; ISH</td><td>每年 6 次</td><td>IHC、FISH/ISH 全面评估</td></tr>
+<tr><td>CAP PT</td><td>每年 2–4 次</td><td>预测标志物专项</td></tr>
+<tr><td>中国国家/省级质控中心</td><td>按年度计划</td><td>PATH-10 IHC 室间质评、PATH-11 分子室间质评合格率</td></tr></table>
+<p><b>EQA 失败处理：</b>Borderline/Poor → 立即停用方案、优化抗体/修复/检测系统、复测、记录、必要时换克隆/平台。<b>内部质控合格不能替代 EQA</b>（内控只发现批内问题，EQA 才能发现系统性校准偏差）。</p>
+<p class="src">来源：ISO 15189:2022 指南页；NordiQC 介绍（Croat Med J 2005;46:368–371）。</p>
+<h4>通用故障速查</h4>
+<table><tr><th>故障</th><th>定位</th><th>常见原因 → 纠正</th></tr>
+<tr><td>全局过淡</td><td>固定→切片→染色</td><td>固定不足、厚薄不当、试剂过期、时间短</td></tr>
+<tr><td>过深/背景高</td><td>分化/封闭/洗涤</td><td>分化不足、封闭不足、抗体过浓、洗涤不足</td></tr>
+<tr><td>假阳性</td><td>对照</td><td>内源性酶/生物素、色素、分化不足</td></tr>
+<tr><td>假阴性</td><td>对照+修复</td><td>固定过度、修复不足、抗体失效、白片久置抗原丢失</td></tr>
+<tr><td>FISH 无/弱信号</td><td>固定/消化</td><td>固定过度、蛋白酶不足/过度、探针失效</td></tr></table>
+<h4>安全要点</h4>
+<ul><li><b>甲醛/福尔马林（OSHA，美国标准，中国按 GBZ 2.1 执行，数值可能不同）：</b>PEL 0.75 ppm（8 h TWA）、STEL 2.0 ppm（15 min）、行动水平 0.5 ppm（29 CFR 1910.1048）；已知人类致癌物，年培训、医疗监护、洗眼器、通风。</li><li><b>二甲苯：</b>OSHA PEL 100 ppm（8 h TWA），ACGIH 建议 STEL 150 ppm；中枢抑制、皮肤刺激、易燃；丁腈手套仅防溅，久触须换耐二甲苯手套。</li><li><b>DAB：致癌 1B（H350）、致突变 2（H341）</b>，戴手套/护目镜/防护服，废液按化学废物处置，孕妇避免接触。</li><li>二甲苯、甲醛：通风橱操作，职业暴露监测；DAB 失活处理后按危废处置，禁止直接排入下水。</li><li>银液、铬酸、石炭酸：腐蚀/毒性试剂专柜存放，废液分类收集。</li><li>高压修复锅：冷却至可开盖温度后开盖，防烫伤与气溶胶。</li></ul>
+</section>
+
+<!-- 9 Summary -->
+<section class="chapter" id="summary">
+<h2>9 本章小结与思考题</h2>
+<div class="box"><p style="margin:0"><b>一句话总结：</b>HE 回答形态，特殊染色回答成分，IHC 回答蛋白，ISH 回答基因，多重与空间技术回答「谁在谁旁边」——五层证据逐级递进，任何一层都不能跳过前一层单独下结论。</p></div>
+<div class="note"><b>三句话小结：</b>染色是从「看见形态」到「看见分子」的连续谱——HE 回答是什么组织/肿瘤，特殊染色回答有什么物质/微生物，IHC/IF 回答表达什么蛋白，ISH/FISH 回答基因发生了什么改变，空间组学与数字病理正在把四层信息叠加在同一张切片上。<b>所有染色质量的上限由前处理决定，下限由对照与质控守住。没有对照的结果不可报告，没有验证的检测不可用于患者。</b></div>
+<ol><li>为何 Harris 必须分化而 Mayer 不必？若误将 Mayer 做酸酒精分化会发生什么？</li><li>同一肝穿，PAS、PAS-D、Masson、网状纤维、Perls 各自回答什么？PAS-D 与 PAS 相同说明什么？</li><li>刚果红光镜阳性但偏光无苹果绿，能否诊断淀粉样变？下一步做什么？</li><li>肾穿 IF 标本误入福尔马林，有何补救？与冰冻 IF 敏感性有何差异？</li><li>HER2 IHC 2+、ISH Group 2 应如何报告与处理？</li><li>PD-L1 22C3 CPS 5 与 SP142 IC 5% 能否换算？为什么？</li><li>ALK IHC（D5F3）强阳性但 FISH 阴性，可能原因与下一步？</li><li>为新抗体（如 Claudin 18.2）设计验证方案：需多少阳/阴例？符合率阈值？哪些条件改变须再验证？</li><li>Oil Red O 为何不能用石蜡切片？只有石蜡块时如何间接评估脂肪变？</li><li>虚拟染色生成的「HER2 阳性」能否作诊断依据？列至少三条反对理由与一条研究价值理由。</li><li>（开放）HE 优良率（PATH-04）连续两季度 &lt;90%，按人–机–料–法–环列排查清单与 CAPA。</li><li>（开放）比较 Visium、Xenium、CosMx 在「回顾性 FFPE 肺癌队列找三级淋巴结构」上的优劣。</li><li>一张肝活检怀疑淀粉样变：你会开哪几种染色？刚果红切片为什么要切厚？确诊后为什么还要分型？</li><li>IHC 全片无信号（含阳性对照）：按什么顺序排查？若仅待测片阴性、对照阳性，又该如何解释？</li><li>Masson 与网状纤维都能看「纤维」，二者在肝纤维化评估中分工有何不同？</li><li>mIF 相比连续切片 IHC，在肿瘤微环境研究中多了什么信息？代价是什么？</li><li>虚拟染色若要进入临床诊断，还需要跨过哪些验证与监管门槛？</li></ol>
+</section>
+
+<!-- References -->
+<section class="chapter" id="refs">
+<h2>参考文献与出处</h2>
+<p class="ch-sub">本章依据的主要指南、共识与关键文献如下。特殊染色的操作数值多为常用范围，具体以试剂盒说明书与本实验室验证为准。</p>
+<ol class="refs">
+<li>Goldsmith JD et al. Principles of Analytic Validation of IHC Assays: Guideline Update. Arch Pathol Lab Med. 2024;148(6):e111–e153. DOI:10.5858/arpa.2023-0483-CP. <a href="https://pubmed.ncbi.nlm.nih.gov/38391878/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/38391878/</a></li>
+<li>Wolff AC et al. HER2 Testing in Breast Cancer: ASCO/CAP Guideline Update. J Clin Oncol. 2023;41:3867–3872. DOI:10.1200/JCO.22.02864. <a href="https://pubmed.ncbi.nlm.nih.gov/37284804/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/37284804/</a></li>
+<li>Allison KH et al. ER and PgR Testing in Breast Cancer: ASCO/CAP Guideline Update. J Clin Oncol. 2020;38(12):1346–1366. DOI:10.1200/JCO.19.02309. <a href="https://pubmed.ncbi.nlm.nih.gov/31928404/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/31928404/</a></li>
+<li>Compton CC et al. Preanalytics and Precision Pathology. Arch Pathol Lab Med. 2019;143(11):1346–1363. DOI:10.5858/arpa.2019-0009-SA.</li>
+<li>Lindeman NI et al. Updated Molecular Testing Guideline for Lung Cancer: CAP/IASLC/AMP 2018 Update. <a href="https://www.cap.org/wp-content/uploads/documents/2018-lung-update-summary.pdf" target="_blank" rel="noopener noreferrer">https://www.cap.org/wp-content/uploads/documents/2018-lung-update-summary.pdf</a></li>
+<li>Evans AJ et al. Validating WSI Systems: CAP Guideline Update. Arch Pathol Lab Med. 2022;146:440–450. <a href="https://pubmed.ncbi.nlm.nih.gov/34003251/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/34003251/</a></li>
+<li>ISO 15189:2022. Medical laboratories — Requirements for quality and competence. 4th ed.</li>
+<li>实体肿瘤 PD-L1 IHC 检测专家共识（2021 版）. 中华病理学杂志. 2021;50(7):710–718. DOI:10.3760/cma.j.cn112151-20210228-00172.</li>
+<li>胃癌生物标志物检测临床应用指南（2026 版）. 中华病理学杂志. 2026;55(9):803–811.</li>
+<li>国家病理质控中心. 病理专业医疗质量控制指标（2024 年版）PATH-01–13. <a href="https://hnsjzs.chinapathology.cn/UploadFiles/2026/07/pqcc.pdf" target="_blank" rel="noopener noreferrer">https://hnsjzs.chinapathology.cn/UploadFiles/2026/07/pqcc.pdf</a></li>
+<li>NSCLC MET IHC 检测和判读中国专家共识（2023 版）；MET 异常 NSCLC 诊疗专家共识（2025 版）。</li>
+<li>Bancroft JD, Gamble M. Theory and Practice of Histological Techniques. 6th ed. 2008. Ch. 4, 6–15, 17–19, 21–24.</li>
+<li>Krishna M. Role of Special Stains in Diagnostic Liver Pathology. Clin Liver Dis. 2013.</li>
+<li>Immunofluorescence in Glomerular Diseases: A Review. Glomerular Dis. 2024;4:227–240. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11644094/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC11644094/</a></li>
+<li>Yang J et al. Quenching autofluorescence in tissue IF. Wellcome Open Res. 2017;2:79.</li>
+<li>Wang H et al. Benchmarking imaging spatial transcriptomics in FFPE. Nat Commun. 2025;16:10215. DOI:10.1038/s41467-025-64990-y.</li>
+<li>Latonen L et al. Virtual staining by deep learning. Trends Biotechnol. 2024;42(9):1177–1200.</li>
+<li>Pati P et al. VirtualMultiplexer. Nat Mach Intell. 2024.</li>
+<li>Liu F et al. Multiplex imaging of tumor immune microenvironment. Front Immunol. 2025;16:1617906.</li>
+<li>CLSI I/LA28-A2. Quality Assurance for IHC Assays. 2nd ed. (FDA Recognized Consensus Standard).</li>
+<li>WHO Classification of Tumours, 5th ed.（各卷年份不一：CNS 2021、泌尿 2022 等，引用须按卷册标注）。</li>
+</ol>
+<div class="warn"><b>使用说明：</b>① 特殊染色目前尚无覆盖全部项目的统一国家级操作指南，各实验室以本室 SOP 为准；② 各试剂盒的精确时间与浓度因厂商而异，本章所列为常用范围；③ 计算病理收费政策与 AI 工具适应证仍在演变，以 FDA 与 NCCN 最新版为准；④ WHO 肿瘤分类第 5 版各卷出版年份不一，引用时须按卷册标注。</div>
+</section>
+</main>
+</div>
+<footer>《病理技术进展》课程讲义 · 染色 — 具体试剂浓度与时间以本实验室 SOP 与试剂说明书为准，本讲义用于教学复习，不替代实验室标准操作规程。出处见「参考文献与出处」一节。</footer>
+</div>
+<script>
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();
+  document.querySelectorAll('section.chapter').forEach(function(s){
+    s.classList.toggle('hidden', v && s.textContent.toLowerCase().indexOf(v)===-1);
+  });
+});
+document.querySelectorAll('.toolbar button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.toolbar button').forEach(function(x){x.classList.remove('active')});
+    b.classList.add('active');
+    var f=b.getAttribute('data-f'); q.value='';
+    document.querySelectorAll('section.chapter').forEach(function(s){
+      var cats=(s.getAttribute('data-cat')||'');
+      s.classList.toggle('hidden', f!=='all' && cats.indexOf(f)===-1);
+    });
+  });
+});
+</script>
+</body>
+</html>
