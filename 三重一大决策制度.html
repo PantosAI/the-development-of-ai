@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>三重一大决策制度 · 完整解读</title>
+<style>
+  :root{
+    --bg:#faf7f2; --surface:#ffffff; --surface-2:#f3ede3; --surface-3:#fffaf0;
+    --ink:#1c1917; --ink-2:#44403c; --muted:#78716c;
+    --line:#e7ddd0; --line-2:#d6c9b8;
+    --red:#9e1b1b; --red-dark:#7f1d1d; --red-soft:#fef2f2; --red-line:#fecaca;
+    --gold:#92400e; --gold-soft:#fffbeb; --gold-line:#fde68a;
+    --teal:#0f766e; --teal-soft:#f0fdfa;
+    --radius:14px;
+    --shadow:0 1px 3px rgba(28,25,23,.06),0 8px 24px rgba(28,25,23,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171412; --surface:#211e1b; --surface-2:#2a2622; --surface-3:#26211c;
+      --ink:#f5f0e8; --ink-2:#d6d0c6; --muted:#a8a099;
+      --line:#35302b; --line-2:#4a443e;
+      --red:#f87171; --red-dark:#fca5a5; --red-soft:#2d1a1a; --red-line:#7f1d1d;
+      --gold:#fbbf24; --gold-soft:#2a2210; --gold-line:#713f12;
+      --teal:#2dd4bf; --teal-soft:#0f2a27;
+      --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.75;font-size:16px}
+  a{color:var(--red);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,[role="button"],summary{min-height:44px}
+  /* header */
+  .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-inner{max-width:1120px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+  .brand-mark{width:36px;height:36px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:18px;flex-shrink:0}
+  .brand small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.2;letter-spacing:0}
+  .topnav{display:flex;gap:4px;flex-wrap:wrap}
+  .topnav a{color:var(--ink-2);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+  .topnav a:hover{background:var(--surface-2);text-decoration:none;color:var(--ink)}
+  @media(max-width:760px){.topnav{display:none}}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* hero */
+  .hero{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:start}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--red);border:1px solid var(--red-line);background:var(--red-soft);padding:6px 10px;border-radius:999px}
+  h1{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:clamp(34px,5vw,52px);line-height:1.1;margin:16px 0 10px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{font-size:18px;line-height:1.7;color:var(--ink-2);max-width:680px;margin:0}
+  .lead strong{color:var(--ink)}
+  .hero-quote{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:16px 18px;box-shadow:var(--shadow)}
+  .hero-quote p{margin:0;font-family:"Noto Serif SC",serif;font-size:16px;line-height:1.8}
+  .hero-quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--muted)}
+  .factbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .factbox h3{margin:0 0 12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .factrow{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px dashed var(--line)}
+  .factrow:first-of-type{border-top:0;padding-top:0}
+  .factrow dt{color:var(--muted);font-size:14px;flex-shrink:0}
+  .factrow dd{margin:0;font-weight:600;text-align:right;font-size:14px}
+  .warn{margin-top:14px;background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--ink-2)}
+  .warn strong{color:var(--gold)}
+  /* four pillars */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 8px}
+  @media(max-width:900px){.pillars{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.pillars{grid-template-columns:1fr}}
+  .pillar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .pillar::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
+  .pillar:nth-child(2)::before{background:#b45309}.pillar:nth-child(3)::before{background:#0f766e}.pillar:nth-child(4)::before{background:#1e40af}
+  @media(prefers-color-scheme:dark){.pillar:nth-child(4)::before{background:#60a5fa}}
+  .pillar .num{font-family:"Noto Serif SC",serif;font-size:28px;font-weight:900;line-height:1}
+  .pillar h3{margin:8px 0 6px;font-size:18px}
+  .pillar p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.65}
+  .pillar .en{font-size:12px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:10px;display:block}
+  /* layout */
+  .layout{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:32px 0 56px;align-items:start}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .toc{position:sticky;top:80px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  @media(max-width:900px){.toc{position:static}}
+  .toc h4{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .toc a{display:flex;gap:8px;align-items:baseline;padding:9px 8px;border-radius:8px;color:var(--ink-2);font-size:14px;line-height:1.4}
+  .toc a:hover{background:var(--surface-2);text-decoration:none}
+  .toc a b{color:var(--red);font-family:serif;min-width:18px}
+  .toc-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+  section{scroll-margin-top:84px;margin-bottom:40px}
+  section>h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;line-height:1.25;margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  section>h2 .no{font-size:14px;background:var(--red);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;transform:translateY(-2px);font-family:sans-serif;font-weight:700}
+  .section-intro{color:var(--ink-2);margin:0 0 18px;max-width:760px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:14px}
+  .card h3{margin:0 0 10px;font-size:18px}
+  .card h4{margin:18px 0 8px;font-size:16px}
+  .card p{margin:0 0 10px;color:var(--ink-2)}
+  .card p:last-child{margin-bottom:0}
+  .card ul{margin:8px 0 0;padding-left:20px;color:var(--ink-2)}
+  .card li{margin:6px 0}
+  .card li::marker{color:var(--red)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2);vertical-align:middle}
+  .tag.red{background:var(--red-soft);border-color:var(--red-line);color:var(--red)}
+  .tag.gold{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
+  .tag.teal{background:var(--teal-soft);border-color:#99f6e4;color:var(--teal)}
+  @media(prefers-color-scheme:dark){.tag.teal{border-color:#134e4a}}
+  .source{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .source a{font-size:13px}
+  /* timeline */
+  .timeline{position:relative;margin-left:8px;padding-left:28px;border-left:2px solid var(--line-2)}
+  .titem{position:relative;padding:0 0 22px}
+  .titem:last-child{padding-bottom:0}
+  .titem::before{content:"";position:absolute;left:-37px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--red)}
+  .titem .year{font-weight:800;font-family:"Noto Serif SC",serif;font-size:18px}
+  .titem .doc{font-weight:600}
+  .titem p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+  /* tables */
+  .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;min-width:640px;font-size:14.5px;line-height:1.6}
+  th,td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--surface-2);font-weight:700;color:var(--ink);white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td{color:var(--ink-2)} td strong{color:var(--ink)}
+  @media(max-width:640px){
+    .table-wrap{border:0;box-shadow:none;background:transparent;overflow:visible}
+    table{min-width:0;display:block}
+    thead{display:none}
+    tbody,tr,td{display:block;width:100%}
+    tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px 0;box-shadow:var(--shadow)}
+    td{border:0;padding:8px 14px}
+    td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  }
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+  .step-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .step-head span{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+  .step h3{margin:0;font-size:17px}
+  .step ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:14.5px}
+  .step li{margin:6px 0}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+  .flow span{background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:600}
+  .flow i{color:var(--muted);font-style:normal}
+  /* tabs for scope */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab-btn{appearance:none;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+  .tab-btn[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  /* checklist */
+  .checklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:700px){.checklist{grid-template-columns:1fr}}
+  .checklist li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+  .check{width:24px;height:24px;border-radius:6px;border:2px solid var(--line-2);flex-shrink:0;display:grid;place-items:center;color:var(--red);font-weight:900;margin-top:2px;background:var(--surface-2)}
+  .checklist strong{display:block;font-size:15px}
+  .checklist p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.6}
+  /* cases */
+  .case{border-left:4px solid var(--red);background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 14px 14px 0;padding:20px;box-shadow:var(--shadow)}
+  .case + .case{margin-top:14px}
+  .case h3{margin:0 0 6px;font-size:17px}
+  .case-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .case p{margin:0 0 8px;color:var(--ink-2);font-size:15px}
+  .verdict{background:var(--red-soft);border:1px solid var(--red-line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink-2)}
+  .verdict strong{color:var(--red)}
+  .callout{border-radius:14px;padding:18px 20px;border:1px solid var(--line)}
+  .callout.red{background:var(--red-soft);border-color:var(--red-line)}
+  .callout.gold{background:var(--gold-soft);border-color:var(--gold-line)}
+  .callout h3{margin:0 0 8px}
+  .callout p{margin:0;color:var(--ink-2)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px;box-shadow:var(--shadow)}
+  details + details{margin-top:10px}
+  summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--red);font-size:20px;line-height:1}
+  details[open ] summary::after{content:"－"}
+  details .detail-body{padding:0 0 16px;color:var(--ink-2);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  footer h4{color:var(--ink);font-size:14px;margin:0 0 8px}
+  footer ul{margin:0;padding-left:18px}
+  footer li{margin:4px 0;word-break:break-all}
+  .divider{height:1px;background:var(--line);margin:22px 0}
+  .small{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">三</div><div>三重一大决策制度<small>集体决策 · 民主集中 · 有据可查</small></div></div>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#scope">四项范围</a><a href="#procedure">决策程序</a><a href="#who">谁适用</a><a href="#hospital">公立医院</a><a href="#cases">案例</a><a href="#check">自查清单</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">中办发〔2010〕17号 · 教监〔2011〕7号 · 党组工作条例</span>
+        <h1>四类事，<em>必须集体定</em>，<br>个人说了不算</h1>
+        <p class="lead">“三重一大”指 <strong>重大决策、重要人事任免、重大项目安排、大额度资金使用</strong>。凡属这四类，必须由领导班子以会议形式集体讨论决定，不得以传阅会签、个别征求意见代替会议，更不得个人专断。</p>
+        <div class="hero-quote">
+          <p>“按照中央关于凡属重大决策、重要人事任免、重大项目安排和大额度资金运作事项必须由领导班子集体作出决定的要求……”</p>
+          <cite>— 中共中央办公厅、国务院办公厅《关于进一步推进国有企业贯彻落实“三重一大”决策制度的意见》，中办发〔2010〕17号（2010年）前言</cite>
+        </div>
+      </div>
+      <aside class="factbox" aria-label="关键事实">
+        <h3>先记住这三件事</h3>
+        <dl style="margin:0">
+          <div class="factrow"><dt>最早出处</dt><dd>1996年十四届中央纪委<br>六次全会公报</dd></div>
+          <div class="factrow"><dt>国企源头文件</dt><dd>中办发〔2010〕17号</dd></div>
+          <div class="factrow"><dt>高校文件</dt><dd>教监〔2011〕7号</dd></div>
+          <div class="factrow"><dt>医院制度链</dt><dd>2018 党建意见 +<br>国办发〔2021〕18号</dd></div>
+          <div class="factrow"><dt>大额标准</dt><dd>全国不统一</dd></div>
+        </dl>
+        <div class="warn"><strong>最容易写错的两点：</strong>① 大额度没有全国统一金额线，由各单位自定并报上级审查；② “三分之二到会、过半数同意、无记名投票”不是 2010 年文件的原文，是教育部系统和各单位实施办法的细化规定。本页已分开标注来源。</div>
+      </aside>
+    </div>
+
+    <div class="pillars" aria-label="四项内容">
+      <article class="pillar"><div class="num" style="color:var(--red)">一</div><h3>重大决策</h3><p>发展战略、改制重组、重要规章、机构调整、年度预决算、职工切身利益等全局性事项。</p><span class="en">Major Decisions</span></article>
+      <article class="pillar"><div class="num" style="color:#b45309">二</div><h3>重要人事任免</h3><p>中层及以上干部的任免、聘用、后备人选，以及需报上级审批的重要人事事项。</p><span class="en">Key Appointments</span></article>
+      <article class="pillar"><div class="num" style="color:var(--teal)">三</div><h3>重大项目安排</h3><p>年度投资、融资担保、重要设备引进、大宗采购、重大工程建设等影响资产与能力的项目。</p><span class="en">Major Projects</span></article>
+      <article class="pillar"><div class="num" style="color:#1e40af">四</div><h3>大额度资金使用</h3><p>超过本单位规定的领导个人可调动限额的资金：预算内大额调动、超预算、对外捐赠等。</p><span class="en">Large Funds</span></article>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录">
+      <h4>本页目录</h4>
+      <a href="#origin"><b>01</b> 源头脉络：从 1996 到 2010</a>
+      <a href="#scope"><b>02</b> 四项范围到底包括什么</a>
+      <a href="#money"><b>03</b> 大额度为什么没有统一线</a>
+      <a href="#procedure"><b>04</b> 决策程序：会前 · 会中 · 会后</a>
+      <a href="#who"><b>05</b> 谁适用：国企 / 机关 / 高校</a>
+      <a href="#hospital"><b>06</b> 公立医院怎么做（重点）</a>
+      <a href="#supervision"><b>07</b> 监督与责任追究</a>
+      <a href="#cases"><b>08</b> 三个典型违规案例</a>
+      <a href="#recent"><b>09</b> 近年动态 2023—2026</a>
+      <a href="#myths"><b>10</b> 常见误读</a>
+      <a href="#check"><b>11</b> 上会前自查清单</a>
+      <div class="toc-note">调研时间：2026年12月3日。凡标注“未查到”“据转引”处，均按原文如实保留，不作推定。</div>
+    </aside>
+
+    <main>
+      <!-- 01 ORIGIN -->
+      <section id="origin">
+        <h2><span class="no">1</span> 源头脉络</h2>
+        <p class="section-intro">“三重一大”不是 2010 年才发明的词。它先出现在纪委全会公报里作为民主集中制要求，后来才被写成国企、高校、党组等分系统的成文制度。</p>
+        <div class="card">
+          <div class="timeline">
+            <div class="titem"><span class="year">1996</span> <span class="doc">十四届中央纪委第六次全会公报</span> <span class="tag gold">最早源头 · 二级来源引述</span><p>提出：“凡属重大决策、重要干部任免、重要项目安排和大额度资金的使用，必须经集体讨论作出决定。”本报告据百度百科引述公报原文核对，未直接打开人民日报公报全文，引用时标注“据十四届中央纪委六次全会公报”。</p></div>
+            <div class="titem"><span class="year">2005</span> <span class="doc">《建立健全教育、制度、监督并重的惩治和预防腐败体系实施纲要》 中发〔2005〕3号</span><p>第六款第十三条重申四类事项必须由领导班子集体作出决定。</p></div>
+            <div class="titem"><span class="year">2009</span> <span class="doc">《国有企业领导人员廉洁从业若干规定》 中办发〔2009〕26号</span><p>第五条第（一）项：国企领导人员不得违反决策原则和程序决定生产经营重大决策、重要人事任免、重大项目安排及大额度资金运作。</p></div>
+            <div class="titem"><span class="year">2010</span> <span class="doc">中办发〔2010〕17号</span> <span class="tag red">国企最系统源头</span><p>中共中央办公厅、国务院办公厅印发，共二十三条，首次对指导思想、主要范围、基本程序、组织实施与监督检查作全面规定。适用范围在第二十三条写明：国有和国有控股企业（含国有和国有控股金融机构）。</p></div>
+            <div class="titem"><span class="year">2011</span> <span class="doc">教育部 教监〔2011〕7号</span> <span class="tag">高校系统</span><p>《教育部关于进一步推进直属高校贯彻落实“三重一大”决策制度的意见》，2011年4月4日，适用于部属直属高校，各校据此制订实施办法并报教育部。</p></div>
+            <div class="titem"><span class="year">2019</span> <span class="doc">《中国共产党党组工作条例》（修订）</span><p>第十七条列出党组讨论决定的重大问题清单，其中第（五）（六）（七）项即重要人事任免、重大项目安排、大额资金使用；第二十八、三十、三十一条规定集体领导与决策程序。党政机关党组系统以此为直接依据。</p></div>
+          </div>
+          <p class="source">党章根本依据：《中国共产党章程》（2022年）第十条第（五）项 — “凡属重大问题都要按照集体领导、民主集中、个别酝酿、会议决定的原则，由党的委员会集体讨论，作出决定”。党章未出现“三重一大”四字，是一般性根本依据，不要混为直接出处。来源：<a href="https://sdtz.suda.edu.cn/ad/76/c29282a503158/page.htm" target="_blank" rel="noopener">中办发〔2010〕17号全文（转载页）</a> · <a href="http://www.moe.gov.cn/srcsite/A25/s3143/201104/t20110404_122256.html" target="_blank" rel="noopener">教监〔2011〕7号（教育部）</a> · <a href="https://www.gov.cn/zhengce/2019-04/15/content_5383062.htm" target="_blank" rel="noopener">党组工作条例（中国政府网）</a></p>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+          <div class="card"><h3>四项基本原则</h3><p>中办发〔2010〕17号第（二）条：</p><ul><li><strong>集体决策</strong> — 防止个人或少数人专断</li><li><strong>科学性</strong> — 务实高效，调研论证在前</li><li><strong>民主性</strong> — 充分发扬民主，充分讨论</li><li><strong>合法合规</strong> — 遵守法律法规与党内法规</li></ul></div>
+          <div class="card"><h3>提出背景（文件原话）</h3><p>“全面贯彻党的十七大和十七届四中全会精神，切实加强国有企业反腐倡廉建设，进一步促进国有企业领导人员廉洁从业，规范决策行为，提高决策水平，防范决策风险，保证国有企业科学发展。”</p><p class="small">以“明确决策范围、规范决策程序、强化监督检查和责任追究为重点”。不宜自行添加未经核实的个案动因。</p></div>
+        </div>
+      </section>
+
+      <!-- 02 SCOPE -->
+      <section id="scope">
+        <h2><span class="no">2</span> 四项范围到底包括什么</h2>
+        <p class="section-intro">2010 年文件采取“概括 + 列举 + 其他”的写法，列举不穷尽。各单位可结合性质、规模、行业特点进一步明确。下表以国企文件为主干，高校对照附后。</p>
+
+        <div class="card">
+          <h3>① 重大决策 <span class="tag">第（三）条</span></h3>
+          <p>依照《公司法》《企业国有资产法》等应当由股东会、董事会、经理班子、职代会和党委（党组）决定的事项。</p>
+          <ul>
+            <li>贯彻执行党和国家路线方针政策、法律法规和上级重要决定的重大措施</li>
+            <li>企业发展战略、破产、改制、兼并重组、资产调整、产权转让、对外投资、利益调配、机构调整</li>
+            <li>企业党的建设和安全稳定的重大决策</li>
+            <li>其他重大决策事项</li>
+          </ul>
+          <p><strong>高校对照：</strong>发展/校园/学科与人才队伍规划、年度工作计划、重要规章制度、机构设置与重要调整、教职工收入分配与福利、关系学生权益的重要事项、年度预决算审定、重要资产处置与办学资源配置、校级以上重大表彰、安全稳定与重大突发事件处理等。</p>
+        </div>
+
+        <div class="card">
+          <h3>② 重要人事任免 <span class="tag">第（四）条</span></h3>
+          <p>企业直接管理的领导人员以及其他经营管理人员的职务调整事项。</p>
+          <ul>
+            <li>企业<strong>中层以上</strong>经营管理人员和下属企业、单位领导班子成员的任免、聘用、解除聘用和后备人选确定</li>
+            <li>向控股和参股企业委派股东代表，推荐董事会、监事会成员和经理、财务负责人</li>
+            <li>其他重要人事任免事项</li>
+          </ul>
+          <p><strong>高校对照：</strong>学校<strong>中层及以上干部</strong>任免和需报上级审批的重要人事；含党政纪处分、全资/控股企业校方董事监事及经理人选、后备干部与党代会/人大/政协人选推荐等。</p>
+          <div class="callout gold" style="margin-top:12px"><p><strong>层级提醒：</strong>国企与高校起点均为“中层以上/及以上”。科级、一般员工是否上会，由各单位实施办法自定，没有全国统一到某一级别的说法。</p></div>
+        </div>
+
+        <div class="card">
+          <h3>③ 重大项目安排 <span class="tag">第（五）条</span></h3>
+          <p>对资产规模、资本结构、盈利能力以及生产装备、技术状况等产生重要影响的项目设立和安排。</p>
+          <ul>
+            <li>年度投资计划；融资、担保项目；期权、期货等金融衍生业务</li>
+            <li>重要设备和技术引进；采购大宗物资和购买服务</li>
+            <li>重大工程建设项目；其他重大项目安排事项</li>
+          </ul>
+          <p><strong>高校对照：</strong>国家各类重点建设项目、国内外科技文化交流合作重要项目、重大合资合作、重要设备/大宗物资采购、重大基建与大额度修缮等。</p>
+        </div>
+
+        <div class="card">
+          <h3>④ 大额度资金使用 <span class="tag">第（六）条</span></h3>
+          <p>“超过由企业或者履行国有资产出资人职责的机构所规定的企业领导人员有权调动、使用的资金限额的资金调动和使用。”</p>
+          <ul>
+            <li>年度预算内大额度资金调动和使用</li>
+            <li>超预算的资金调动和使用</li>
+            <li>对外大额捐赠、赞助；其他大额度资金运作事项</li>
+          </ul>
+          <p class="source">高校定义同理：“超过学校所规定的党政领导人员有权调动、使用的资金限额”，含未列入预算的追加预算和大额度支出、重大捐赠等。</p>
+        </div>
+      </section>
+
+      <!-- 03 MONEY -->
+      <section id="money">
+        <h2><span class="no">3</span> 大额度：为什么没有统一金额线</h2>
+        <p class="section-intro">这是全网最常被误传的一点。没有任何中央文件规定“多少钱算大额”的全国统一数字。</p>
+        <div class="callout red"><h3>结论：额度由本单位定，报上级审查批准</h3><p>国企实施办法须报履行国有资产出资人职责的机构审查批准（第（十六）（十七）条），出资人机构要审查事项范围是否全面科学、程序是否严密、追责是否有效。高校、医院同理，在本单位实施办法中量化。</p></div>
+        <div style="height:14px"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>单位（实例）</th><th>预算内大额</th><th>超预算 / 未列入预算</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td data-label="单位"><strong>中南大学湘雅二医院桂林医院</strong><br><span class="small">湘雅二桂医党字〔2023〕10号</span></td><td data-label="预算内">300万元（含）</td><td data-label="超预算">超预算 10%（含）或 50万元（含）；未列入预算 50万元（含）</td><td data-label="说明">医院实例，非通用标准。第八条表格在 PDF 片段中有残缺，以原文为准。</td></tr>
+              <tr><td data-label="单位"><strong>四川路航建设工程有限责任公司</strong></td><td data-label="预算内">生产性支出 2,000万元以内、非生产性 100万元以内（以此为界）</td><td data-label="超预算">未列入预算单项 10万元以上；对外捐赠、赞助 1万元以上</td><td data-label="说明">下属公司标准更低：生产性 100万元、非生产性 10万元。</td></tr>
+              <tr><td data-label="单位"><strong>韶关学院教育发展基金会</strong><br><span class="small">〔2025〕3号</span></td><td data-label="预算内">单笔超 100万元投资项目</td><td data-label="超预算">单笔 200万元及以上大额捐赠使用；未列入预算单项 20万元以上</td><td data-label="说明">基金会实例，2025年文件。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small" style="margin-top:10px">本页所列 300万、50万等数字仅为个别单位实例，不可当作通用标准。查本单位事项是否上会，只看本单位现行实施办法里的清单和额度。</p>
+      </section>
+
+      <!-- 04 PROCEDURE -->
+      <section id="procedure">
+        <h2><span class="no">4</span> 决策程序：会前 · 会中 · 会后</h2>
+        <p class="section-intro">程序的核心只有一句：必须开会集体定。紧急临时决定的，事后必须报告并追认，决定人负责。</p>
+        <div class="flow" aria-label="流程"><span>调研论证</span><i>→</i><span>征求意见</span><i>→</i><span>提前告知 + 材料</span><i>→</i><span>会议集体讨论</span><i>→</i><span>逐项表决</span><i>→</i><span>记录存档</span><i>→</i><span>报告 / 公开 / 执行</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-head"><span>前</span><h3>会前</h3></div><ul><li>认真调查研究，必要时研究论证，充分吸收各方面意见（第（七）条）</li><li>重大投资和工程建设：事先听取专家意见</li><li>重要人事任免：事先征求纪检监察机构意见</li><li>涉及职工切身利益、重要规章：听取工会意见，经职代会等听取职工意见</li><li>事项提前告知所有参与决策人员，并提供相关材料（第（八）条）</li><li>高校补充：干部任免前书面征求纪检部门意见；专业性事项专家评估论证、技术与政策法律咨询</li></ul></div>
+          <div class="step"><div class="step-head"><span>中</span><h3>会中</h3></div><ul><li><strong>必须以会议形式</strong>集体决策，不得以个别征求意见代替（第（九）条）；高校文件明确不得以传阅会签代替</li><li>一题一议，逐项研究决定；与会人员充分讨论、分别发表意见</li><li>主要负责人<strong>最后</strong>发表结论性意见（末位表态）</li><li>存在严重分歧，一般应当推迟作出决定</li><li>涉及本人或亲属利害关系的，应当回避（第（十四）条原则 + 高校第（十二）条细化）</li></ul></div>
+          <div class="step"><div class="step-head"><span>后</span><h3>会后</h3></div><ul><li>会议事项、过程、参与人及意见、结论完整详细记录并存档备查（第（十一）条）</li><li>国企决策后及时向出资人机构报告；负责人按分工组织实施，明确落实部门和责任人（第（十二）条）</li><li>个人有不同意见可保留或向上级反映，但未作出新决策前不得擅自变更或拒绝执行；重大调整须重新履行程序</li><li>除保密事项外，作为厂务/校务/院务公开内容在适当范围公开；列为民主生活会、述职述廉重要内容</li><li>建立考核评价和后评估、决策失误纠错机制（第（十四）条）</li></ul></div>
+        </div>
+
+        <div style="height:16px"></div>
+        <div class="card">
+          <h3>关键辨析：哪些量化规则不是 2010 年文件写的？</h3>
+          <p>下表必须分开看。把右栏写成 2010 年文件条文，是最常见的引用错误。</p>
+          <div class="table-wrap" style="box-shadow:none;margin-top:12px">
+            <table>
+              <thead><tr><th>程序要素</th><th>中办发〔2010〕17号原文</th><th>量化细化出处（另行标注）</th></tr></thead>
+              <tbody>
+                <tr><td data-label="要素"><strong>到会人数</strong></td><td data-label="2010原文">第（十）条只写“决策会议符合规定人数方可召开”，未写比例</td><td data-label="细化出处">教育部党组教党〔2015〕34号第13条：应有<strong>三分之二以上</strong>党组成员到会，分管成员必须参加；多所高校实施办法同此</td></tr>
+                <tr><td data-label="要素"><strong>表决过半数</strong></td><td data-label="2010原文">未写“过半数”</td><td data-label="细化出处">教监〔2011〕7号：以应到会成员<strong>超过半数同意</strong>形成决定；教党〔2015〕34号第14条同</td></tr>
+                <tr><td data-label="要素"><strong>人事任免投票</strong></td><td data-label="2010原文">未写</td><td data-label="细化出处">教党〔2015〕34号第14条：人事任免<strong>无记名票决</strong>；华南理工大学办法第11条同</td></tr>
+                <tr><td data-label="要素"><strong>末位表态</strong></td><td data-label="2010原文">第（十）条：主要负责人应当最后发表结论性意见 ✓ 原文有</td><td data-label="细化出处">高校、党组文件均重申；2025年版公立医院党建专家共识写“党委书记末位表态”</td></tr>
+                <tr><td data-label="要素"><strong>一题一议</strong></td><td data-label="2010原文">第（十）条：决定多个事项应逐项研究决定 ✓</td><td data-label="细化出处">教监〔2011〕7号第（十）条明确分别表示同意/不同意/缓议并说明理由</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="source">来源：教党〔2015〕34号转载页（东华大学资产公司）· 华南理工大学、嘉兴学院实施办法（均为索引核对）。紧急情况例外：第（九）条 — 紧急时个人/少数人临时决定，事后及时报告，临时决定人负责，按程序追认。</p>
+        </div>
+      </section>
+
+      <!-- 05 WHO -->
+      <section id="who">
+        <h2><span class="no">5</span> 谁适用：没有一部文件管所有单位</h2>
+        <p class="section-intro">结构是：中央“必须集体决定”的一般要求 + 各系统主管部门文件 + 各单位自己的实施办法。2010 年文件本身只管国企，不要扩大解释。</p>
+        <div class="tabs" role="tablist" aria-label="适用范围">
+          <button class="tab-btn" role="tab" aria-selected="true" data-tab="soe">国有企业</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="gov">党政机关（党组）</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="uni">高校</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="inst">事业单位（一般）</button>
+        </div>
+        <div class="tab-panel active" id="panel-soe" role="tabpanel"><div class="card"><h3>国有和国有控股企业（含金融机构）</h3><p><strong>依据：</strong>中办发〔2010〕17号（第二十三条）。党委（党组）书记、董事长、未设董事会的总经理（总裁）为主要责任人（第（十五）条）。企业须制订实施办法，报出资人机构审查批准。</p><p><strong>近年修订实例：</strong>南京港股份《“三重一大”决策制度实施办法》（2025年10月修订，第一条即列 2010 年文件为依据）；吉林泉阳泉股份实施办法（2026年修订）。</p><p class="source">来源：<a href="http://static.cninfo.com.cn/finalpage/2025-10-28/1224746337.PDF" target="_blank" rel="noopener">南京港 2025 修订 PDF（巨潮）</a></p></div></div>
+        <div class="tab-panel" id="panel-gov" role="tabpanel"><div class="card"><h3>党政机关 — 党组系统</h3><p><strong>依据：</strong>《中国共产党党组工作条例》（2019年修订）第十七、二十八、三十、三十一条。各部门党组据此制定本部门事项目录与实施办法，如教育部党组教党〔2015〕34号（2015年）：“凡属‘三重一大’事项必须由教育部党组会议集体研究决定。”</p><p>讨论决定人事任免须严格按《党政领导干部选拔任用工作条例》执行。地方实例：新乡市体育局党组集体决策事项工作制度（2022年）。</p></div></div>
+        <div class="tab-panel" id="panel-uni" role="tabpanel"><div class="card"><h3>高等学校</h3><p><strong>依据：</strong>教监〔2011〕7号，适用于部属直属高校。学校领导班子集体研究决定；学院层面以党政联席会议形式集体决策（见华南理工大学学院办法实例）。各校制订实施办法并报教育部（第（十七）条）。</p><p>执行情况按年度向教育部党组报告，列为民主生活会和述职述廉重要内容；除涉密外按《高等学校信息公开办法》公开。</p></div></div>
+        <div class="tab-panel" id="panel-inst" role="tabpanel"><div class="card"><h3>事业单位（一般） <span class="tag gold">未查到中央统一专门文件</span></h3><p>本次检索<strong>未查到</strong>一部中央统一的、专门针对全部事业单位的“三重一大”文件。实践中参照党组工作条例、主管部门文件与本单位实施办法执行，额度与项目标准由本单位量化。</p><p class="small">网上流传的“事业单位三重一大制度”多为单位文件或文库转载（如人人文库文档），不是中央统一规定，引用时须注明来源性质。</p></div></div>
+      </section>
+
+      <!-- 06 HOSPITAL -->
+      <section id="hospital">
+        <h2><span class="no">6</span> 公立医院怎么做（重点）</h2>
+        <p class="section-intro">医院不直接套 2010 年国企文件，走的是一条单独的制度链。核心体制是党委领导下的院长负责制，核心程序是“先院长办公会、再党委会”，且不得以党政联席会议代替党委会议。</p>
+
+        <div class="card">
+          <h3>制度链：三份文件接起来看</h3>
+          <div class="timeline" style="margin-top:14px">
+            <div class="titem"><span class="year">2018</span> <span class="doc">中共中央办公厅《关于加强公立医院党的建设工作的意见》</span><p>公立医院实行党委领导下的院长负责制，党委把方向、管大局、作决策、促改革、保落实。党委讨论决定改革发展、财务预决算、“三重一大”、机构设置及医务人员权益保障等重大问题。重要行政、业务工作应先由院长办公会议讨论通过，再由党委会议研究决定；不得以党政联席会议代替党委会议；会前书记、院长充分沟通。</p></div>
+            <div class="titem"><span class="year">2020</span> <span class="doc">中组部、国家卫健委党组 公立医院党委会会议和院长办公会议议事规则示范文本</span> <span class="tag gold">文号据地方文件转引</span><p>国卫党发〔2020〕109号（据地方文件转引，本次未直接打开通知原文核对文号）。为各地医院制定两会议事规则提供示范文本。</p></div>
+            <div class="titem"><span class="year">2021</span> <span class="doc">国务院办公厅《关于推动公立医院高质量发展的意见》 国办发〔2021〕18号</span><p>第七部分第（一）项：全面执行党委领导下的院长负责制，健全党委会和院长办公会议事决策制度，建立书记、院长定期沟通和执行情况报告制度。</p></div>
+          </div>
+          <div class="flow"><span>科室 / 分管领导提出议题</span><i>→</i><span>调研论证 + 合法性审查</span><i>→</i><span>书记、院长沟通</span><i>→</i><span>院长办公会讨论通过</span><i>→</i><span>党委会议研究决定</span><i>→</i><span>记录存档 + 公开执行</span></div>
+          <p class="source">来源：<a href="http://news.12371.cn/2018/06/26/ARTI1529967565959489.shtml" target="_blank" rel="noopener">2018 公立医院党建意见</a> · <a href="http://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/content/2021-06/04/content_5615473.htm" target="_blank" rel="noopener">国办发〔2021〕18号</a></p>
+        </div>
+
+        <div class="card">
+          <h3>实例：一家医院的清单长什么样</h3>
+          <p><strong>中南大学湘雅二医院桂林医院</strong>《“三重一大”事项集体决策制度》，湘雅二桂医党字〔2023〕10号，2023年4月10日。<span class="tag gold">单位实例 · 非全国标准</span></p>
+          <ul>
+            <li><strong>重大决策（第五条）：</strong>医院章程、总体发展规划、综合改革方案、重要规章制度；机构与岗位设置调整；年度财务预算方案、决算审定；重要资产处置与资源配置（单项或批量 300万元及以上国有资产产权转让/注销、单项价值 300万元及以上资源配置）等</li>
+            <li><strong>重要人事（第六条）：</strong>干部队伍建设规划，干部教育、培训、选拔、考核等（细目以医院原文为准）</li>
+            <li><strong>重大项目（第七条）：</strong>300万元及以上大型医疗设备、大宗耗材、器械物资采购和购买服务；需立项审批/备案的基本建设项目、200万元（含）以上修缮项目、超概算/超预算 10%（含）的项目</li>
+            <li><strong>大额资金（第八条）：</strong>预算内 300万元（含）；超预算 10%（含）或 50万元（含）；未列入预算 50万元（含）</li>
+            <li><strong>程序（第十至十四条）：</strong>议题先院长办公会、再党委会议；不得以传阅会签或个别征求意见代替会议；一题一议、分别表态并说明理由；记录、决定等文字影像资料存档</li>
+            <li><strong>保障（第十五至十九条）：</strong>回避、公开（会议/决议通知/院内网/公示栏）、报告（列为民主生活会和述职述廉内容）、考核（列为党风廉政建设责任制考核）、责任追究 — 并明确防止以“集体决策之名”逃避个人职责</li>
+          </ul>
+          <p class="source">来源 PDF：<a href="https://www.xyeglyy.com/Uploads/xxyd/202307241638546545.pdf" target="_blank" rel="noopener">xyeglyy.com（该院 2023 年制度）</a>。学科建设规划、重点学科/专科项目、人才队伍规划属“重大决策”与“重大项目”交叉事项，按上述分类逻辑先院长办公会、再党委会；涉大额经费的叠加适用资金额度 — 此为按该院第五、七、八条的归纳，非原文流程图。</p>
+        </div>
+
+        <div class="callout gold"><h3>医院常见误区</h3><p>把设备参数、药品品规等日常事务泛化上会，或反过来用院长办公会代替党委会决定重大投资、干部任用，都会让党委会虚化。2025年版专家共识的说法是：根据“三重一大”要求清晰界定由党委集体讨论决定的重大事项清单，确保权责清晰。该共识为专家共识、非政策文件（见第 9 节）。</p></div>
+      </section>
+
+      <!-- 07 SUPERVISION -->
+      <section id="supervision">
+        <h2><span class="no">7</span> 监督与责任追究</h2>
+        <p class="section-intro">谁来查、查什么、违反了怎么办 — 三个问题分开。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>监督方式</th><th>依据与内容</th></tr></thead>
+            <tbody>
+              <tr><td data-label="方式"><strong>纪检监察</strong></td><td data-label="内容">2010年文件第（十八）（十九）条：纪检监察机关督促指导出资人机构纪检监察机构监督检查；国企纪检监察机构结合年度考核检查评估，执行情况作为重点内容报告</td></tr>
+              <tr><td data-label="方式"><strong>巡视巡察</strong></td><td data-label="内容">第（二十）条：执行情况作为巡视、党风廉政建设责任制考核的重要内容。2024年修订《巡视工作条例》第十八条将贯彻执行民主集中制列为巡视重点检查</td></tr>
+              <tr><td data-label="方式"><strong>审计</strong></td><td data-label="内容">第（二十）（二十一）条：作为领导人员经济责任审计的重点事项与评价依据；审计发现涉嫌违纪线索应报告同级党组织、必要时移送纪检机关（《党内监督条例》2016年版第三十七条）</td></tr>
+              <tr><td data-label="方式"><strong>组织人事 / 民主监督</strong></td><td data-label="内容">作为考察、考核、任免干部的重要依据；列为民主生活会、述职述廉内容；厂务/院务/校务公开；涉职工利益事项经职代会听取意见</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>哪些情形要追责（第（二十二）条等综合）</h3>
+          <ul>
+            <li>不履行或不正确履行“三重一大”决策制度</li>
+            <li>不执行或擅自改变集体决定</li>
+            <li>未经集体讨论而个人决策（个人或少数人专断）</li>
+            <li>未提供全面真实情况而直接造成决策失误</li>
+            <li>执行中发现可能造成失误或损失而不及时纠正，造成重大经济损失和严重后果</li>
+            <li>紧急临时决定后未及时报告并按程序追认</li>
+            <li>违反回避、记录、公开、报告等程序要求（各单位办法常单列）</li>
+          </ul>
+          <p><strong>处理：</strong>国企领导人员依《国有企业领导人员廉洁从业若干规定》（中办发〔2009〕26号）等处理，不正当经济利益责令清退，造成经济损失的承担赔偿责任。高校追责区分主要负责人、分管负责人和其他责任人（教监〔2011〕7号第（十六）条）。同时可援引《纪律处分条例》《问责条例》等。</p>
+        </div>
+      </section>
+
+      <!-- 08 CASES -->
+      <section id="cases">
+        <h2><span class="no">8</span> 三个典型违规案例</h2>
+        <p class="section-intro">三人均另有其他严重违纪违法问题，下列处理是综合处理结果，不要理解为“仅因违反三重一大”被处理。</p>
+
+        <article class="case">
+          <h3>天津利和集团 — 巡视反馈 6 天后仍擅自决策买房</h3>
+          <div class="case-meta"><span class="tag red">国有企业</span><span class="tag">巡视反馈 · 虚假整改</span></div>
+          <p>2016年5月，十届天津市委巡视反馈“执行‘三重一大’决策制度不严格”。仅 6 天后，时任党委书记、董事长白文彬未经党委会研究，擅自召开董事会，投资 <strong>7,000多万元购买 77 套房产</strong>，房产至今闲置。党委会、经理办公会“一锅烩”，以经理会代替党委会决定干部事项；巡视整改不到位比例达 <strong>89%</strong>。</p>
+          <div class="verdict"><strong>处理：</strong>白文彬党内严重警告；党委副书记、总经理马建党内严重警告，免去党委副书记、总经理职务。</div>
+          <p class="source">来源：华东理工大学纪委转载《违反党的政治纪律典型案例选编（二）》，2018-09-26，<a href="https://jj.ecust.edu.cn/2018/0926/c9835a79832/page.htm" target="_blank" rel="noopener">jj.ecust.edu.cn</a>（转载，以转载内容为准）</p>
+        </article>
+
+        <article class="case">
+          <h3>金川集团王永前 — 个人决定收购酒店，绕开董事会与国资委</h3>
+          <div class="case-meta"><span class="tag red">国有企业</span><span class="tag">违反末位表态 · 强令推进</span></div>
+          <p>2022年2月，时任党委书记、董事长王永前<strong>个人决定</strong>并安排下属公司收购某酒店 97% 股份；在党委常委（扩大）会上率先表态定调，违反末位表态；在债务复杂、亏损风险下多次强令推进，未经董事会决议、未报省政府国资委审批备案即强令签约，后在国资委不同意列入股权投资计划时仍安排付款。酒店收购后长期经营不良。</p>
+          <div class="verdict"><strong>处理：</strong>开除党籍、开除公职，涉嫌犯罪问题移送检察机关依法审查起诉（另有其他严重违纪违法问题）。</div>
+          <p class="source">来源：甘肃省纪委监委通报，凤凰网转载，2026-10-15，<a href="https://gs.ifeng.com/c/8xFJPRAY9M5" target="_blank" rel="noopener">gs.ifeng.com</a>（原始发布页未直接打开，以转载为准）</p>
+        </article>
+
+        <article class="case">
+          <h3>广西忻城县人民医院莫益福 — 大型设备采购搞“一言堂”</h3>
+          <div class="case-meta"><span class="tag red">公立医院</span><span class="tag">率先表态 · 设备采购</span></div>
+          <p>任院长期间，在班子会议讨论血液透析机、神经肌肉刺激治疗仪、胃镜清洗槽、腹腔镜、高端多排螺旋 CT、彩色多普勒超声诊断仪等<strong>大型医疗设备采购</strong>时，率先表态，将个人意志凌驾于集体决策之上，同意自己中意的商人承接业务，未按“三重一大”议事规则民主决策。另查明其在设备、耗材、药品采购中为他人谋利，非法收受财物合计 <strong>259万元</strong>。</p>
+          <div class="verdict"><strong>处理：</strong>2022年9月20日开除党籍和公职；2022年12月2日因受贿罪判处有期徒刑四年六个月，并处罚金 40万元，违法所得追缴。</div>
+          <p class="source">来源：健康界转载人民日报健康客户端、中央纪委国家监委网站披露，2023-03-22，<a href="https://www.cn-healthcare.com/articlewm/20230322/content-1526935.html" target="_blank" rel="noopener">cn-healthcare.com</a>（判决细节以转载为准）</p>
+        </article>
+        <p class="small" style="margin-top:10px">备用案例：甘肃大地置业原董事长徐庆文（2013—2015年）未经集体研究个人擅自决定以公司名义向私营企业主借款并串通牟利，造成重大经济损失，开除党籍、公职并移送检察机关 — 武威市纪委监委通报，新浪财经转载，2026-04-09。</p>
+      </section>
+
+      <!-- 09 RECENT -->
+      <section id="recent">
+        <h2><span class="no">9</span> 近年动态 2023—2026：没有新立法，重在抓执行</h2>
+        <p class="section-intro">本次检索（2026年12月3日）<strong>未查到</strong>中央出台新的“三重一大”专门意见或修订中办发〔2010〕17号、教监〔2011〕7号的公开文件。近年的动作是“旧制度 + 新监督”。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>时间</th><th>动态</th><th>与三重一大的关系</th></tr></thead>
+            <tbody>
+              <tr><td data-label="时间"><strong>2023年3月</strong></td><td data-label="动态">《中央巡视工作规划（2023—2027年）》印发；2023年巡视 57 家中管企业、5 家中管金融企业、7 家中央国家机关单位，完成中管企业全覆盖</td><td data-label="关系">巡视把执行情况作为监督内容，依据是 2010 年文件第（二十）条的既有规定；规划本身未单列“三重一大”条款，引用须区分</td></tr>
+              <tr><td data-label="时间"><strong>2024年2月</strong></td><td data-label="动态">《中国共产党巡视工作条例》修订印发（1月31日政治局会议第二次修订，2月8日印发）</td><td data-label="关系">第十八条将贯彻执行民主集中制列为巡视重点；单列整改章，集中整改期限由 2 个月调整为 6 个月，主要负责人为整改第一责任人</td></tr>
+              <tr><td data-label="时间"><strong>2023—2026年度</strong></td><td data-label="动态">国家卫健委《大型医院巡查工作方案（2023—2026年度）》及各地方案（如福建闽卫医急〔2024〕32号）</td><td data-label="关系">巡查重点明确包括：“三重一大”是否提交党委会议决策、是否先院长办公会再党委会、决策前论证与合法性审查、是否违规配置甲乙类大型设备/违规举债基建</td></tr>
+              <tr><td data-label="时间"><strong>2025年2月</strong></td><td data-label="动态">中国一重集团党委通报二十届中央第二轮巡视整改进展</td><td data-label="关系">整改中制定《“三重一大”及重要事项决策权责划分管理规定》，实现决策事项<strong>线上管理</strong> — 央企以巡视整改推动落地的实例</td></tr>
+              <tr><td data-label="时间"><strong>2025年10月</strong></td><td data-label="动态">《加强党建推动公立医院改革与高质量发展路径专家共识（2025年版）》形成，刊于2026年《卫生发展与政策研究》29(1)</td><td data-label="关系"><span class="tag gold">专家共识 · 非政策文件</span> 提出清晰界定党委会决策清单、党委书记末位表态等。引用须标注性质</td></tr>
+              <tr><td data-label="时间"><strong>2023—2026</strong></td><td data-label="动态">单位层面持续修订：湘雅二桂林医院 2023、南京港 2025年10月、吉林泉阳泉 2026、随州市中医医院 2025年10月修订两会议事规则等</td><td data-label="关系">制度在单位层面处于持续修订、清单化、线上化状态</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout gold" style="margin-top:14px"><p><strong>注意区分：</strong>2025年11月28日修订发布的是《中国共产党<strong>工作机关</strong>条例》，不是《党组工作条例》，也不是“三重一大”新规，不要混淆。</p></div>
+      </section>
+
+      <!-- 10 MYTHS -->
+      <section id="myths">
+        <h2><span class="no">10</span> 常见误读</h2>
+        <details open><summary>“300万就是大额，全国都一样” — 错</summary><div class="detail-body">没有全国统一金额线。300万只是湘雅二医院桂林医院一家的预算内标准；路桥企业生产性支出线是 2,000万。只认本单位实施办法。</div></details>
+        <details><summary>“三分之二到会、过半数、无记名投票是 2010 年文件规定的” — 错</summary><div class="detail-body">经全文核对，2010 年文件没有这三项量化规定。它们出自教育部党组教党〔2015〕34号、教监〔2011〕7号及各单位实施办法。写材料时分开标注出处。</div></details>
+        <details><summary>“2016年《党内监督条例》第十二至十四条讲了表决和追责” — 条款号错位</summary><div class="detail-body">第十二至十四条是 2003 年试行条例（中发〔2003〕17号）的条款。2016 年现行版全文未逐字出现“三重一大”，相关依据是第四条、第五条、第十五条、第十九条、第三十七条、第四十二条等一般性规定。</div></details>
+        <details><summary>“传阅会签一下就算集体决策了” — 不算</summary><div class="detail-body">高校文件明文：不得以传阅会签或个别征求意见等方式代替会议决定。国企文件：不得以个别征求意见等方式作出决策。紧急临时决定是唯一例外，且须事后报告追认。</div></details>
+        <details><summary>“集体决定了，个人就没责任了” — 错</summary><div class="detail-body">湘雅二桂林医院制度第十九条等明确：防止以“集体决策之名”逃避个人职责。未提供真实情况造成失误、发现风险不纠正、擅自改变集体决定，都要追到个人。</div></details>
+        <details><summary>“2025年出了三重一大新规” — 未查到</summary><div class="detail-body">截至 2026年12月3日检索，未查到 2023—2026 年中央新的“三重一大”专门文件。2025年修订的是《工作机关条例》；公立医院 2025年版是专家共识，均非“三重一大”新规。</div></details>
+      </section>
+
+      <!-- 11 CHECK -->
+      <section id="check">
+        <h2><span class="no">11</span> 上会前自查清单</h2>
+        <p class="section-intro">拿本单位实施办法逐项对照。有一项对不上，先别上会。</p>
+        <ul class="checklist">
+          <li><span class="check">✓</span><div><strong>事项对得上清单吗？</strong><p>在本单位“三重一大”事项清单和额度标准里能找到对应条目；交叉事项（既是项目又是大额资金）两头都适用。</p></div></li>
+          <li><span class="check">✓</span><div><strong>会前论证做了吗？</strong><p>调研、专家论证、风险评估、合法合规性审查按事项类型齐备；人事事项已征求纪检意见。</p></div></li>
+          <li><span class="check">✓</span><div><strong>该听的意见听了吗？</strong><p>涉职工/师生切身利益的，经工会、职代会等渠道听取意见；材料已提前送达所有参会人员。</p></div></li>
+          <li><span class="check">✓</span><div><strong>会议层级对吗？</strong><p>医院：先院长办公会、再党委会，不用党政联席会代替党委会；书记、院长会前已充分沟通。</p></div></li>
+          <li><span class="check">✓</span><div><strong>人数与表决合规吗？</strong><p>按本单位办法核对到会人数（常见为三分之二以上）、分管成员到会、过半数同意；人事任免按办法无记名票决。</p></div></li>
+          <li><span class="check">✓</span><div><strong>末位表态与回避落实吗？</strong><p>主要负责人最后表态，不率先定调；涉及本人或亲属利害关系的人员回避。</p></div></li>
+          <li><span class="check">✓</span><div><strong>记录与公开安排了吗？</strong><p>专人完整记录事项、意见、表决与结论，材料一并存档；除保密外明确公开/公示方式与报告对象。</p></div></li>
+          <li><span class="check">✓</span><div><strong>不是紧急临时决定吧？</strong><p>如确属紧急临时决定，写明事由、决定人负责、事后报告与追认的时间和会议。</p></div></li>
+        </ul>
+        <div class="divider"></div>
+        <div class="card"><h3>一句话判断法</h3><p style="font-family:'Noto Serif SC',serif;font-size:17px">拿不准要不要上会时，问三句：<strong>是不是全局/切身利益的事？是不是中层以上人事？是不是大项目或超限额的钱？</strong> — 有一句是“是”，就按本单位清单上会集体定，别个人拍板。</p></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <h4>主要来源（均来自本次调研报告，2026年12月3日核查）</h4>
+    <ul>
+      <li>中办发〔2010〕17号全文转载页 — https://sdtz.suda.edu.cn/ad/76/c29282a503158/page.htm（直接打开核对全文）</li>
+      <li>教监〔2011〕7号 — http://www.moe.gov.cn/srcsite/A25/s3143/201104/t20110404_122256.html</li>
+      <li>《中国共产党党组工作条例》（2019年修订）— https://www.gov.cn/zhengce/2019-04/15/content_5383062.htm</li>
+      <li>2018 公立医院党建意见 — http://news.12371.cn/2018/06/26/ARTI1529967565959489.shtml · 国办发〔2021〕18号 — http://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/content/2021-06/04/content_5615473.htm</li>
+      <li>湘雅二医院桂林医院制度（湘雅二桂医党字〔2023〕10号）— https://www.xyeglyy.com/Uploads/xxyd/202307241638546545.pdf</li>
+      <li>教党〔2015〕34号转载 — https://zcgs.dhu.edu.cn/2017/0405/c4141a177215/page.htm · 福建大型医院巡查方案闽卫医急〔2024〕32号 PDF（福建省卫健委）</li>
+    </ul>
+    <p style="margin-top:12px">存疑与未查到（如实保留）：① 未查到 2023—2026 年中央新的“三重一大”专门文件；② 未查到中央统一的事业单位专门文件；③ 国卫党发〔2020〕109号文号据地方文件转引，未直接打开原文核对；④ 1996年公报、2005年中发〔2005〕3号、2008年教监〔2008〕15号表述据二级来源引述；⑤ 湘雅二桂林医院第八条表格片段有残缺、第六条细目未完整显示，以医院原文 PDF 为准；⑥ 王永前、徐庆文案原始发布页未直接打开，以转载为准。本页不构成法律意见，具体事项以本单位现行实施办法和上级规定为准。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.tab-btn');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-selected','false')});
+      b.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active')});
+      var el=document.getElementById('panel-'+b.getAttribute('data-tab'));
+      if(el) el.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
