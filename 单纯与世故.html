@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>单纯与世故</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fcfcf9; --bg2:#f1efe9; --card:#ffffff; --ink:#1c1b17; --ink2:#55534b; --line:#ddd9cf;
+  --red:#b23a2e; --red-bg:#fdf0ee; --teal:#25685a; --teal-bg:#eaf4f1; --gold:#9a6b1f; --gold-bg:#fbf3df;
+  --blue:#33526e; --blue-bg:#ebf0f5;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#131311; --bg2:#1c1c19; --card:#1f1f1c; --ink:#ece9e0; --ink2:#a8a49a; --line:#35332d;
+  --red:#e08a7d; --red-bg:#2e1e1b; --teal:#7fc2b2; --teal-bg:#1a2b27; --gold:#d9b06a; --gold-bg:#2b2416;
+  --blue:#9dbbd4; --blue-bg:#1c2733; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.75;font-size:16px}
+button,[role="button"],input[type="range"]{min-height:36px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3}
+a{color:var(--red)}
+/* hero */
+.hero{padding:52px 0 8px;text-align:left}
+.hero .kicker{font-size:13px;letter-spacing:.18em;color:var(--red);font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(42px,9vw,68px);font-weight:900;margin:0 0 6px;letter-spacing:.02em}
+.hero h1 .vs{color:var(--ink2);font-size:.45em;vertical-align:middle;font-weight:600;margin:0 .15em}
+.hero .lead{font-size:19px;color:var(--ink);max-width:640px;margin:14px 0 6px;font-family:"Noto Serif SC",serif}
+.hero .sub{color:var(--ink2);max-width:640px;margin:0}
+.final-line{margin:26px 0 0;border:1px solid var(--line);background:var(--card);padding:18px 20px;border-radius:6px}
+.final-line b{color:var(--red)}
+/* nav */
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;background:var(--card)}
+.nav a:hover{border-color:var(--red);color:var(--red)}
+/* sections */
+section{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
+.sec-head .no{font-family:"Noto Serif SC",serif;color:var(--red);font-weight:900;font-size:15px}
+.sec-head h2{font-size:26px;margin:0;font-weight:700}
+.sec-head p{margin:0;color:var(--ink2);font-size:14px}
+p{margin:0 0 14px}
+.muted{color:var(--ink2)}
+strong{font-weight:700}
+em.term{font-style:normal;color:var(--red);font-weight:700}
+/* version cards */
+.versions{display:grid;gap:12px}
+@media(min-width:680px){.versions{grid-template-columns:1fr 1fr 1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.vcard .tag{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--ink2)}
+.vcard h3{margin:6px 0 8px;font-size:18px}
+.vcard p{font-size:14.5px;margin:0 0 8px}
+.vcard .verdict{font-size:13.5px;padding-top:8px;border-top:1px dashed var(--line)}
+.vcard.bad .verdict{color:var(--red)} .vcard.mid .verdict{color:var(--gold)} .vcard.good{border-color:var(--teal)} .vcard.good .verdict{color:var(--teal)}
+blockquote{margin:18px 0;padding:16px 20px;background:var(--bg2);border-radius:6px;font-family:"Noto Serif SC",serif;font-size:17px}
+blockquote p{margin:0}
+/* tables */
+.tbl-wrap{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+caption{text-align:left;padding:12px 16px 0;font-weight:700;font-family:"Noto Serif SC",serif;font-size:16px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line);line-height:1.6}
+thead th{border-top:none;background:var(--bg2);font-size:13px;letter-spacing:.04em;color:var(--ink2)}
+td:first-child,th:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:560px){ table{font-size:13.5px} th,td{padding:9px 10px} td:first-child{white-space:normal} }
+/* ledger diagram */
+.ledgers{display:grid;gap:12px;margin:16px 0}
+@media(min-width:680px){.ledgers{grid-template-columns:1fr 1fr}}
+.ledger{border-radius:8px;padding:18px 20px}
+.ledger.a{background:var(--blue-bg)} .ledger.b{background:var(--red-bg)}
+.ledger h3{margin:0 0 4px;font-size:18px}
+.ledger .goal{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.ledger ul{margin:0;padding-left:18px;font-size:14.5px}
+.ledger li{margin-bottom:4px}
+/* layers diagram */
+.layers{display:grid;gap:12px;margin:16px 0}
+@media(min-width:680px){.layers{grid-template-columns:1fr 1fr}}
+.layer-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.layer-box h3{margin:0 0 12px;font-size:17px}
+.layer{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:8px;font-size:14.5px}
+.layer .lb{font-size:12px;color:var(--ink2);display:block}
+.layer.surface{background:var(--teal-bg)} .layer.hidden{background:var(--red-bg)} .layer.deep{background:var(--gold-bg)}
+.layer-box .note{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+/* quadrant */
+.quad-wrap{margin:16px 0}
+.quad{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:34px 0 0 34px}
+.axis-y{position:absolute;left:0;top:34px;bottom:0;width:34px;display:flex;align-items:center;justify-content:center}
+.axis-y span{writing-mode:vertical-rl;font-size:13px;color:var(--ink2);letter-spacing:.08em}
+.axis-x{text-align:center;font-size:13px;color:var(--ink2);letter-spacing:.08em;margin-top:8px;padding-left:34px}
+.qcell{border:1.5px solid var(--line);border-radius:10px;padding:18px 16px;background:var(--card);cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);width:100%}
+.qcell:hover{border-color:var(--ink2)}
+.qcell:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.qcell.active{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.qcell h3{margin:0 0 2px;font-size:20px}
+.qcell .en{font-size:12px;color:var(--ink2);letter-spacing:.06em}
+.qcell p{font-size:13.5px;color:var(--ink2);margin:6px 0 0}
+.qcell.q-good{border-top:5px solid var(--teal)} .qcell.q-bad{border-top:5px solid var(--red)}
+.qcell.q-mid{border-top:5px solid var(--gold)} .qcell.q-blue{border-top:5px solid var(--blue)}
+.qdetail{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:12px}
+.qdetail h3{margin:0 0 8px;font-size:19px}
+.qdetail h3 span{color:var(--red)}
+.qdetail dl{display:grid;gap:8px;margin:12px 0 0;font-size:14.5px}
+.qdetail dt{font-weight:700}
+.qdetail dd{margin:0;color:var(--ink2)}
+@media(min-width:680px){.qdetail dl{grid-template-columns:110px 1fr}.qdetail dd{grid-column:2}.qdetail dt{grid-column:1}}
+.hint{font-size:13px;color:var(--ink2);margin:6px 0 0}
+/* self test */
+.test{background:var(--bg2);border-radius:10px;padding:20px;margin:20px 0}
+.test h3{margin:0 0 4px;font-size:18px}
+.test label{display:block;font-weight:700;font-size:14.5px;margin:16px 0 2px}
+.test label output{color:var(--red);font-weight:700}
+.test input[type=range]{width:100%;accent-color:var(--red);min-height:36px}
+.test .scale{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.test-result{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.test-result .big{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700}
+.test-result p{margin:4px 0 0;font-size:14.5px;color:var(--ink2)}
+/* scenario tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+.tab{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px;cursor:pointer;font-family:inherit}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.scene .sit{font-family:"Noto Serif SC",serif;font-size:16.5px;margin:0 0 14px}
+.scene-grid{display:grid;gap:10px}
+@media(min-width:680px){.scene-grid{grid-template-columns:1fr 1fr}}
+.scene-item{border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:14.5px}
+.scene-item .who{font-weight:700;font-size:13px;letter-spacing:.05em}
+.scene-item p{margin:4px 0 0}
+.w-tian .who{color:var(--blue)} .w-chun .who{color:var(--teal)} .w-shi .who{color:var(--red)} .w-suan .who{color:var(--gold)}
+/* final */
+.final-def{display:grid;gap:12px;margin:16px 0}
+@media(min-width:680px){.final-def{grid-template-columns:1fr 1fr}}
+.def-card{border-radius:8px;padding:20px}
+.def-card.c1{background:var(--teal-bg)} .def-card.c2{background:var(--red-bg)}
+.def-card h3{margin:0 0 8px;font-size:20px}
+.def-card p{font-size:15px;margin:0}
+.checklist{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.checklist li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px}
+.checklist li b{display:block;font-family:"Noto Serif SC",serif;margin-bottom:2px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">概念迭代 · 从一句直觉到一套模型</p>
+  <h1>单纯<span class="vs">与</span>世故</h1>
+  <p class="lead">单纯不是不懂人情世故，而是懂了之后，依然不拿它算计人。</p>
+  <p class="sub">这页把一次讨论完整走了一遍：从最初的定义出发，推翻它、修正它，最后收成一个能用来看人、也能用来照自己的模型。</p>
+  <div class="final-line">
+    <b>先给结论：</b>“按标准逻辑行事”描述的其实是<b>天真</b>，不是单纯。单纯的内核与逻辑无关，与<b>有没有第二层</b>有关——想的、说的、做的，是不是同一件事。
+  </div>
+  <nav class="nav" aria-label="本页目录">
+    <a href="#start">① 起点：最初的定义</a>
+    <a href="#logics">② 迭代一：两种逻辑</a>
+    <a href="#layers">③ 迭代二：没有第二层</a>
+    <a href="#quad">④ 迭代三：二轴四象限</a>
+    <a href="#words">⑤ 辨析：六个易混的词</a>
+    <a href="#scenes">⑥ 场景对照</a>
+    <a href="#final">⑦ 最终定义</a>
+  </nav>
+</header>
+
+<!-- 01 -->
+<section id="start">
+  <div class="sec-head"><span class="no">01</span><h2>起点：最初的定义，和它的问题</h2></div>
+  <blockquote><p>“所谓的单纯，就是凡事按照标准的、正常的逻辑行事。反之，人情世故，就是所谓的不单纯。”</p></blockquote>
+  <p>这个定义抓住了真实现象的一半：单纯的人确实常常显得“不绕弯子”，而世故的场面确实常常显得“不合逻辑”——能直说的事偏要暗示，能拒绝的事偏要拖。但它有两个站不住的地方：</p>
+  <div class="versions">
+    <div class="vcard bad">
+      <span class="tag">问题一</span>
+      <h3>人情世故不是“没逻辑”</h3>
+      <p>绕弯子、给台阶、欠人情，在关系的账本里算得非常精确。它不是逻辑的反面，而是<strong>另一套逻辑</strong>——优化目标不同而已。</p>
+      <p class="verdict">✕ 把“另一套逻辑”误判为“不讲逻辑”</p>
+    </div>
+    <div class="vcard bad">
+      <span class="tag">问题二</span>
+      <h3>按规则行事 ≠ 单纯</h3>
+      <p>一个人可以句句合规、步步按流程，却专挑对自己有利的执行、拿规则当武器。这种人毫无单纯可言，他是<strong>精明</strong>。</p>
+      <p class="verdict">✕ “合逻辑”既不是单纯的充分条件，也不是必要条件</p>
+    </div>
+    <div class="vcard mid">
+      <span class="tag">保留的部分</span>
+      <h3>直觉里对的那一半</h3>
+      <p>单纯的人确实“只有一层”：他呈现出来的，就是他实际在想的。最初定义里“按表面逻辑行事”的观感，正来自这种<strong>表里一致</strong>。</p>
+      <p class="verdict">→ 真正的线索不是“逻辑”，是“层数”</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="logics">
+  <div class="sec-head"><span class="no">02</span><h2>迭代一：不是逻辑对非逻辑，是两种逻辑</h2></div>
+  <p>把世界想成<strong>两本账</strong>。标准逻辑记的是<em class="term">事账</em>，人情逻辑记的是<em class="term">人账</em>。同一件事，两本账会算出完全不同的最优解——冲突感就来自拿着一本账去看另一本账的支出。</p>
+
+  <div class="ledgers">
+    <div class="ledger a">
+      <h3>事账 · 标准逻辑</h3>
+      <p class="goal">优化目标：把事做对、做快</p>
+      <ul>
+        <li>通货：事实、规则、效率</li>
+        <li>时间尺度：这一件事，眼前这一笔</li>
+        <li>对就是对，错就是错，与人无关</li>
+        <li>典型句：“按规定应该是这样。”</li>
+      </ul>
+    </div>
+    <div class="ledger b">
+      <h3>人账 · 人情逻辑</h3>
+      <p class="goal">优化目标：让关系可持续</p>
+      <ul>
+        <li>通货：面子、远近、人情债</li>
+        <li>时间尺度：长期往来，以后还要见面</li>
+        <li>同一句话，对谁说、何时说，结果不同</li>
+        <li>典型句：“这话不能当着大家的面说。”</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>表 1 · 两种逻辑逐项对比</caption>
+      <thead><tr><th>维度</th><th>标准逻辑（事）</th><th>人情逻辑（人）</th></tr></thead>
+      <tbody>
+        <tr><td>优化对象</td><td>事情本身：对错、效率、成本</td><td>人与人的关系：面子、信任、往来</td></tr>
+        <tr><td>判断标准</td><td>规则与事实，对所有人一视同仁</td><td>关系远近与场合，因人、因时而异</td></tr>
+        <tr><td>时间账</td><td>单次结算，这件事了结即清零</td><td>长期记账：这次欠的，下次要还</td></tr>
+        <tr><td>信息方式</td><td>明说，直达，越清楚越好</td><td>留白与暗示，给对方留台阶</td></tr>
+        <tr><td>拒绝怎么做</td><td>直接说“不行”，理由充分即可</td><td>绕个弯：拖、推、给替代方案，保全面子</td></tr>
+        <tr><td>失灵的样子</td><td>不近人情、得罪人、路越走越窄</td><td>没原则、和稀泥、正事办不成</td></tr>
+        <tr><td>一句话</td><td>“这事对不对？”</td><td>“这话说了，关系还处不处？”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">所以“他怎么不按逻辑办事”这句抱怨，多数时候翻译过来是：他在算人账，而你在看事账。两本账都真实存在，成熟不是只认一本，而是<strong>知道此刻在算哪一本</strong>。</p>
+</section>
+
+<!-- 03 -->
+<section id="layers">
+  <div class="sec-head"><span class="no">03</span><h2>迭代二：单纯的内核，是没有第二层</h2></div>
+  <p>把“逻辑”放下，换一个更准的判据：<strong>层数</strong>。看一个人说话做事时，表面那一层之外，还有没有藏着的一层——没说出口的目的、等着兑现的算计、留给以后用的后手。</p>
+
+  <div class="layers">
+    <div class="layer-box">
+      <h3>单纯的人：一层</h3>
+      <div class="layer surface"><span class="lb">唯一的一层</span>想的 ＝ 说的 ＝ 做的。帮你是因为想帮，拒绝是因为真的不行。</div>
+      <p class="note">你不需要“解读”他。他呈现出来的，就是全部。这也是为什么和单纯的人相处不累——没有解码成本。</p>
+    </div>
+    <div class="layer-box">
+      <h3>世故的人：两到三层</h3>
+      <div class="layer surface"><span class="lb">表面层</span>说出口的话，合情合理，挑不出错。</div>
+      <div class="layer hidden"><span class="lb">意图层</span>真正想达成的目的，只做不说。</div>
+      <div class="layer deep"><span class="lb">布局层</span>这一步为以后哪一步铺垫，提前落子。</div>
+      <p class="note">和他相处累，不是因为他坏，而是每句话都要过一遍“他到底什么意思”。</p>
+    </div>
+  </div>
+
+  <p>这一判据能解释最初定义解释不了的两个现象：</p>
+  <ul>
+    <li><strong>懂世故也可以单纯。</strong>一个人完全看得懂人账、也会用——该给的台阶给、该留的面子留——但他不用它算计人。他的“懂”是工具，不是武器。</li>
+    <li><strong>按规则也可以不单纯。</strong>拿规则当武器的人，表面层是“合规”，意图层是“利己”。层数一多，单纯就没了，哪怕他句句在理。</li>
+  </ul>
+  <blockquote><p>单纯 ＝ 动机只有一层，且这一层就摆在明面上。世故 ＝ 在明面之外，还运行着不公开的层。</p></blockquote>
+</section>
+
+<!-- 04 -->
+<section id="quad">
+  <div class="sec-head"><span class="no">04</span><h2>迭代三：二轴四象限模型</h2></div>
+  <p>两次迭代合起来，就得到最终模型。一个人由两个独立的维度决定，缺一不可：</p>
+  <p>· <strong>横轴——认知：</strong>懂不懂人情那套规则（能不能读懂人账）；<br>· <strong>纵轴——动机：</strong>有没有第二层（会不会拿规则算计人）。</p>
+  <p>两轴交叉，四种人清清楚楚。<strong>点任意一格，看它的完整说明。</strong></p>
+
+  <div class="quad-wrap">
+    <div class="quad" role="group" aria-label="四象限图">
+      <div class="axis-y"><span>纵轴 · 有没有第二层（算计）→ 多</span></div>
+      <button class="qcell q-suan" data-q="suan" aria-pressed="false">
+        <h3>拙劣的算计</h3><span class="en">不懂 · 却算计</span>
+        <p>规则没学明白，心眼先长出来了。最累的一种人。</p>
+      </button>
+      <button class="qcell q-shi active" data-q="shi" aria-pressed="true">
+        <h3>世故</h3><span class="en">懂 · 且算计</span>
+        <p>人账算得精，第二层运转熟练，目的从不摆上台面。</p>
+      </button>
+      <button class="qcell q-tian" data-q="tian" aria-pressed="false">
+        <h3>天真</h3><span class="en">不懂 · 不算计</span>
+        <p>没装人情那套系统，所以只能按事账直行。</p>
+      </button>
+      <button class="qcell q-good" data-q="chun" aria-pressed="false">
+        <h3>单纯</h3><span class="en">懂 · 不算计</span>
+        <p>看得懂，也用得上，但选择不拿它算计人。</p>
+      </button>
+    </div>
+    <div class="axis-x">横轴 · 懂不懂人情规则 → 越往右越懂</div>
+    <p class="hint">左下与右下都没有第二层，区别只在“没得选”和“有的选”——这是天真和单纯的全部分界。</p>
+  </div>
+
+  <div class="qdetail" id="qdetail" aria-live="polite"></div>
+
+  <div class="test">
+    <h3>把自己放进象限里</h3>
+    <p class="muted" style="margin:0;font-size:14.5px">凭最近半年真实的自己打分，别按理想中的自己打。</p>
+    <label for="rngKnow">我有多懂人情规则？ <output id="outKnow">7</output> / 10</label>
+    <input type="range" id="rngKnow" min="0" max="10" step="1" value="7">
+    <div class="scale"><span>0 · 完全读不懂场面话</span><span>10 · 一眼看穿谁和谁什么关系</span></div>
+    <label for="rngCalc">我做事时，第二层有多活跃？ <output id="outCalc">3</output> / 10</label>
+    <input type="range" id="rngCalc" min="0" max="10" step="1" value="3">
+    <div class="scale"><span>0 · 想什么就说什么</span><span>10 · 每句话都先想好对我有什么用</span></div>
+    <div class="test-result">
+      <div class="big" id="testTitle">你现在落在：单纯这一格</div>
+      <p id="testDesc"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="words">
+  <div class="sec-head"><span class="no">05</span><h2>辨析：六个最容易混的词</h2></div>
+  <p>日常夸人、损人时，这几个词经常被混着用。用二轴模型一量，区别立刻显形——尤其<strong>天真、单纯、直</strong>，是三个完全不同的东西：</p>
+  <div class="tbl-wrap">
+    <table>
+      <caption>表 2 · 天真 / 单纯 / 直 / 老实 / 圆滑 / 世故</caption>
+      <thead><tr><th>词</th><th>懂人情规则？</th><th>有第二层？</th><th>关键区别</th></tr></thead>
+      <tbody>
+        <tr><td>天真</td><td>不懂</td><td>没有</td><td>不是选择，是<strong>还没学会</strong>。遇上复杂场面会受伤，且不知道自己怎么伤的。</td></tr>
+        <tr><td>单纯</td><td>懂</td><td>没有</td><td><strong>看懂了之后的坦荡。</strong>懂规则、用规则照顾别人，但不拿它谋私利。</td></tr>
+        <tr><td>直</td><td>懂或不懂均可</td><td>没有</td><td>说的是<strong>表达方式</strong>，不是动机。直的人可能很世故——故意把话说直，也是一种策略。</td></tr>
+        <tr><td>老实</td><td>多半偏不懂</td><td>没有</td><td>说的是<strong>守规矩、不越界</strong>，偏行为层面；和懂不懂关系不大，更接近性格气质。</td></tr>
+        <tr><td>圆滑</td><td>懂</td><td>有，但浅</td><td>第二层只用于<strong>自保和不得罪人</strong>，不主动算计别人。是世故的低配版。</td></tr>
+        <tr><td>世故</td><td>懂</td><td>有，且深</td><td>第二层用于<strong>达成目的</strong>：话术、人情、布局都是工具，目的从不摆上台面。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">一句话记法：<strong>天真是没得选，单纯是有的选而不用，直只是说话的方式，老实是行为的边界，圆滑是世故的自保版。</strong>所以夸一个人“单纯”，分量远比夸他“天真”重——前者是品格，后者只是阶段。</p>
+</section>
+
+<!-- 06 -->
+<section id="scenes">
+  <div class="sec-head"><span class="no">06</span><h2>场景对照：同一件事，四种人</h2></div>
+  <p>模型落到生活里才算数。选一个场景，看四格人各自怎么做——注意天真和单纯表面动作可能很像，差的只是<strong>心里那本账算没算过</strong>。</p>
+  <div class="tabs" role="tablist" aria-label="场景选择">
+    <button class="tab active" data-scene="refuse" role="tab" aria-selected="true">拒绝同事的帮忙请求</button>
+    <button class="tab" data-scene="praise" role="tab" aria-selected="false">当众被领导夸奖</button>
+    <button class="tab" data-scene="favor" role="tab" aria-selected="false">想请人帮个忙</button>
+  </div>
+  <div class="scene" id="sceneBox"></div>
+</section>
+
+<!-- 07 -->
+<section id="final">
+  <div class="sec-head"><span class="no">07</span><h2>最终定义：统一汇总</h2></div>
+  <div class="final-def">
+    <div class="def-card c1">
+      <h3>单纯</h3>
+      <p>看得懂事账，也看得懂人账；动机只有一层，且就摆在明面上。懂规则是为了照顾人、把事办成，而不是为了算计人。</p>
+    </div>
+    <div class="def-card c2">
+      <h3>世故</h3>
+      <p>同样看得懂两本账，但运行着不公开的第二层：说的话服务于没说出口的目的。世故本身不是贬义，自保式的世故人人需要；越界成算计，才开始伤人。</p>
+    </div>
+  </div>
+
+  <p><strong>整条推理链，一页收完：</strong></p>
+  <ul class="checklist">
+    <li><b>第一步 · 推翻</b>人情世故不是不讲逻辑，它是另一套逻辑——事账算对错，人账算关系。最初定义把“两套逻辑”误看成了“逻辑与非逻辑”。</li>
+    <li><b>第二步 · 换判据</b>单纯与否，不看按哪套逻辑行事，看有没有第二层。想的、说的、做的是否同一件事。</li>
+    <li><b>第三步 · 建模型</b>认知（懂不懂）× 动机（算不算计）两条轴，得到天真、单纯、世故、拙劣的算计四格人。</li>
+    <li><b>落点 · 成熟的单纯是选择，不是无知</b>没见过人账的坦荡叫天真，脆弱且会被现实教育；见过、会用、仍不拿它算计人的坦荡，才叫单纯——它是四格里唯一需要修炼才能到达的位置。</li>
+  </ul>
+
+  <blockquote><p>天真的人单纯，是因为他还没有第二层可藏；真正单纯的人，是他明明可以有，却选择不藏。</p></blockquote>
+</section>
+
+<footer>
+  <p>单纯与世故 · 概念迭代汇总 —— 起点是一个直觉定义，终点是二轴四象限模型：先分清两本账，再数清几层心，最后把人放回象限里。</p>
+</footer>
+
+</div>
+<script>
+var Q = {
+  shi:{name:"世故",en:"懂规则 · 有第二层",rows:[
+    ["怎么看世界","两本账都算得清，尤其人账：谁欠谁、谁要面子、哪句话该当着谁说，心里有完整的地图。"],
+    ["典型表现","话永远合情合理，但真实目的从不摆上台面；帮你一次，往往已经想好这份人情将来在哪里用。"],
+    ["相处感受","舒服又累：舒服在滴水不漏，累在每句话都要解码。"],
+    ["风险","第二层用惯了会停不下来，连对亲近的人也下意识布局，最后没人敢对他交底。"]]},
+  chun:{name:"单纯",en:"懂规则 · 没有第二层",rows:[
+    ["怎么看世界","人账看得懂：知道哪句话会伤人、哪个台阶该给，所以他的坦率是分场合的、带分寸的。"],
+    ["典型表现","该绕的弯会绕——那是体贴；但绕完之后，意思还是那个意思，不掺假目标。帮就是帮，拒就是拒。"],
+    ["相处感受","轻松且安心：不用解码，也不用防备，还常被他照顾到面子。"],
+    ["风险","几乎没有结构性风险，代价是吃亏时是明着吃亏——他选择不用的武器，别人可以用在他身上。"]]},
+  tian:{name:"天真",en:"不懂规则 · 没有第二层",rows:[
+    ["怎么看世界","只有事账一本账：对就说对，不行就说不行，默认所有人也都只算这一本。"],
+    ["典型表现","把场面话当真话，把客套当承诺；在需要留白的地方直言不讳，且真心觉得自己没错——按事账他确实没错。"],
+    ["相处感受","清爽，但替他捏汗：你不知道他哪句话已经得罪了人，包括他自己也不知道。"],
+    ["风险","脆弱。第一次被人用第二层算计，往往连发生了什么都反应不过来；被教育几次后，容易矫枉过正滑向算计那一侧。"]]},
+  suan:{name:"拙劣的算计",en:"不懂规则 · 有第二层",rows:[
+    ["怎么看世界","人账没学明白，却先动了算计的心思：以为世故就是耍心眼，把留后手当成聪明。"],
+    ["典型表现","话里藏话但藏得很拙，谁都听得出来；小恩小惠算得精细，大局和口碑全赔进去。"],
+    ["相处感受","最累的一种：既要解码，又解不出什么高明的东西，只剩防备。"],
+    ["风险","四格里处境最差：天真的红利没了（没人再信他没心眼），世故的本事又没练成（算的全是漏的）。出路只有一条——先把规则学懂，再决定要不要放下算计。"]]}
+};
+var qdetail=document.getElementById('qdetail');
+function showQ(key){
+  var q=Q[key]; if(!q) return;
+  var html='<h3>'+q.name+' <span>· '+q.en+'</span></h3><dl>';
+  q.rows.forEach(function(r){ html+='<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; });
+  html+='</dl>';
+  qdetail.innerHTML=html;
+  document.querySelectorAll('.qcell').forEach(function(c){
+    var on=c.getAttribute('data-q')===key;
+    c.classList.toggle('active',on); c.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+document.querySelectorAll('.qcell').forEach(function(c){
+  c.addEventListener('click',function(){ showQ(c.getAttribute('data-q')); });
+});
+showQ('shi');
+
+/* self test */
+var rngK=document.getElementById('rngKnow'), rngC=document.getElementById('rngCalc');
+var outK=document.getElementById('outKnow'), outC=document.getElementById('outCalc');
+var tT=document.getElementById('testTitle'), tD=document.getElementById('testDesc');
+function updTest(){
+  var k=+rngK.value, c=+rngC.value;
+  outK.textContent=k; outC.textContent=c;
+  var know=k>=5, calc=c>=5, key, desc;
+  if(know&&!calc){key='chun';desc='你懂场面、也懂分寸，但动机摆在明面上。和人相处时别人不用猜你——这是四格里最难维持的一格，守住它，别被吃亏的经历推向对面。';}
+  else if(know&&calc){key='shi';desc='你的人账算得很熟，第二层也常在运转。提醒自己分清场合：对外博弈时它是本事，对亲近的人也布局，就会慢慢没人对你交底。';}
+  else if(!know&&!calc){key='tian';desc='你目前只有事账一本账，坦荡是真的，脆弱也是真的。当务之急不是学算计，是先把人账学懂——看懂别人在算什么，才谈得上选择。';}
+  else {key='suan';desc='心眼跑在了认知前面：算计已经启动，但规则还没学透，很容易聪明反被聪明误。先补认知这一课，再回头看那些算计还值不值得。';}
+  tT.textContent='你现在落在：'+Q[key].name+'这一格';
+  tD.textContent=desc;
+}
+rngK.addEventListener('input',updTest); rngC.addEventListener('input',updTest); updTest();
+
+/* scenes */
+var SCENES={
+  refuse:{sit:"场景：同事请你周末帮他赶一份不属于你的报告，你实在没时间。",
+    items:[
+      ["天真","w-tian","“不行，我周末有事，这也不是我的活。”——事账上完全成立，但同事的面子和两人的关系不在他的计算之内，下周配合度悄悄下降，他还不知道为什么。"],
+      ["单纯","w-chun","“这周末我真排满了，帮不了整份；周一上午我可以帮你把数据那部分核一遍。”——拒绝是真的拒绝，但给了台阶和替代方案。弯绕了，意思没变。"],
+      ["世故","w-shi","先热情答应一半，拖到周五才为难地表示“实在协调不开”，同时让对方知道自己“已经尽力争取过”。拒绝的目的达到了，人情还落了个全份。"],
+      ["拙劣的算计","w-suan","满口答应，转头把活推给实习生，还在领导面前提一嘴“某某的报告最后是我帮的忙”。小聪明全被看在眼里，口碑一次扣光。"]]},
+  praise:{sit:"场景：开会时领导当众夸你方案做得好，其实同事帮了大忙。",
+    items:[
+      ["天真","w-tian","开心地全盘收下：“谢谢领导，我熬了两个通宵。”——事账上他确实熬了通宵，但同事的那份功劳被当场抹掉，关系裂痕就此埋下。"],
+      ["单纯","w-chun","“主要是大家一起弄的，数据那块是小李扛下来的，我就是整合了一下。”——功劳该认的认，该分的分，一句话同时照顾了同事和事实。"],
+      ["世故","w-shi","先把功劳大方地全推给团队，再“不经意”补一句关键决策的来历，让领导心里清楚真正的核心是谁。谦逊是真的，布局也是真的。"],
+      ["拙劣的算计","w-suan","嘴上说“都是大家的功劳”，散会后单独找领导汇报自己的“主导作用”。两边的话对不上账，比直接抢功还伤信誉。"]]},
+  favor:{sit:"场景：你想请一位不太熟的前辈，帮你引荐一个机会。",
+    items:[
+      ["天真","w-tian","直接发消息：“前辈，能帮我引荐一下吗？”——事账上请求很合理，但对方凭什么帮、帮了有什么风险、这份人情怎么还，他一概没算，对方多半礼貌拖延。"],
+      ["单纯","w-chun","先说明自己做了哪些准备、为什么觉得匹配，再开口：“如果您觉得不合适，直接跟我说就行，没任何关系。”——把请求、理由和退路都摆明面，对方帮得安心。"],
+      ["世故","w-shi","不直接提请求：先在对方在意的事情上帮两个小忙，混成熟人，再等一个自然的时机“顺便”提起。请求还没出口，人情的铺垫已经走了三步。"],
+      ["拙劣的算计","w-suan","突然热情起来连夸三天，再开口求引荐。意图写在脸上，前辈心里只剩一句“无事献殷勤”，引荐没成，印象先扣了分。"]]}
+};
+var sceneBox=document.getElementById('sceneBox');
+function showScene(key){
+  var s=SCENES[key]; if(!s) return;
+  var html='<p class="sit">'+s.sit+'</p><div class="scene-grid">';
+  s.items.forEach(function(it){ html+='<div class="scene-item '+it[1]+'"><span class="who">'+it[0]+'</span><p>'+it[2]+'</p></div>'; });
+  html+='</div>';
+  sceneBox.innerHTML=html;
+  document.querySelectorAll('.tab').forEach(function(t){
+    var on=t.getAttribute('data-scene')===key;
+    t.classList.toggle('active',on); t.setAttribute('aria-selected',on?'true':'false');
+  });
+}
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){ showScene(t.getAttribute('data-scene')); });
+});
+showScene('refuse');
+</script>
+</body>
+</html>
