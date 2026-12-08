@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hugging Face 入门</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f7f7f5; --ink:#171713; --muted:#5c5c55; --line:#e3e1d8;
+  --hf:#ffd21e; --hf-ink:#3d3200; --hf-soft:#fff6cf;
+  --cf:#f48120; --cf-ink:#5a2d00; --cf-soft:#fff0e2;
+  --good:#177245; --good-soft:#e7f4ec; --bad:#b42318; --bad-soft:#fdecea;
+  --link:#175cd3; --shadow:0 10px 30px rgba(23,23,19,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141412; --panel:#1e1e1b; --ink:#f2f1ea; --muted:#b8b6aa; --line:#35352f;
+    --hf-soft:#38300d; --hf-ink:#ffe97a; --cf-soft:#3a240f; --cf-ink:#ffb877;
+    --good:#5fd598; --good-soft:#123324; --bad:#ff9a8f; --bad-soft:#3d1712;
+    --link:#84b6ff; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%}
+main{max-width:1020px;margin:0 auto;padding:28px 20px 72px}
+a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;min-height:44px;cursor:pointer}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:6px 0 14px;letter-spacing:.01em}
+h2{font-size:clamp(23px,4.5vw,30px);line-height:1.35;margin:0 0 8px}
+h3{font-size:19px;line-height:1.45;margin:0 0 6px}
+p{margin:8px 0}
+.lede{font-size:19px;color:var(--muted);max-width:44em}
+.date{color:var(--muted);font-size:15px}
+section{margin-top:52px;scroll-margin-top:76px}
+.sec-note{color:var(--muted);max-width:46em;margin-bottom:20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 -20px;padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 12px;border:1px solid var(--line);
+  border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+nav a:hover{border-color:var(--ink)}
+
+/* verdict split */
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.vcard{border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.vcard.hf{background:var(--hf-soft)} .vcard.cf{background:var(--cf-soft)}
+.vcard .who{font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px}
+.dot{width:16px;height:16px;border-radius:5px;flex:none}
+.hf .dot{background:var(--hf);border:1px solid rgba(0,0,0,.25)} .cf .dot{background:var(--cf)}
+.vcard .one{font-size:19px;font-weight:600;line-height:1.6;margin:12px 0 4px}
+.vcard p{color:var(--muted)}
+.analogy{margin-top:16px;border:1px dashed var(--line);border-radius:14px;padding:16px 20px;font-size:18px}
+.analogy b{white-space:nowrap}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline:before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 22px 52px}
+.timeline .n{position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;
+  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px}
+.timeline .tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px;
+  margin-left:8px;vertical-align:2px}
+.tag.stop{background:var(--bad-soft);color:var(--bad)}
+.tag.ok{background:var(--good-soft);color:var(--good)}
+.tag.info{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.timeline p{color:var(--muted);margin:2px 0}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.card .en{font-size:14px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+.card p{color:var(--muted)}
+.card .eg{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+
+/* tables -> stacked on phone */
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+thead th{background:var(--panel);font-size:15px}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:700;white-space:nowrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:999px}
+.pill.free{background:var(--good-soft);color:var(--good)}
+.pill.pay{background:var(--bad-soft);color:var(--bad)}
+.pill.cond{background:var(--hf-soft);color:var(--hf-ink)}
+
+/* glossary */
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.term{padding:16px 0;border-bottom:1px solid var(--line)}
+.term b{font-size:18px}
+.term .say{color:var(--muted);font-size:14px;margin-left:8px}
+.term p{color:var(--muted);margin:4px 0 0}
+
+/* decision helper */
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.choices button{border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  border-radius:999px;padding:10px 18px;font-size:16px}
+.choices button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.answer{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--panel);min-height:120px}
+.answer .pick{font-size:20px;font-weight:700;margin:0 0 6px}
+.answer p{color:var(--muted);margin:0}
+
+/* faq */
+details{border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";float:right;color:var(--muted);font-weight:400}
+details[open] summary:after{content:"－"}
+details p,details li{color:var(--muted)}
+details p:last-child{margin-bottom:16px}
+.warn{border-radius:14px;padding:18px 22px;background:var(--bad-soft);color:var(--ink)}
+.warn b{color:var(--bad)}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{padding:10px 0 10px 34px;position:relative;border-bottom:1px solid var(--line);color:var(--muted)}
+.checklist li:before{content:"✓";position:absolute;left:4px;color:var(--good);font-weight:700}
+.checklist b{color:var(--ink)}
+.sources{color:var(--muted);font-size:15px}
+.sources li{margin:6px 0}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  main{padding:20px 16px 56px}
+  nav{margin:0 -16px;padding:8px 16px}
+  .verdict,.grid,.terms{grid-template-columns:1fr}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:5px 16px}
+  td:first-child{font-size:18px;padding-top:10px;white-space:normal}
+  td[data-label]:before{content:attr(data-label);display:block;font-size:13px;font-weight:700;
+    color:var(--muted);letter-spacing:.04em;margin-bottom:1px}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Hugging Face 到底是个啥？<br>和 Cloudflare 不是一回事</h1>
+  <p class="lede">Hugging Face 是什么、Spaces 三种做法分别怎么收费、和 Cloudflare 有什么区别——这一页把概念和规则一次说清。</p>
+
+  <nav aria-label="本页目录">
+    <a href="#inside">里面有什么</a>
+    <a href="#spaces">Spaces 三种</a>
+    <a href="#money">免费与付费</a>
+    <a href="#vs">对比 Cloudflare</a>
+    <a href="#faq">常见问题</a>
+    <a href="#choose">怎么选</a>
+  </nav>
+
+  <div class="verdict">
+    <div class="vcard hf">
+      <div class="who"><span class="dot"></span>Hugging Face</div>
+      <p class="one">AI 模型、数据和 AI 小程序的仓库 + 试用场。</p>
+      <p>别人训练好的模型放在这里供下载，数据放在这里供取用，做好的演示程序（Spaces）打开链接就能试。重心是「AI 本身」。</p>
+    </div>
+    <div class="vcard cf">
+      <div class="who"><span class="dot"></span>Cloudflare</div>
+      <p class="one">管网站访问的网络基础设施：加速、防护、域名。</p>
+      <p>它站在网站和访客之间，让页面打开更快、挡住攻击，也能托管网页和跑一小段后端代码。重心是「网站的路和门」。</p>
+    </div>
+  </div>
+  <p class="analogy">打个比方：<b>Hugging Face 像 AI 的应用商店兼仓库</b>，<b>Cloudflare 像高速公路加保安</b>。两家都能放一个网页，但那只是表面重叠，干的活完全不同。</p>
+
+
+  <section id="inside">
+    <h2>Hugging Face 里面有什么</h2>
+    <p class="sec-note">打开它的首页，顶部就三个主入口。记住这三个，整个网站就看懂了一大半。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="en">Models</div>
+        <h3>模型仓库</h3>
+        <p>别人训练好的 AI 模型文件放在这里，可以浏览说明、下载到自己电脑上跑。很多开源大模型、图像模型都是从这里分发的。</p>
+        <p class="eg">类比：药房的药品货架——东西在那儿，拿回去自己用。</p>
+      </div>
+      <div class="card">
+        <div class="en">Datasets</div>
+        <h3>数据集仓库</h3>
+        <p>训练和评测 AI 用的数据放在这里，比如成批的文本、图片、问答对。研究者拿它来训练或检验自己的模型。</p>
+        <p class="eg">类比：教材和题库——模型是靠它学出来的。</p>
+      </div>
+      <div class="card">
+        <div class="en">Spaces</div>
+        <h3>演示小程序</h3>
+        <p>把模型做成一个打开就能试的网页：输入文字、上传图片，立刻看结果，不用自己安装任何东西。</p>
+        <p class="eg">类比：试用柜台——不用买回家，现场就能试。</p>
+      </div>
+    </div>
+    <p style="margin-top:18px;color:var(--muted)">除此之外还有 Papers（论文）、Collections（合集）等栏目，都是围绕这三样东西的整理和讨论。账号本身免费，浏览和下载公开内容不用付费。</p>
+  </section>
+
+  <section id="spaces">
+    <h2>Spaces 的三种做法</h2>
+    <p class="sec-note">建 Space 时要选一种做法，免费还是付费，完全由这个选择决定。</p>
+    <table>
+      <thead><tr><th>做法</th><th>是什么</th><th>在哪运行</th><th>免费吗</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Static（静态）</td>
+          <td data-label="是什么">一个普通的 HTML 网页，功能全靠浏览器里的代码完成。</td>
+          <td data-label="在哪运行">访客自己的浏览器。服务器只负责把页面文件发出去。</td>
+          <td data-label="免费吗"><span class="pill free">免费</span> 所有人可用。</td>
+        </tr>
+        <tr>
+          <td>Gradio</td>
+          <td data-label="是什么">用 Python 写的小程序，界面由 Gradio 这个工具包自动生成（输入框、上传按钮、结果区）。</td>
+          <td data-label="在哪运行">Hugging Face 的服务器上，要占用它的计算资源。</td>
+          <td data-label="免费吗"><span class="pill cond">有条件免费</span> 跑在 ZeroGPU 上的最多 2 个，且账号要满足条件（如注册满 30 天）；普通 CPU 上跑要 PRO。</td>
+        </tr>
+        <tr>
+          <td>Docker</td>
+          <td data-label="是什么">把任意程序打包成一个「集装箱」整体搬上去运行，最自由，什么语言、什么框架都行（Streamlit 现在也走这条路）。</td>
+          <td data-label="在哪运行">Hugging Face 的服务器上，占用计算资源。</td>
+          <td data-label="免费吗"><span class="pill pay">要付费</span> 个人账号需 PRO（每月 9 美元），更强的显卡另按小时收费。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="terms" style="margin-top:14px">
+      <div class="term"><b>Gradio</b><span class="say">读作「格雷迪欧」</span>
+        <p>不是另一个要注册的网站，而是一个写界面的工具包：用几行 Python 就能给模型套上输入框和按钮。它有自己的官网做文档，但程序可以部署在 Hugging Face 里运行：部署在 HF 上，就是 HF 的 Space，只是做法换成了 Gradio。</p></div>
+      <div class="term"><b>Streamlit</b><span class="say">读作「斯特里姆利特」</span>
+        <p>和 Gradio 同类的界面工具包。Hugging Face 已取消它的内置免费支持，现在要用得走 Docker，也就是要付费。</p></div>
+      <div class="term"><b>ZeroGPU</b><span class="say">共享显卡</span>
+        <p>Hugging Face 免费借出的显卡：程序需要算的时候临时分配一块，用完收回。只支持 Gradio 做法，有每日额度，人多要排队。新账号还有资格要求（如注册满 30 天）。</p></div>
+      <div class="term"><b>Docker</b><span class="say">集装箱打包</span>
+        <p>把程序连同它需要的环境一起打包，搬到哪台机器上都能原样运行。自由度最高，但因为要在服务器上真运行，所以收费。</p></div>
+      <div class="term"><b>Token</b><span class="say">访问令牌</span>
+        <p>一串以 hf_ 开头的字符，相当于账号的一把钥匙：程序拿着它就能以账号持有人的身份上传、修改东西。分只读和可写两种，可写的权限很大。</p></div>
+      <div class="term"><b>PRO</b><span class="say">付费会员</span>
+        <p>个人付费档，每月 9 美元。主要是解锁在服务器上跑 Gradio / Docker 程序、更大的存储和更高的 ZeroGPU 额度。</p></div>
+    </div>
+  </section>
+
+  <section id="money">
+    <h2>免费与付费，一张表说清</h2>
+    <p class="sec-note">以下按 2026 年 12 月的平台规则整理。平台规则会变，付费前以官网价格页为准。</p>
+    <table>
+      <thead><tr><th>想做的事</th><th>花钱吗</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>浏览、下载公开模型和数据</td>
+          <td data-label="花钱吗"><span class="pill free">免费</span></td>
+          <td data-label="说明">账号免费注册，部分模型要先同意使用条款。</td></tr>
+        <tr><td>试用别人做的 Spaces</td>
+          <td data-label="花钱吗"><span class="pill free">免费</span></td>
+          <td data-label="说明">打开链接就能用；热门的可能要排队。</td></tr>
+        <tr><td>自己放一个静态网页（Static）</td>
+          <td data-label="花钱吗"><span class="pill free">免费</span></td>
+          <td data-label="说明">不限新老账号。</td></tr>
+        <tr><td>自己跑 Gradio 程序（ZeroGPU）</td>
+          <td data-label="花钱吗"><span class="pill cond">有条件免费</span></td>
+          <td data-label="说明">最多 2 个，账号需满足条件，如注册满 30 天。</td></tr>
+        <tr><td>自己跑 Gradio / Docker 程序（CPU 或独占显卡）</td>
+          <td data-label="花钱吗"><span class="pill pay">付费</span></td>
+          <td data-label="说明">先要 PRO（每月 9 美元），升级显卡再按小时另算。</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px;color:var(--muted)">一句话记：<b style="color:var(--ink)">只要不占用它的服务器算力，基本都免费；一占用，就开始收费或设门槛。</b>静态网页的计算发生在访客浏览器里，所以免费；Gradio / Docker 的计算发生在它的服务器上，所以收费。</p>
+  </section>
+
+  <section id="vs">
+    <h2>和 Cloudflare 的区别</h2>
+    <p class="sec-note">两家都很大、都能放网页、甚至都有 AI 服务，所以容易混。区别在「主业」。</p>
+    <table>
+      <thead><tr><th>比较</th><th>Hugging Face</th><th>Cloudflare</th></tr></thead>
+      <tbody>
+        <tr><td>主业</td>
+          <td data-label="Hugging Face">AI 模型、数据集、AI 演示程序的托管与分享。</td>
+          <td data-label="Cloudflare">网站的网络层：域名解析（DNS）、加速（CDN）、防攻击、托管网页与后端代码。</td></tr>
+        <tr><td>核心资产</td>
+          <td data-label="Hugging Face">社区上传的模型和数据，像一个开放的 AI 仓库。</td>
+          <td data-label="Cloudflare">遍布全球的服务器网络，像一张高速公路网。</td></tr>
+        <tr><td>放网页</td>
+          <td data-label="Hugging Face">Static Spaces：适合 AI 相关的小工具、演示。</td>
+          <td data-label="Cloudflare">Pages / Workers：适合正经网站，带自己的域名、数据库、后端逻辑。</td></tr>
+        <tr><td>跑 AI</td>
+          <td data-label="Hugging Face">Spaces 里跑模型演示；也能通过接口调用模型。</td>
+          <td data-label="Cloudflare">Workers AI：在它的网络边缘跑一批模型，偏向给网站功能供能。</td></tr>
+        <tr><td>典型用户</td>
+          <td data-label="Hugging Face">做 AI 的人：发模型、找模型、试模型。</td>
+          <td data-label="Cloudflare">做网站的人：让网站更快、更稳、更安全。</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:16px;color:var(--muted)">纯静态的小工具两家都能放；AI 相关的小工具和演示适合 Hugging Face，带自己域名、要存用户数据的正式网站适合 Cloudflare。</p>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <p class="sec-note">使用静态网页和 Spaces 时常被问到的几个问题。</p>
+
+    <details>
+      <summary>图片只在浏览器里处理，内存会不会满？</summary>
+      <p>不会。一张手机拍的照片几 MB，浏览器打开后占几十 MB 内存，而手机电脑的内存是几个 GB 起步。一次只处理一张，换下一张时上一张占的内存就释放了，不会越积越多。</p>
+    </details>
+    <details>
+      <summary>释放了就等于删除了？</summary>
+      <p>分两份看：内存里那份临时拷贝，关掉页面或换图就消失，不留底；设备里的原照片纹丝不动，网页只能读它，不能改它、删它，也没有上传到任何服务器。也就是说，照片始终只有设备上那一份。</p>
+    </details>
+    <details>
+      <summary>为什么首页会出现两条一模一样的 Space 记录？</summary>
+      <p>不是两个，是同一个。首页显示的是动态记录：一条是「published（发布）」，一条是「updated（更新）」，指向同一个 Space，点开任意一条都是同一个页面。</p>
+    </details>
+    <details>
+      <summary>Token 能删吗？删了会不会影响已上线的页面？</summary>
+      <p>能删，不影响。Token 只是部署时用的钥匙，页面上线后靠它自己运行，不再需要这把钥匙。位置在 Hugging Face → Settings → Access Tokens。以后再要部署，重新建一个即可。</p>
+    </details>
+    <details>
+      <summary>GitHub 上的项目是不是都有读写文件、往外发数据、装东西的风险？</summary>
+      <p>不是全部，但「运行别人的代码」本质上就是把权限交出去：程序在本地或服务器上跑，理论上就能读它能读到的文件、联网发数据、安装依赖。区别只在作者有没有这么做、以及能不能看出来。所以原则是：</p>
+      <ul>
+        <li>先看来源和维护情况：谁写的、多久没更新、用的人多不多。</li>
+        <li>先验货再部署：文件大小明显异常（如号称模型却只有 2 KB）的，直接排除。</li>
+        <li>能在浏览器里跑的静态页面，风险面小得多——它碰不到本地文件系统，关掉页面就结束。</li>
+        <li>涉及病人数据、账号密钥的环境，不要直接跑来路不明的项目。</li>
+      </ul>
+    </details>
+    <details>
+      <summary>只做量取和计算的工具，准确率怎么算？</summary>
+      <p>这类工具不做判断，所以没有「判断准确率」。它只做三件事：量（按点击的位置）、算（算术不会错）、对照（正常值是教科书标准）。点得准数字就准，最后「这是什么」仍由使用者判断。它保证的是量尺和对照表没错，不替人下结论。</p>
+    </details>
+
+    <div class="warn" style="margin-top:20px">
+      <b>关于 Token 的一条硬规矩：</b>Token 等于账号钥匙，不要把完整 Token 发在聊天、截图或公开页面里，用完就删。
+    </div>
+  </section>
+
+  <section id="choose">
+    <h2>想放东西，先想这一问</h2>
+    <p class="sec-note">点选想做的事，看该去哪、要不要花钱。</p>
+    <div class="choices" role="group" aria-label="选择想做的事">
+      <button type="button" data-k="static" aria-pressed="true">放一个小工具网页</button>
+      <button type="button" data-k="model" aria-pressed="false">跑一个 AI 模型给人试</button>
+      <button type="button" data-k="download" aria-pressed="false">找现成模型下载</button>
+      <button type="button" data-k="site" aria-pressed="false">做正式网站（域名+存数据）</button>
+    </div>
+    <div class="answer" id="answer" aria-live="polite"></div>
+
+    <h3 style="margin-top:34px">部署前检查清单</h3>
+    <ul class="checklist">
+      <li><b>先分清类型：</b>静态网页（浏览器算）还是服务器程序（它算）——这决定免费还是付费。</li>
+      <li><b>验货：</b>模型文件大小、更新时间、说明文档对不对得上，大小异常（如只有 2 KB）的「模型」直接排除。</li>
+      <li><b>看数据去向：</b>用户上传的东西是在浏览器里处理，还是传到服务器？涉及隐私的优先选前者。</li>
+      <li><b>Token 用完就删：</b>部署完立刻去 Settings → Access Tokens 删掉，不留钥匙在外面。</li>
+      <li><b>新账号先等一等：</b>ZeroGPU 等免费算力对新账号有门槛（如注册满 30 天），急用就先做静态版。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>出处</h2>
+    <ul class="sources">
+      <li>Hugging Face 官方文档《Spaces Overview》：三种 SDK、Static 免费、Gradio/Docker 需付费档、ZeroGPU 例外。<a href="https://huggingface.co/docs/hub/main/en/spaces-overview" target="_blank" rel="noopener">huggingface.co/docs/hub/main/en/spaces-overview</a></li>
+      <li>Cloudflare 官方文档《Introduction to Cloudflare》：全球网络、Pages、Workers、CDN 与安全。<a href="https://developers.cloudflare.com/learning-paths/workers/concepts/cloudflare-intro" target="_blank" rel="noopener">developers.cloudflare.com/learning-paths/workers/concepts/cloudflare-intro</a></li>
+      <li>Gradio 官方快速入门：它是给机器学习模型快速做演示界面的 Python 工具包。<a href="https://gradio.app/4.44.1/guides/quickstart" target="_blank" rel="noopener">gradio.app/4.44.1/guides/quickstart</a></li>
+      <li>价格与门槛（PRO 每月 9 美元、新账号 30 天）为 2026 年 12 月的平台规则，平台可能调整。</li>
+    </ul>
+  </section>
+
+  <footer>Hugging Face 入门 · 概念与规则速查</footer>
+</main>
+<script>
+(function(){
+  var data = {
+    static: {pick:"去 Hugging Face 建 Static Space，免费。",
+      body:"只要功能能在浏览器里完成（量取、计算、画图、查表），就做成静态 HTML：不用 PRO、不用等 30 天、用户数据不出浏览器。"},
+    model: {pick:"去 Hugging Face 建 Gradio Space，先看账号资格。",
+      body:"模型要在服务器上真跑，就得占用算力。免费路线只有 ZeroGPU（最多 2 个，账号需满足条件，如注册满 30 天）；等不及或要独占资源，就得开 PRO（每月 9 美元），显卡再按小时算。"},
+    download: {pick:"去 Hugging Face 的 Models 里找，免费下载。",
+      body:"这是它的老本行。下载前看清三件事：模型说明（用途和限制）、文件大小是否合理、许可条款是否允许相应用途。"},
+    site: {pick:"去 Cloudflare，不用 Hugging Face。",
+      body:"带自己域名、要存用户数据、要后端逻辑的正式网站，是 Cloudflare 的地盘（Pages / Workers / 数据库 / 防护一整套）。Hugging Face 不是为这个设计的。"}
+  };
+  var box = document.getElementById('answer');
+  var btns = document.querySelectorAll('.choices button');
+  function show(k){
+    box.innerHTML = '<p class="pick"></p><p class="body"></p>';
+    box.querySelector('.pick').textContent = data[k].pick;
+    box.querySelector('.body').textContent = data[k].body;
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k===k ? 'true' : 'false'); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.k); }); });
+  show('static');
+})();
+</script>
+</body>
+</html>
