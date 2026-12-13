@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>视觉思考 Skill 与大脑健身游戏</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --paper:#f4ecd8;
+        --paper-soft:#faf5e7;
+        --paper-deep:#eadfc2;
+        --forest:#1e4634;
+        --forest-deep:#123325;
+        --forest-ink:#20392c;
+        --moss:#5c7a52;
+        --moss-pale:#dde5cb;
+        --bark:#6d5136;
+        --bark-soft:#8a6d4b;
+        --amber:#d99a2b;
+        --amber-pale:#f7e3ae;
+        --ink-soft:#55604f;
+        --line-soft:#c9bd97;
+        --code-bg:#123325;
+        --code-ink:#e8dfae;
+      }
+      * { box-sizing:border-box; }
+      html { -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        color:var(--forest-ink);
+        background:
+          radial-gradient(700px 300px at 12% 0%, rgba(217,154,43,.14), rgba(217,154,43,0) 60%),
+          radial-gradient(900px 500px at 95% 30%, rgba(30,70,52,.10), rgba(30,70,52,0) 55%),
+          var(--paper);
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+        line-height:1.8;
+      }
+      .serif{ font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; }
+      .wrap{ max-width:1020px; margin:0 auto; padding:0 18px 64px; }
+
+      /* ================= 页首：地图台面 ================= */
+      .map-desk{
+        margin:22px -4px 0;
+        background:
+          repeating-linear-gradient(0deg, rgba(30,70,52,.055) 0 1px, transparent 1px 56px),
+          repeating-linear-gradient(90deg, rgba(30,70,52,.055) 0 1px, transparent 1px 56px),
+          var(--paper-soft);
+        border:1.5px solid var(--forest);
+        border-radius:6px;
+        box-shadow:0 1px 0 var(--forest), 10px 12px 0 rgba(30,70,52,.16);
+        padding:30px 28px 26px;
+        position:relative;
+        overflow:hidden;
+      }
+      .map-desk::after{
+        content:""; position:absolute; inset:auto -30px -46px auto;
+        width:230px; height:150px; border-radius:50%;
+        border:1.5px dashed rgba(30,70,52,.28);
+        pointer-events:none;
+      }
+      .desk-top{
+        display:flex; flex-wrap:wrap; gap:8px 22px; align-items:baseline;
+        font-size:.88rem; color:var(--ink-soft);
+        border-bottom:1px solid var(--line-soft);
+        padding-bottom:12px; margin-bottom:18px;
+      }
+      .desk-top b{ color:var(--forest); }
+      .map-desk h1{
+        margin:0 0 8px;
+        font-size:clamp(1.7rem, 5.2vw, 2.6rem);
+        line-height:1.28; letter-spacing:.01em; color:var(--forest-deep);
+      }
+      .map-desk .lede{ margin:0; max-width:40em; color:var(--ink-soft); font-size:1rem; }
+      .legend{
+        display:flex; flex-wrap:wrap; gap:8px 18px;
+        margin-top:18px; font-size:.9rem;
+      }
+      .legend span{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+      .legend i{ width:22px; height:0; border-top:3px solid var(--amber); display:inline-block; }
+      .legend i.dash{ border-top-style:dashed; border-top-color:var(--moss); }
+      .legend i.dot{ width:11px; height:11px; border-radius:50%; background:var(--paper-soft); border:2.5px solid var(--forest); }
+      .hero-map{ margin:22px 0 4px; }
+      .hero-map svg{ display:block; width:100%; height:auto; }
+      .export-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:16px; }
+      .btn{
+        display:inline-flex; align-items:center; gap:8px;
+        min-height:46px; padding:9px 22px;
+        background:var(--forest); color:#fdf8ea;
+        border:1.5px solid var(--forest-deep); border-radius:4px;
+        font-size:.95rem; font-weight:700; font-family:inherit;
+        cursor:pointer; text-decoration:none;
+        box-shadow:3px 3px 0 rgba(18,51,37,.35);
+      }
+      .btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(18,51,37,.35); }
+      .btn.amber{ background:var(--amber); border-color:#9a6a14; color:#2c1e04; box-shadow:3px 3px 0 rgba(109,81,54,.4); }
+      .export-note{ margin:0; font-size:.85rem; color:var(--ink-soft); }
+
+      /* ================= 路径主线 ================= */
+      .trail{ position:relative; margin-top:14px; padding-left:52px; }
+      .trail::before{
+        content:""; position:absolute; left:19px; top:6px; bottom:6px; width:0;
+        border-left:3px dashed var(--moss);
+        opacity:.75;
+      }
+      @media (max-width:560px){ .trail{ padding-left:40px; } .trail::before{ left:13px; } }
+      .stop{ position:relative; padding:30px 0 6px; }
+      .stop .pin{
+        position:absolute; left:-52px; top:32px;
+        width:40px; height:40px; border-radius:50% 50% 50% 4px;
+        transform:rotate(-45deg);
+        background:var(--forest); border:2px solid var(--paper-soft);
+        box-shadow:0 2px 6px rgba(18,51,37,.35);
+        display:flex; align-items:center; justify-content:center;
+      }
+      .stop .pin b{ transform:rotate(45deg); color:#fdf8ea; font-size:1rem; line-height:1; }
+      @media (max-width:560px){ .stop .pin{ left:-40px; width:30px; height:30px; } .stop .pin b{ font-size:.85rem; } }
+      .stop-head{ margin-bottom:14px; }
+      .stop-head .trail-tag{
+        display:inline-block; font-size:.8rem; letter-spacing:.14em;
+        color:var(--bark); font-weight:700; margin-bottom:2px;
+      }
+      .stop-head h2{ margin:0; font-size:clamp(1.3rem, 3.6vw, 1.7rem); line-height:1.35; color:var(--forest-deep); }
+      .stop-head p{ margin:2px 0 0; color:var(--ink-soft); font-size:.92rem; }
+
+      /* ---------- 纸面块 ---------- */
+      .sheet{
+        background:var(--paper-soft);
+        border:1px solid var(--line-soft);
+        border-radius:4px;
+        padding:20px 22px;
+        box-shadow:4px 5px 0 rgba(109,81,54,.14);
+      }
+      .sheet + .sheet{ margin-top:16px; }
+      .sheet h3{ margin:0 0 8px; font-size:1.06rem; color:var(--forest-deep); line-height:1.45; }
+      .sheet p{ margin:0 0 8px; color:var(--ink-soft); font-size:.96rem; }
+      .sheet p:last-child{ margin-bottom:0; }
+      .sheet figure{ margin:0 0 14px; }
+      .sheet figure svg{ display:block; width:100%; height:auto; }
+      .cols{ display:grid; gap:16px; }
+      .cols.c2{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+      .cols.c3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+      @media (max-width:760px){ .cols.c2, .cols.c3{ grid-template-columns:1fr; } }
+
+      /* ---------- 事实表：图例式 ---------- */
+      .facts{ width:100%; border-collapse:collapse; font-size:.95rem; }
+      .facts th, .facts td{ padding:8px 10px; text-align:left; vertical-align:top; }
+      .facts tr + tr th, .facts tr + tr td{ border-top:1px dotted var(--line-soft); }
+      .facts th{ width:32%; font-weight:700; color:var(--forest); white-space:nowrap; }
+      .facts td{ color:var(--ink-soft); }
+
+      ul.plain{ margin:0; padding-left:1.25em; color:var(--ink-soft); font-size:.96rem; }
+      ul.plain li{ margin-bottom:6px; }
+      ul.plain li:last-child{ margin-bottom:0; }
+
+      /* ---------- 叙事三站 ---------- */
+      .stations{ display:grid; gap:0; }
+      .station{ display:grid; grid-template-columns:150px 1fr; gap:18px; padding:16px 0; }
+      .station + .station{ border-top:1px dashed var(--line-soft); }
+      .station figure{ margin:0; }
+      .station figure svg{ display:block; width:100%; height:auto; }
+      .station .st-tag{ font-size:.8rem; font-weight:800; letter-spacing:.12em; color:var(--amber); }
+      .station h3{ margin:2px 0 4px; font-size:1.05rem; color:var(--forest-deep); }
+      .station p{ margin:0; color:var(--ink-soft); font-size:.96rem; }
+      @media (max-width:560px){ .station{ grid-template-columns:1fr; } .station figure{ max-width:220px; } }
+
+      /* ---------- 主题样张：地图样式卡 ---------- */
+      .style-card figure{ margin:0 0 8px; }
+      .style-card figure svg{ display:block; width:100%; height:auto; }
+      .style-card figcaption{ text-align:center; font-size:.93rem; color:var(--forest-deep); font-weight:700; }
+      .style-card figcaption small{ display:block; font-weight:400; color:var(--ink-soft); }
+
+      /* ---------- 样张：地图上的目的地 ---------- */
+      .dest{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+      .dest li{
+        display:flex; align-items:baseline; gap:12px;
+        padding:10px 2px; font-size:.97rem;
+      }
+      .dest li + li{ border-top:1px dotted var(--line-soft); }
+      .dest .d-no{
+        flex:none; width:24px; height:24px; border-radius:50%;
+        border:2px solid var(--forest); background:var(--paper-soft);
+        display:inline-flex; align-items:center; justify-content:center;
+        font-size:.8rem; font-weight:800; color:var(--forest);
+        position:relative; top:5px;
+      }
+      .dest .d-line{ flex:1; border-bottom:1px dotted var(--moss); height:1px; min-width:24px; opacity:.6; }
+      .dest .d-kind{ font-size:.82rem; color:var(--bark-soft); white-space:nowrap; }
+
+      /* ---------- 安装：林间石阶 ---------- */
+      .stairs{ list-style:none; margin:0; padding:0; counter-reset:st; }
+      .stairs li{
+        display:flex; gap:16px; align-items:flex-start; min-width:0;
+        padding:14px 0;
+      }
+      .stairs li + li{ border-top:1px dashed var(--line-soft); }
+      .stairs .st-no{
+        flex:none; counter-increment:st;
+        min-width:86px; padding:7px 10px; text-align:center;
+        background:var(--moss-pale); border:1px solid var(--moss); border-radius:3px;
+        font-size:.83rem; font-weight:800; color:var(--forest-deep); letter-spacing:.06em;
+      }
+      .stairs h3{ margin:0 0 3px; font-size:1.02rem; color:var(--forest-deep); }
+      .stairs p{ margin:0; color:var(--ink-soft); font-size:.95rem; }
+      .stairs .grow{ flex:1; min-width:0; }
+      @media (max-width:560px){ .stairs li{ flex-direction:column; gap:8px; } }
+      code{
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        background:var(--amber-pale); border-radius:4px; padding:1px 7px;
+        font-size:.9em; color:var(--forest-deep); word-break:break-all;
+      }
+      .codeblock{
+        background:var(--code-bg); color:var(--code-ink);
+        border-radius:4px; padding:12px 16px; margin:8px 0 2px;
+        font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        font-size:.93rem; line-height:1.7;
+        overflow-x:auto; white-space:pre-wrap; word-break:break-all;
+      }
+
+      /* ---------- 游戏：林间空地 ---------- */
+      .clearing{
+        background:
+          radial-gradient(420px 200px at 50% 0%, rgba(247,227,174,.55), rgba(247,227,174,0) 70%),
+          var(--forest);
+        border-radius:6px;
+        padding:24px 22px 22px;
+        color:#eef2df;
+        box-shadow:6px 7px 0 rgba(18,51,37,.25);
+      }
+      .clearing figure{ margin:0 0 12px; }
+      .clearing figure svg{ display:block; width:100%; height:auto; }
+      .clearing h3{ margin:0 0 8px; font-size:1.15rem; color:#fdf8ea; }
+      .clearing ul.plain{ color:#d8e2c8; }
+      .clearing p{ color:#d8e2c8; font-size:.96rem; margin:0 0 8px; }
+      .clearing .btn{ margin-top:8px; }
+
+      /* ---------- 路牌：链接汇总 ---------- */
+      .signpost{ display:grid; gap:14px; }
+      .sign{
+        display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+        background:linear-gradient(180deg, #7a5c39, var(--bark));
+        border:1.5px solid #4e3a22; border-radius:4px;
+        padding:14px 18px 14px 22px;
+        color:#fdf6e0;
+        box-shadow:4px 5px 0 rgba(109,81,54,.25);
+      }
+      .sign .grow{ flex:1; min-width:230px; }
+      .sign h3{ margin:0 0 1px; font-size:1rem; color:#fdf6e0; }
+      .sign p{ margin:0; font-size:.86rem; color:#e9dcba; word-break:break-all; }
+      .sign a.go{
+        display:inline-flex; align-items:center; min-height:44px;
+        padding:6px 18px; border-radius:3px;
+        background:var(--paper-soft); color:var(--forest-deep);
+        font-weight:800; font-size:.92rem; text-decoration:none;
+        border:1.5px solid #4e3a22;
+      }
+      .sign a.go:active{ background:var(--amber-pale); }
+
+      footer{
+        margin-top:40px; padding-top:16px;
+        border-top:1px solid var(--line-soft);
+        color:var(--ink-soft); font-size:.88rem;
+      }
+      footer p{ margin:0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= 页首：一张思考地图 ================= -->
+      <header class="map-desk">
+        <div class="desk-top">
+          <span>出处 <b>哔哩哔哩 · Topbook</b></span>
+          <span>开源仓库 <b>GitHub · MIT</b></span>
+          <span>网页游戏 <b>豆包生成</b></span>
+        </div>
+        <h1 class="serif">视觉思考 Skill 与《看不见的森林》</h1>
+        <p class="lede">一条视频、一个开源 Skill、一个网页游戏。本文沿一条线读：问题先被画成一张有结构、有方向、留着空白的思考地图，再被放进一片可以拖动探索的森林。</p>
+
+        <figure class="hero-map" aria-hidden="true">
+          <svg viewBox="0 0 940 300" role="img" aria-label="一张思考地图：中心节点向外连出分支，虚线路径穿过几棵树，末端有一处留白方框">
+            <!-- 等高线 -->
+            <path d="M-10 250 Q 200 190 420 235 T 960 205" fill="none" stroke="#5c7a52" stroke-width="1.4" opacity=".35"/>
+            <path d="M-10 272 Q 220 214 440 258 T 960 228" fill="none" stroke="#5c7a52" stroke-width="1.4" opacity=".25"/>
+            <path d="M-10 60 Q 260 20 520 52 T 960 34" fill="none" stroke="#5c7a52" stroke-width="1.4" opacity=".25"/>
+            <!-- 虚线路径 -->
+            <path d="M60 236 C 220 190, 300 210, 420 158 S 640 84, 700 96 S 850 150, 884 128" fill="none" stroke="#d99a2b" stroke-width="3.5" stroke-dasharray="10 8" stroke-linecap="round"/>
+            <!-- 连线 -->
+            <path d="M420 158 L268 84 M420 158 L300 232 M420 158 L560 208 M420 158 L566 76" stroke="#1e4634" stroke-width="2.4"/>
+            <path d="M268 84 l13 2 -7 11 M300 232 l3 -13 11 6 M560 208 l-13 -1 5 -11 M566 76 l-13 3 3 -12" fill="#1e4634"/>
+            <!-- 节点 -->
+            <rect x="356" y="128" width="128" height="60" rx="8" fill="#1e4634"/>
+            <path d="M386 158 h68 M402 144 v28 M438 144 v28" stroke="#f4ecd8" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="196" y="58" width="144" height="52" rx="8" fill="#faf5e7" stroke="#1e4634" stroke-width="2.5"/>
+            <path d="M218 78 h100 M218 94 h64" stroke="#8a6d4b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="222" y="208" width="150" height="52" rx="8" fill="#dde5cb" stroke="#1e4634" stroke-width="2.5"/>
+            <path d="M244 228 h104 M244 244 h58" stroke="#5c7a52" stroke-width="4" stroke-linecap="round"/>
+            <rect x="492" y="186" width="140" height="52" rx="8" fill="#faf5e7" stroke="#1e4634" stroke-width="2.5"/>
+            <path d="M514 206 h96 M514 222 h66" stroke="#8a6d4b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="500" y="50" width="140" height="52" rx="8" fill="#faf5e7" stroke="#1e4634" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <path d="M522 76 h72" stroke="#c9bd97" stroke-width="4" stroke-linecap="round"/>
+            <!-- 树 -->
+            <g stroke="#123325" stroke-width="2.5" stroke-linejoin="round">
+              <path d="M96 236 L118 168 L140 236 Z" fill="#dde5cb"/>
+              <path d="M118 138 L142 190 L94 190 Z" fill="#5c7a52"/>
+              <rect x="114" y="212" width="8" height="16" fill="#6d5136" stroke="none"/>
+              <path d="M742 128 L760 76 L778 128 Z" fill="#dde5cb"/>
+              <path d="M760 54 L780 100 L740 100 Z" fill="#5c7a52"/>
+              <rect x="756" y="110" width="7" height="13" fill="#6d5136" stroke="none"/>
+              <path d="M676 258 L692 214 L708 258 Z" fill="#dde5cb"/>
+              <path d="M692 196 L708 232 L676 232 Z" fill="#5c7a52"/>
+            </g>
+            <!-- 终点标记 -->
+            <circle cx="884" cy="128" r="17" fill="#faf5e7" stroke="#d99a2b" stroke-width="3.5"/>
+            <path d="M876 128 l6 6 11 -12" fill="none" stroke="#d99a2b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- 指北针 -->
+            <g transform="translate(886,52)">
+              <circle r="26" fill="#faf5e7" stroke="#1e4634" stroke-width="2"/>
+              <path d="M0 -19 L6 4 L0 -1 L-6 4 Z" fill="#d99a2b" stroke="#1e4634" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M-14 14 L14 -14 M-14 -14 L14 14" stroke="#1e4634" stroke-width="1.2" opacity=".45"/>
+            </g>
+            <!-- 起点 -->
+            <circle cx="60" cy="236" r="9" fill="#d99a2b" stroke="#123325" stroke-width="2.5"/>
+          </svg>
+        </figure>
+
+        <div class="legend" aria-label="图例">
+          <span><i></i>探索路径</span>
+          <span><i class="dash"></i>地图分支</span>
+          <span><i class="dot"></i>思考节点</span>
+          <span>虚线框 = 留给使用者的空白</span>
+        </div>
+
+        <div class="export-row">
+          <button class="btn" id="exportBtn" type="button">⬇ 导出为单个 .html 文件</button>
+          <p class="export-note">导出的文件包含本页全部内容与插图，离线可打开。</p>
+        </div>
+      </header>
+
+      <!-- ================= 路径主线 ================= -->
+      <main class="trail">
+
+        <!-- ===== 站 1：视频 ===== -->
+        <section class="stop" aria-labelledby="h-video">
+          <span class="pin" aria-hidden="true"><b>1</b></span>
+          <div class="stop-head">
+            <span class="trail-tag">路径起点 · 视频</span>
+            <h2 id="h-video" class="serif">视频讲了什么</h2>
+            <p>《越用AI脑子越笨？我做了一个大脑健身游戏来抵抗它！》· 哔哩哔哩 · UP 主 Topbook</p>
+          </div>
+
+          <div class="sheet">
+            <table class="facts">
+              <tr><th>标题</th><td>越用AI脑子越笨？我做了一个大脑健身游戏来抵抗它！</td></tr>
+              <tr><th>平台 / UP 主</th><td>哔哩哔哩 / Topbook</td></tr>
+              <tr><th>发布时间</th><td>2026 年 11 月 26 日</td></tr>
+              <tr><th>时长</th><td>约 6 分 46 秒</td></tr>
+              <tr><th>播放量</th><td>约 50 万（页面整理时所见数据）</td></tr>
+            </table>
+          </div>
+
+          <div class="sheet">
+            <div class="stations">
+              <div class="station">
+                <figure aria-hidden="true">
+                  <svg viewBox="0 0 200 120" role="img" aria-label="笔记本电脑上的 AI 对话窗口插图">
+                    <rect x="28" y="14" width="144" height="78" rx="8" fill="#faf5e7" stroke="#1e4634" stroke-width="3"/>
+                    <rect x="42" y="26" width="82" height="17" rx="8.5" fill="#dde5cb" stroke="#1e4634" stroke-width="2"/>
+                    <rect x="76" y="51" width="82" height="17" rx="8.5" fill="#ffffff" stroke="#1e4634" stroke-width="2"/>
+                    <rect x="42" y="76" width="58" height="9" rx="4.5" fill="#c9bd97"/>
+                    <rect x="16" y="92" width="168" height="9" rx="4.5" fill="#123325"/>
+                    <circle cx="168" cy="24" r="11" fill="#faf5e7" stroke="#1e4634" stroke-width="2.5"/>
+                    <path d="M161 24 h14 M168 17 v14" stroke="#d99a2b" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </figure>
+                <div>
+                  <span class="st-tag">第一站</span>
+                  <h3>起点：把事交给 AI 之后</h3>
+                  <p>视频中，作者称自己把越来越多的事交给 AI 处理之后，感觉脑子变懒。这是作者在视频中的自述。</p>
+                </div>
+              </div>
+              <div class="station">
+                <figure aria-hidden="true">
+                  <svg viewBox="0 0 200 120" role="img" aria-label="白板上节点相连的思考地图插图">
+                    <rect x="18" y="8" width="164" height="94" rx="7" fill="#ffffff" stroke="#1e4634" stroke-width="3"/>
+                    <path d="M62 58 L100 34 M100 34 L140 50 M100 34 L98 80 M98 80 L138 84 M62 58 L98 80" stroke="#5c7a52" stroke-width="2.5"/>
+                    <circle cx="62" cy="58" r="10" fill="#dde5cb" stroke="#1e4634" stroke-width="2.5"/>
+                    <circle cx="100" cy="34" r="12" fill="#d99a2b" stroke="#1e4634" stroke-width="2.5"/>
+                    <circle cx="140" cy="50" r="9" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                    <circle cx="98" cy="80" r="9" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="130" y="74" width="20" height="15" rx="3" fill="#ffffff" stroke="#1e4634" stroke-width="2" stroke-dasharray="4 3"/>
+                    <rect x="48" y="102" width="11" height="11" fill="#123325"/>
+                    <rect x="141" y="102" width="11" height="11" fill="#123325"/>
+                  </svg>
+                </figure>
+                <div>
+                  <span class="st-tag">第二站</span>
+                  <h3>做法一：视觉思考 Skill</h3>
+                  <p>作者用豆包做了一个视觉思考 Skill：提问后不直接给大段答案，而是生成一张针对该问题的「思考地图」——复杂关系变成图形，遗漏处留空白，由用户自己发现、补充、判断。</p>
+                </div>
+              </div>
+              <div class="station">
+                <figure aria-hidden="true">
+                  <svg viewBox="0 0 200 120" role="img" aria-label="森林小径与关卡旗帜插图">
+                    <path d="M12 106 Q60 78 96 90 T188 84" fill="none" stroke="#123325" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M38 106 L56 54 L74 106 Z" fill="#dde5cb" stroke="#1e4634" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M56 32 L72 70 L40 70 Z" fill="#5c7a52" stroke="#1e4634" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="52" y="80" width="7" height="16" fill="#123325"/>
+                    <path d="M128 106 L142 66 L156 106 Z" fill="#dde5cb" stroke="#1e4634" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M142 48 L156 80 L128 80 Z" fill="#5c7a52" stroke="#1e4634" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="166" y="34" width="3.5" height="38" fill="#123325"/>
+                    <path d="M169.5 34 L190 41 L169.5 49 Z" fill="#f7e3ae" stroke="#1e4634" stroke-width="2.5" stroke-linejoin="round"/>
+                  </svg>
+                </figure>
+                <div>
+                  <span class="st-tag">第三站</span>
+                  <h3>做法二：做成游戏</h3>
+                  <p>作者再进一步，把它做成可拖动、探索、闯关的「大脑健身房」游戏《看不见的森林》。视频中，每提一个问题，算一次思维训练。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 站 2：Skill ===== -->
+        <section class="stop" aria-labelledby="h-skill">
+          <span class="pin" aria-hidden="true"><b>2</b></span>
+          <div class="stop-head">
+            <span class="trail-tag">地图工具箱 · Skill</span>
+            <h2 id="h-skill" class="serif">Skill 是什么</h2>
+            <p>仓库地址：github.com/gaoyiiiii/visual-thinking</p>
+          </div>
+
+          <div class="cols c2">
+            <div class="sheet">
+              <figure aria-hidden="true">
+                <svg viewBox="0 0 340 150" role="img" aria-label="代码仓库窗口插图，带有分支图标">
+                  <rect x="25" y="12" width="290" height="126" rx="10" fill="#faf5e7" stroke="#1e4634" stroke-width="3"/>
+                  <rect x="25" y="12" width="290" height="28" rx="10" fill="#dde5cb" stroke="#1e4634" stroke-width="3"/>
+                  <circle cx="46" cy="26" r="5" fill="#d99a2b"/>
+                  <circle cx="64" cy="26" r="5" fill="#ffffff" stroke="#1e4634" stroke-width="2"/>
+                  <circle cx="82" cy="26" r="5" fill="#ffffff" stroke="#1e4634" stroke-width="2"/>
+                  <path d="M50 58 v56 M50 82 q24 0 28 -13 M50 106 q20 0 26 -9" stroke="#1e4634" stroke-width="2.5" fill="none"/>
+                  <circle cx="50" cy="54" r="6" fill="#d99a2b" stroke="#1e4634" stroke-width="2.5"/>
+                  <circle cx="50" cy="118" r="6" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                  <circle cx="80" cy="67" r="6" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                  <path d="M104 58 h118 M104 78 h148 M104 98 h94 M104 118 h130" stroke="#b3a678" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+              </figure>
+              <h3>仓库基本信息</h3>
+              <table class="facts">
+                <tr><th>仓库</th><td>gaoyiiiii/visual-thinking（公开仓库）</td></tr>
+                <tr><th>创建时间</th><td>2026 年 11 月 23 日</td></tr>
+                <tr><th>许可证</th><td>MIT</td></tr>
+                <tr><th>Stars / Forks</th><td>64 / 2</td></tr>
+                <tr><th>提交数</th><td>3 commits</td></tr>
+              </table>
+            </div>
+
+            <div class="sheet">
+              <figure aria-hidden="true">
+                <svg viewBox="0 0 340 150" role="img" aria-label="结构图谱插图：中心方块向四周伸出带箭头的连线">
+                  <rect x="140" y="54" width="60" height="42" rx="7" fill="#1e4634"/>
+                  <path d="M140 66 L88 38 M140 86 L88 114 M200 66 L254 38 M200 86 L254 114" stroke="#1e4634" stroke-width="2.5"/>
+                  <path d="M88 38 l12 1 -6 10 M88 114 l12 -2 -7 -9 M254 38 l-12 1 6 10 M254 114 l-12 -2 7 -9" fill="#1e4634"/>
+                  <rect x="36" y="22" width="52" height="32" rx="7" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                  <rect x="36" y="98" width="52" height="32" rx="7" fill="#dde5cb" stroke="#1e4634" stroke-width="2.5"/>
+                  <rect x="252" y="22" width="52" height="32" rx="7" fill="#dde5cb" stroke="#1e4634" stroke-width="2.5"/>
+                  <rect x="252" y="98" width="52" height="32" rx="7" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                </svg>
+              </figure>
+              <h3>定位与构成</h3>
+              <ul class="plain">
+                <li>定位：用有结构、有方向的视觉图谱辅助思考。</li>
+                <li>图形骨架：共 38 个，按问题类型选用。</li>
+                <li>出图规范：包含来源核验环节，输出格式为 SVG / PNG。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sheet" style="margin-top:16px;">
+            <h3>三种主题——同一张地图的三种画法</h3>
+            <div class="cols c3" style="margin-top:12px;">
+              <figure class="style-card" style="margin:0;">
+                <figure aria-hidden="true">
+                  <svg viewBox="0 0 200 110" role="img" aria-label="黑白几何主题示意：黑白方块、圆与三角">
+                    <rect x="8" y="8" width="184" height="94" rx="8" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="28" y="30" width="34" height="34" fill="#123325"/>
+                    <circle cx="102" cy="47" r="18" fill="none" stroke="#123325" stroke-width="3"/>
+                    <path d="M140 66 L158 32 L176 66 Z" fill="#ffffff" stroke="#123325" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M28 84 h144" stroke="#123325" stroke-width="2.5"/>
+                  </svg>
+                </figure>
+                <figcaption>黑白几何<small>默认主题</small></figcaption>
+              </figure>
+              <figure class="style-card" style="margin:0;">
+                <figure aria-hidden="true">
+                  <svg viewBox="0 0 200 110" role="img" aria-label="彩色积木主题示意：彩色积木块堆叠">
+                    <rect x="8" y="8" width="184" height="94" rx="8" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="30" y="58" width="42" height="26" rx="4" fill="#5c7a52" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="76" y="58" width="42" height="26" rx="4" fill="#d99a2b" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="122" y="58" width="42" height="26" rx="4" fill="#7fa6c9" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="52" y="32" width="42" height="26" rx="4" fill="#d98a94" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="98" y="32" width="42" height="26" rx="4" fill="#ffffff" stroke="#1e4634" stroke-width="2.5"/>
+                    <circle cx="63" cy="39" r="4" fill="#123325"/>
+                    <circle cx="85" cy="39" r="4" fill="#123325"/>
+                  </svg>
+                </figure>
+                <figcaption>彩色积木<small>彩色块面</small></figcaption>
+              </figure>
+              <figure class="style-card" style="margin:0;">
+                <figure aria-hidden="true">
+                  <svg viewBox="0 0 200 110" role="img" aria-label="贴纸学习板主题示意：软木板上贴着便签贴纸">
+                    <rect x="8" y="8" width="184" height="94" rx="8" fill="#e6d3a8" stroke="#1e4634" stroke-width="2.5"/>
+                    <rect x="28" y="26" width="44" height="36" rx="3" fill="#fff3a0" stroke="#1e4634" stroke-width="2" transform="rotate(-4 50 44)"/>
+                    <rect x="84" y="30" width="44" height="36" rx="3" fill="#cdeffd" stroke="#1e4634" stroke-width="2" transform="rotate(3 106 48)"/>
+                    <rect x="58" y="64" width="44" height="30" rx="3" fill="#ffd9e3" stroke="#1e4634" stroke-width="2" transform="rotate(-2 80 79)"/>
+                    <circle cx="50" cy="28" r="5" fill="#d99a2b" stroke="#1e4634" stroke-width="2"/>
+                    <circle cx="106" cy="32" r="5" fill="#d99a2b" stroke="#1e4634" stroke-width="2"/>
+                    <path d="M36 44 h28 M36 54 h20 M92 48 h28 M66 78 h28" stroke="#123325" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </figure>
+                <figcaption>贴纸学习板<small>便签贴纸</small></figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="sheet">
+            <h3>仓库所附样张——地图上的五个目的地</h3>
+            <ol class="dest" style="margin-top:6px;">
+              <li><span class="d-no">1</span>冰山模型看事件全貌<span class="d-line"></span><span class="d-kind">样张</span></li>
+              <li><span class="d-no">2</span>家庭装修全屋生活<span class="d-line"></span><span class="d-kind">样张</span></li>
+              <li><span class="d-no">3</span>AI 能替我做到哪一步<span class="d-line"></span><span class="d-kind">样张</span></li>
+              <li><span class="d-no">4</span>从零了解一个领域<span class="d-line"></span><span class="d-kind">样张</span></li>
+              <li><span class="d-no">5</span>赶工为何之后更慢<span class="d-line"></span><span class="d-kind">样张</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ===== 站 3：安装 ===== -->
+        <section class="stop" aria-labelledby="h-install">
+          <span class="pin" aria-hidden="true"><b>3</b></span>
+          <div class="stop-head">
+            <span class="trail-tag">进林之前 · 准备</span>
+            <h2 id="h-install" class="serif">怎么装、怎么用</h2>
+            <p>以下步骤按仓库说明整理。</p>
+          </div>
+
+          <div class="sheet">
+            <figure aria-hidden="true">
+              <svg viewBox="0 0 720 150" role="img" aria-label="写有 visual-thinking 的文件夹被放进 skills 目录的插画">
+                <path d="M40 52 h112 l17 20 v58 a8 8 0 0 1 -8 8 H48 a8 8 0 0 1 -8 -8 Z" fill="#d99a2b" stroke="#123325" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M40 72 h138" stroke="#123325" stroke-width="3"/>
+                <rect x="64" y="90" width="90" height="22" rx="4" fill="#faf5e7" stroke="#123325" stroke-width="2"/>
+                <path d="M74 101 h70" stroke="#123325" stroke-width="3" stroke-linecap="round"/>
+                <path d="M212 96 h84" stroke="#5c7a52" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 7"/>
+                <path d="M284 82 l18 14 -18 14" fill="none" stroke="#5c7a52" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="348" y="18" width="330" height="118" rx="10" fill="#faf5e7" stroke="#123325" stroke-width="3"/>
+                <rect x="348" y="18" width="330" height="28" rx="10" fill="#dde5cb" stroke="#123325" stroke-width="3"/>
+                <path d="M368 32 h110" stroke="#123325" stroke-width="4" stroke-linecap="round"/>
+                <path d="M376 72 h80 l13 15 v32 a6 6 0 0 1 -6 6 h-81 a6 6 0 0 1 -6 -6 Z" fill="#d99a2b" stroke="#123325" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M506 72 h80 l13 15 v32 a6 6 0 0 1 -6 6 h-81 a6 6 0 0 1 -6 -6 Z" fill="#ffffff" stroke="#123325" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M526 94 h46 M526 108 h32" stroke="#b3a678" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </figure>
+            <ol class="stairs">
+              <li>
+                <span class="st-no">石阶一</span>
+                <div class="grow">
+                  <h3>取得仓库文件</h3>
+                  <p>打开 GitHub 仓库 gaoyiiiii/visual-thinking，下载或克隆整个仓库。</p>
+                </div>
+              </li>
+              <li>
+                <span class="st-no">石阶二</span>
+                <div class="grow">
+                  <h3>文件夹命名为 visual-thinking</h3>
+                  <p>整个文件夹的名称保持为 <code>visual-thinking</code>。</p>
+                </div>
+              </li>
+              <li>
+                <span class="st-no">石阶三</span>
+                <div class="grow">
+                  <h3>放入 Codex 个人 skills 目录</h3>
+                  <p>默认路径为：</p>
+                  <div class="codeblock">~/.codex/skills/visual-thinking</div>
+                </div>
+              </li>
+              <li>
+                <span class="st-no">石阶四</span>
+                <div class="grow">
+                  <h3>新开会话并调用</h3>
+                  <p>在新会话中用下面的写法调用，之后提出问题：</p>
+                  <div class="codeblock">$visual-thinking</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="cols c2" style="margin-top:16px;">
+            <div class="sheet">
+              <h3>运行环境</h3>
+              <ul class="plain">
+                <li>需要能读取本地 skill、生成 SVG 并渲染图片的 AI 环境。</li>
+                <li>调用发生在新会话中，旧会话不加载新放入的 skill。</li>
+              </ul>
+            </div>
+            <div class="sheet">
+              <h3>附带渲染器（可选）</h3>
+              <ul class="plain">
+                <li>仓库附带一个渲染器，技术组合为 Node.js + Playwright + Chromium / Chrome。</li>
+                <li>该渲染器为可选项，需要单独安装后才能使用。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== 站 4：游戏 ===== -->
+        <section class="stop" aria-labelledby="h-game">
+          <span class="pin" aria-hidden="true"><b>4</b></span>
+          <div class="stop-head">
+            <span class="trail-tag">路径终点 · 森林本身</span>
+            <h2 id="h-game" class="serif">游戏是什么</h2>
+            <p>《看不见的森林》· 网页应用 · 由豆包生成</p>
+          </div>
+
+          <div class="clearing">
+            <figure aria-hidden="true">
+              <svg viewBox="0 0 720 210" role="img" aria-label="森林空地插画：树木之间有一条虚线小径、一个问号标记和一面关卡旗帜">
+                <path d="M30 182 Q 200 130 360 156 T 690 140" fill="none" stroke="#f7e3ae" stroke-width="3.5" stroke-dasharray="11 9" stroke-linecap="round"/>
+                <g stroke-linejoin="round">
+                  <path d="M66 180 L100 84 L134 180 Z" fill="#dde5cb" stroke="#123325" stroke-width="3"/>
+                  <path d="M100 44 L132 118 L68 118 Z" fill="#5c7a52" stroke="#123325" stroke-width="3"/>
+                  <rect x="95" y="146" width="10" height="26" fill="#6d5136"/>
+                  <path d="M560 180 L588 100 L616 180 Z" fill="#dde5cb" stroke="#123325" stroke-width="3"/>
+                  <path d="M588 66 L614 126 L562 126 Z" fill="#5c7a52" stroke="#123325" stroke-width="3"/>
+                  <rect x="583" y="152" width="9" height="20" fill="#6d5136"/>
+                  <path d="M268 182 L288 128 L308 182 Z" fill="#faf5e7" stroke="#123325" stroke-width="3"/>
+                  <path d="M438 182 L454 142 L470 182 Z" fill="#faf5e7" stroke="#123325" stroke-width="3"/>
+                </g>
+                <circle cx="392" cy="66" r="24" fill="#faf5e7" stroke="#123325" stroke-width="3"/>
+                <path d="M385 56 a8.5 8.5 0 1 1 10.5 8.5 c-2.6 1.3 -2.6 3.2 -2.6 5.8" fill="none" stroke="#d99a2b" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="392.5" cy="79" r="3.2" fill="#d99a2b"/>
+                <rect x="640" y="36" width="4.5" height="56" fill="#f4ecd8"/>
+                <path d="M644.5 36 L676 45 L644.5 56 Z" fill="#f7e3ae" stroke="#123325" stroke-width="2.5" stroke-linejoin="round"/>
+                <circle cx="52" cy="44" r="9" fill="#f7e3ae" stroke="#123325" stroke-width="2.5"/>
+                <path d="M160 40 l9 9 M169 40 l-9 9" stroke="#dde5cb" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </figure>
+            <h3>《看不见的森林》</h3>
+            <ul class="plain">
+              <li>形式：网页应用，在浏览器中打开链接进入。</li>
+              <li>玩法构成（据视频介绍）：可拖动、探索、闯关。</li>
+              <li>与 Skill 的关系：由视觉思考 Skill 进一步做成，同出自视频作者之手。</li>
+              <li>计量方式（据视频介绍）：每提一个问题，算一次思维训练。</li>
+            </ul>
+            <p style="margin-top:14px;">打开下方体验链接即可进入游戏页面（整理时验证：该链接可打开，HTTP 状态 200）。</p>
+            <a class="btn amber" href="https://the-youngs.doubao.link/app/app_17jb1m1v0t2/">进入《看不见的森林》 →</a>
+            <p style="margin:10px 0 0; font-size:.86rem; word-break:break-all;">网址：https://the-youngs.doubao.link/app/app_17jb1m1v0t2/（若点击无反应，可复制网址到浏览器打开）</p>
+          </div>
+
+          <div class="sheet" style="margin-top:16px;">
+            <h3>作者自述的边界</h3>
+            <ul class="plain">
+              <li>作者表示：该 Skill 尚未获得关于思考能力提升、去偏或长期决策效果的系统验证。</li>
+              <li>作者表示：不能从静态图推断真实因果、人格或未来结果。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===== 站 5：链接 ===== -->
+        <section class="stop" aria-labelledby="h-links">
+          <span class="pin" aria-hidden="true"><b>5</b></span>
+          <div class="stop-head">
+            <span class="trail-tag">林口路牌 · 出处</span>
+            <h2 id="h-links" class="serif">链接汇总</h2>
+            <p>本页出现的三个出处链接。</p>
+          </div>
+          <div class="signpost">
+            <div class="sign">
+              <div class="grow">
+                <h3>视觉思考 Skill（GitHub 开源仓库）</h3>
+                <p>https://github.com/gaoyiiiii/visual-thinking</p>
+              </div>
+              <a class="go" href="https://github.com/gaoyiiiii/visual-thinking">前往 →</a>
+            </div>
+            <div class="sign">
+              <div class="grow">
+                <h3>《看不见的森林》游戏体验</h3>
+                <p>https://the-youngs.doubao.link/app/app_17jb1m1v0t2/</p>
+              </div>
+              <a class="go" href="https://the-youngs.doubao.link/app/app_17jb1m1v0t2/">前往 →</a>
+            </div>
+            <div class="sign">
+              <div class="grow">
+                <h3>原视频（哔哩哔哩）</h3>
+                <p>https://bili2233.cn/FYKvpBJ</p>
+              </div>
+              <a class="go" href="https://bili2233.cn/FYKvpBJ">前往 →</a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>资料来源：哔哩哔哩视频页（Topbook，2026-11-26）、GitHub 仓库 gaoyiiiii/visual-thinking、《看不见的森林》游戏页。本页数据为整理时所见，仓库的 stars、forks 等数字会随时间变化。</p>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById('exportBtn').addEventListener('click', function () {
+        var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+        var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = '视觉思考Skill与大脑健身游戏.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      });
+    </script>
+  </body>
+</html>
