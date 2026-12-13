@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>AI重塑一切规则 · 视频内容分析</title>
+<style>
+  button, [role="button"], select, summary, a.btn { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#f4f1ea;
+    --bg-raise:#fbf9f4;
+    --ink:#1c1a16;
+    --ink-2:#4c463c;
+    --ink-3:#8a8172;
+    --line:#ddd5c4;
+    --line-strong:#b9ae97;
+    --accent:#b3401e;        /* 朱砂红：改规则的那支笔 */
+    --accent-soft:#f3ddd2;
+    --gold:#8a6d1f;
+    --gold-soft:#efe6cd;
+    --chain-bg:#211d16;
+    --chain-ink:#f0e9da;
+    --chain-sub:#b8ad97;
+    --chain-line:#4a4335;
+    --note-bg:#efe9db;
+    --shadow:0 1px 2px rgba(28,26,22,.06), 0 8px 24px rgba(28,26,22,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16140f;
+      --bg-raise:#1e1b15;
+      --ink:#ece5d3;
+      --ink-2:#c3bba6;
+      --ink-3:#8d8471;
+      --line:#38332a;
+      --line-strong:#57503f;
+      --accent:#e0704a;
+      --accent-soft:#3d241b;
+      --gold:#c9a44e;
+      --gold-soft:#332c1a;
+      --chain-bg:#0e0d09;
+      --chain-ink:#f0e9da;
+      --chain-sub:#a99e85;
+      --chain-line:#3d382c;
+      --note-bg:#23201a;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    }
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .serif{ font-family:"Songti SC","STSong","Noto Serif SC",serif; }
+
+  .wrap{ max-width:860px; margin:0 auto; padding:0 20px; }
+
+  /* ---------- 顶部来源条 ---------- */
+  .sourcebar{
+    border-bottom:1px solid var(--line);
+    padding:14px 0 12px;
+    display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline;
+    font-size:13px; color:var(--ink-2);
+  }
+  .sourcebar b{ color:var(--ink); font-weight:600; }
+  .sourcebar a{ color:var(--accent); text-decoration:none; word-break:break-all; }
+  .sourcebar a:hover{ text-decoration:underline; }
+  .sourcebar .dl{ margin-left:auto; }
+  .btn{
+    display:inline-flex; align-items:center; gap:6px;
+    border:1px solid var(--line-strong); background:var(--bg-raise); color:var(--ink);
+    border-radius:8px; padding:6px 14px; font-size:13.5px; cursor:pointer;
+    font-family:inherit; text-decoration:none;
+  }
+  .btn:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- 头版 ---------- */
+  header.hero{ padding:44px 0 8px; }
+  .hero .over{
+    font-size:13px; letter-spacing:.28em; color:var(--accent); font-weight:600;
+    margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(34px, 7vw, 54px); line-height:1.18; font-weight:900;
+    margin:0 0 6px; letter-spacing:.01em;
+  }
+  .hero h1 .strike{
+    position:relative; white-space:nowrap;
+  }
+  .hero h1 .strike::after{
+    content:""; position:absolute; left:-2px; right:-2px; top:54%;
+    height:.09em; background:var(--accent); transform:rotate(-1.2deg);
+    border-radius:2px;
+  }
+  .hero .sub{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(17px,3.4vw,21px); color:var(--ink-2); margin:10px 0 0; line-height:1.6;
+  }
+  .hero .thesis{
+    margin:26px 0 0; padding:18px 20px;
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow);
+  }
+  .hero .thesis p{ margin:0; font-size:15.5px; }
+  .hero .thesis p + p{ margin-top:8px; }
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.08em;
+    padding:1px 8px; border-radius:99px; vertical-align:2px; margin-right:8px; white-space:nowrap;
+  }
+  .tag-claim{ background:var(--accent-soft); color:var(--accent); }
+  .tag-note{ background:var(--gold-soft); color:var(--gold); }
+
+  .legend{
+    display:flex; flex-wrap:wrap; gap:8px 22px; margin:18px 0 0;
+    font-size:13px; color:var(--ink-2);
+  }
+  .legend span{ display:inline-flex; align-items:center; }
+
+  /* ---------- 论点链 ---------- */
+  .chain{
+    margin:34px 0 0; background:var(--chain-bg); color:var(--chain-ink);
+    border-radius:16px; padding:28px 24px 24px;
+  }
+  .chain h2{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:21px; margin:0 0 4px; font-weight:700;
+  }
+  .chain .chain-sub{ color:var(--chain-sub); font-size:13.5px; margin:0 0 20px; }
+  .chain ol{ list-style:none; margin:0; padding:0; }
+  .chain li{
+    display:flex; gap:16px; padding:14px 0; position:relative;
+  }
+  .chain li + li{ border-top:1px dashed var(--chain-line); }
+  .chain .n{
+    flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    border:1.5px solid var(--accent); color:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Songti SC",serif; font-weight:700; font-size:16px; margin-top:2px;
+    background:transparent;
+  }
+  .chain .step h3{ margin:0 0 2px; font-size:16.5px; font-weight:700; }
+  .chain .step p{ margin:0; font-size:14px; color:var(--chain-sub); line-height:1.65; }
+  .chain .arrow{
+    text-align:center; color:var(--accent); font-size:15px; line-height:1; padding:0;
+    margin:-2px 0;
+  }
+  .chain .verdict{
+    margin-top:18px; padding-top:16px; border-top:1px solid var(--chain-line);
+    font-size:14.5px;
+  }
+  .chain .verdict b{ color:var(--accent); }
+
+  /* ---------- 目录 ---------- */
+  nav.toc{ margin:30px 0 0; }
+  nav.toc ol{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:1fr; gap:8px;
+  }
+  @media (min-width:640px){ nav.toc ol{ grid-template-columns:1fr 1fr; } }
+  nav.toc a{
+    display:flex; align-items:baseline; gap:12px;
+    padding:12px 16px; min-height:44px;
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:10px;
+    color:var(--ink); text-decoration:none; font-size:15px;
+  }
+  nav.toc a:hover{ border-color:var(--accent); }
+  nav.toc .no{
+    font-family:"Songti SC",serif; color:var(--accent); font-weight:700; font-size:17px;
+  }
+  nav.toc small{ display:block; color:var(--ink-3); font-size:12.5px; line-height:1.5; }
+
+  /* ---------- 章节 ---------- */
+  section.chapter{ margin:52px 0 0; scroll-margin-top:16px; }
+  .chapter-head{ border-top:2.5px solid var(--ink); padding-top:18px; margin-bottom:6px; }
+  .chapter-head .no{
+    font-family:"Songti SC",serif; font-size:15px; color:var(--accent);
+    letter-spacing:.2em; font-weight:700;
+  }
+  .chapter-head h2{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(24px,5vw,32px); line-height:1.3; margin:6px 0 8px; font-weight:900;
+  }
+  .chapter-head .one-line{ color:var(--ink-2); font-size:15px; margin:0; }
+
+  .block{ margin:22px 0 0; }
+  .block > h3{
+    font-size:13px; letter-spacing:.22em; color:var(--ink-3); font-weight:700;
+    margin:0 0 10px; display:flex; align-items:center; gap:10px;
+  }
+  .block > h3::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  ul.claims{ list-style:none; margin:0; padding:0; }
+  ul.claims li{
+    padding:12px 16px 12px 18px; margin:0 0 8px;
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:10px;
+    font-size:15.5px;
+  }
+  ul.claims li b{ font-weight:700; }
+  ul.claims .q{
+    display:block; margin-top:6px; font-size:14px; color:var(--ink-2);
+    font-family:"Songti SC","STSong",serif; font-style:normal;
+    border-top:1px dashed var(--line); padding-top:6px;
+  }
+  ul.claims .q::before{ content:"原话："; color:var(--accent); font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:.06em; }
+
+  .reasons{ font-size:15.5px; }
+  .reasons p{ margin:0 0 10px; }
+  .reasons p:last-child{ margin-bottom:0; }
+
+  .note{
+    background:var(--note-bg); border-radius:10px; padding:14px 18px;
+    font-size:14.5px; color:var(--ink-2);
+  }
+  .note p{ margin:0; }
+  .note p + p{ margin-top:6px; }
+  .note b{ color:var(--ink); }
+
+  /* 数字条 */
+  .nums{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:0; padding:0; list-style:none;
+  }
+  @media (min-width:640px){ .nums{ grid-template-columns:repeat(4,1fr); } }
+  .nums li{
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:10px;
+    padding:14px 14px 10px; text-align:left;
+  }
+  .nums .v{
+    font-family:"Songti SC",serif; font-size:24px; font-weight:900; color:var(--accent);
+    line-height:1.15; display:block;
+  }
+  .nums .k{ font-size:12.5px; color:var(--ink-2); display:block; margin-top:4px; line-height:1.5; }
+
+  /* 分角色表 */
+  .roles{ display:grid; gap:10px; }
+  @media (min-width:700px){ .roles{ grid-template-columns:repeat(3,1fr); } }
+  .role{
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:12px;
+    padding:18px; box-shadow:var(--shadow);
+  }
+  .role h4{
+    margin:0 0 10px; font-family:"Songti SC",serif; font-size:18px; font-weight:900;
+    display:flex; align-items:center; gap:8px;
+  }
+  .role h4 .dot{ width:9px; height:9px; border-radius:50%; background:var(--accent); flex:0 0 auto; }
+  .role ul{ margin:0; padding-left:18px; font-size:14.5px; color:var(--ink-2); }
+  .role ul li{ margin-bottom:6px; }
+  .role ul li:last-child{ margin-bottom:0; }
+  .role .warn{
+    margin-top:12px; font-size:13.5px; color:var(--accent);
+    border-top:1px dashed var(--line); padding-top:10px;
+  }
+
+  /* 论证方式 */
+  .howto{ display:grid; gap:8px; }
+  @media (min-width:640px){ .howto{ grid-template-columns:1fr 1fr; } }
+  .howto .item{
+    background:var(--bg-raise); border:1px solid var(--line); border-radius:10px; padding:14px 16px;
+  }
+  .howto .item h4{ margin:0 0 4px; font-size:15.5px; }
+  .howto .item p{ margin:0; font-size:14px; color:var(--ink-2); }
+
+  footer{
+    margin:60px 0 30px; border-top:1px solid var(--line); padding-top:18px;
+    font-size:13px; color:var(--ink-3); line-height:1.8;
+  }
+  footer a{ color:var(--accent); text-decoration:none; word-break:break-all; }
+  footer a:hover{ text-decoration:underline; }
+  .backtop{ display:inline-block; margin-top:10px; }
+
+  @media print{
+    .sourcebar .dl, .backtop{ display:none; }
+    body{ background:#fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 来源条 -->
+  <div class="sourcebar">
+    <span>来源视频：<b>袁希看未来《AI重塑一切规则——未来3年，我们靠什么守住家底？》</b></span>
+    <span>形式：微信视频号口播，约半小时</span>
+    <span>原视频：<a href="https://weixin.qq.com/sph/AYRWQWQMDC">https://weixin.qq.com/sph/AYRWQWQMDC</a></span>
+    <span class="dl"><button class="btn" id="dlBtn" type="button">下载本页 .html</button></span>
+  </div>
+
+  <!-- 头版 -->
+  <header class="hero">
+    <p class="over">视 频 内 容 分 析</p>
+    <h1>袁希《AI重塑一切规则》<br />内容梳理</h1>
+    <p class="sub">原视频副题为「未来3年，我们靠什么守住家底？」，本页按作者的论证顺序整理其主张、理由与预测。</p>
+
+    <div class="thesis">
+      <p><span class="tag tag-claim">作者主张</span>本期视频的核心论点是<b>知识的权重在快速下降</b>。作者认为，AI 能够存储、调取大量知识之后，以掌握知识多少评判人才的标准随之改变，教育、商业用工与大学学科也依次受到这一标准变化的影响。</p>
+      <p><span class="tag tag-note">分析归纳</span>全片按一条因果链展开，五节内容中，后四节由第一节的论点推导而来。本页按该顺序整理，每节区分作者的主张、作者给出的理由与结构说明。</p>
+    </div>
+
+    <div class="legend">
+      <span><span class="tag tag-claim">作者主张</span>视频里作者本人说的话与判断</span>
+      <span><span class="tag tag-note">分析归纳</span>本页对结构的提炼与说明，非作者原话</span>
+    </div>
+  </header>
+
+  <!-- 核心论点链 -->
+  <div class="chain" id="chain">
+    <h2>核心论点链</h2>
+    <p class="chain-sub">分析归纳 · 按作者的论证顺序整理，共五步</p>
+    <ol>
+      <li>
+        <span class="n">1</span>
+        <div class="step">
+          <h3>知识权重下降</h3>
+          <p>作者认为，AI 与数据存储技术使知识的存储与调取可由机器完成，以记忆和知识储备为主要价值的人的作用下降；作者同时认为，元知识（原理层知识）的权重上升。</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">2</span>
+        <div class="step">
+          <h3>人才定义的标准改变</h3>
+          <p>作者认为，人才不再按「掌握多少知识」评定，改按「用有限的元知识调动 AI 工具、解决新问题、创造新产品」评定。</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">3</span>
+        <div class="step">
+          <h3>教育被颠覆（作者用词）</h3>
+          <p>作者称，现行教育按旧标准设计，包括按学科切割、超前教学、以储备量考核；师资也是按旧标准培养的。作者据此判断，这属于「颠覆」而非「重构」。</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">4</span>
+        <div class="step">
+          <h3>商业用工被颠覆（作者用词）</h3>
+          <p>作者提出，基础工作改用「AI＋硬件」完成，成本可计算；作者将这种方式比作买现货，将雇人比作回报不确定的期货。作者认为，用工结构改变后，为「期货」型用工服务的 HR 将先消失。</p>
+        </div>
+      </li>
+      <li>
+        <span class="n">5</span>
+        <div class="step">
+          <h3>大学与学科被颠覆（作者用词）</h3>
+          <p>作者称，AI 成为所有学科的通用工具后，学科壁垒消失；学习的主导权从学校排课转向学生按要解决的问题选择学习内容。作者认为「人工智能专业」是个伪命题。</p>
+        </div>
+      </li>
+    </ol>
+    <p class="verdict">作者的总判断：作者称，本轮变化涉及人才、企业与学校评价标准的调整；作者预测，本轮阶层流动的窗口为两到三年，比例为 <b>0.2 与 99.8</b>。以上比例与时间均为作者的预测，视频中未给出数据来源。</p>
+  </div>
+
+  <!-- 目录 -->
+  <nav class="toc" aria-label="章节目录">
+    <ol>
+      <li><a href="#ch1"><span class="no">一</span><span>AI重塑一切规则<small>原点：知识权重下降，与人才标准之变</small></span></a></li>
+      <li><a href="#ch2"><span class="no">二</span><span>对教育的「颠覆」，而不是「重构」<small>作者对 99% 与 1% 两类知识权重的区分</small></span></a></li>
+      <li><a href="#ch3"><span class="no">三</span><span>商业结构：期货与现货的比喻<small>作者以现货与期货比喻用工方式，并提出 HR 岗位将减少</small></span></a></li>
+      <li><a href="#ch4"><span class="no">四</span><span>大学与学科<small>作者关于学科、艺术与学习主导权的论述</small></span></a></li>
+      <li><a href="#ch5"><span class="no">五</span><span>给不同角色的建议<small>作者对老板、老师、家长的建议</small></span></a></li>
+      <li><a href="#how"><span class="no">六</span><span>论证方式特点<small>本期视频的论证结构与表达方式</small></span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 第一节 -->
+  <section class="chapter" id="ch1">
+    <div class="chapter-head">
+      <span class="no">第 一 节</span>
+      <h2>AI重塑一切规则</h2>
+      <p class="one-line">本节为全片论证的起点，内容为作者对知识权重与人才评价标准的论述。</p>
+    </div>
+
+    <div class="block">
+      <h3>关键主张 · 作者主张</h3>
+      <ul class="claims">
+        <li><b>作者认为，知识的权重在快速下降。</b>作者称，AI 出现后，存储和调取知识由机器完成，「知道得多」不再稀缺。作者同时说明，这不等于知识不重要，下降的是叠加型、结果型知识的权重。
+          <span class="q">知识不再重要，知识的权重在快速的下降。但并不是说知识不重要，学知识依然很重要。</span></li>
+        <li><b>作者提出，应学习元知识，即 1+1=2 背后的原理，而不是只记住 1+1=2 的结果。</b>作者称，在元知识之上层层叠加的知识（如微积分层级的应用型知识），其重要性取决于使用目的。</li>
+        <li><b>作者认为，对人才的定义标准已经改变。</b>作者称，过去从小学到博士，人才按掌握知识的多少评定，记忆力强（如《最强大脑》式的人才观）即被视为人才；作者认为，该标准适用于机器不发达的时代，在 AI 时代不再适用。</li>
+        <li><b>作者将过去的人才称为「碳基的 AI」。</b>作者称，用人者使用的是其背后的知识储备；当机器的存储和调取能力超过人时，这一「备份、冗余」角色被替代，相关人员的作用下降。</li>
+        <li><b>作者预测，本次阶层流动的比例为 0.2 与 99.8，且两到三年内固化。</b>作者称，每次社会发生较大变化时，上下层都会快速流动，本次的窗口更短。
+          <span class="q">如果我的规则变了，你不变，不好意思，你就淘汰。</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>作者给的理由</h3>
+      <div class="reasons">
+        <p><b>技术前提：</b>作者称，算法已经能调取大量数据并记住大量知识；作者还提到，数据被提升为国家战略储备（国家组建数据集团），并据此认为「存储＋调取」这一层已由机器和基础设施承担。</p>
+        <p><b>历史对照：</b>作者认为，旧标准在过去成立，原因是没有机器可用时，知识多的人相当于一台计算机、一台计算器，储备本身即是生产力；作者称，标准失效的原因是这一前提消失，而不是过去的做法错误。</p>
+        <p><b>推论方式：</b>作者由此推论，知识的定价改变后，凡是按知识定价的系统都要随之改变；这是后面教育、商业、大学三节共同的出发点。</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>分析归纳</h3>
+      <div class="note">
+        <p>本节的结构可概括为一个定价模型：作者以个人独占的知识储备解释人的市场价值，并认为知识供给增加后，储备的定价下降，价值转向储备之外的部分（判断、应用、创造）。作者未在本节展开这部分内容，相关论述见第三、四节。</p>
+        <p>「0.2 与 99.8」「两到三年固化」为作者的预测，视频中未给出数据来源或推导过程。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第二节 -->
+  <section class="chapter" id="ch2">
+    <div class="chapter-head">
+      <span class="no">第 二 节</span>
+      <h2>对教育的「颠覆」，而不是「重构」（作者用词）</h2>
+      <p class="one-line">本节为作者对现行教育的论述，包括其使用「颠覆」而非「重构」一词的理由。</p>
+    </div>
+
+    <div class="block">
+      <h3>关键主张 · 作者主张</h3>
+      <ul class="claims">
+        <li><b>作者称，所学知识的 99% 走入社会后无用，真正重要的是那 1%。</b>作者称，现行教育按学科切割、从小学起超前教学，所教内容大部分与解决现实问题无关。
+          <span class="q">那 1% 是重要的，那 99% 完全是在浪费生命跟浪费时间。</span></li>
+        <li><b>作者称，权重变化是分化的，不是均匀的：</b>1% 的知识（原理、逻辑层）权重上升，99% 的知识权重已接近零。作者认为，只看「知识贬值」一个方向会误判形势。</li>
+        <li><b>作者认为，师资是瓶颈所在。</b>作者称，教师培训体系仍在把老师培养成「计算器、电脑硬盘」，即强于记忆、背诵、解题、调取，弱于创造应用场景；作者认为，老师不具备的能力无法教给学生。</li>
+        <li><b>作者认为，教育框架短期内不会自行转向。</b>作者给出的理由是：框架已运行几十年，师资按旧框架培养，系统存在惯性；作者称，能否提前认识这一变化，取决于家庭。</li>
+        <li><b>作者对多数人使用 AI 情况的估计：</b>作者估计 90% 以上的人不用 AI，或只把 AI（以豆包为例）用于娱乐聊天，未用它进行创造；作者认为，这部分人因此难以理解权重分化。</li>
+        <li><b>作者认为，单一维度思维将被淘汰。</b>作者称，新的社会环境要求多维思考；只能作非黑即白、非对即错判断的人，难以理解权重同时上升与下降的情况。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>作者给的理由</h3>
+      <div class="reasons">
+        <p><b>目的错位：</b>作者认为，调取知识本身不是目的，解决现实问题才是目的；作者称，现行教育把「调取」当作训练和考核的目标，因此在目标上错位。</p>
+        <p><b>替代已发生：</b>作者称，「备份、冗余」这一人在旧系统中的功能，已被带智能的大数据存储替代；作者认为，教育仍在按这一功能培养人，因此与社会的新定价不对应。</p>
+        <p><b>传导链：</b>作者给出的传导关系为：师资培养方式决定教师能力结构，教师能力结构决定教学重点，三者相互关联，单独修改课程难以改变整体；这是作者使用「颠覆」而非「重构」的依据。</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>本节的数字 · 均为作者口述</h3>
+      <ul class="nums">
+        <li><span class="v">99%</span><span class="k">作者称所学知识走入社会后无用的比例（作者估计）</span></li>
+        <li><span class="v">1%</span><span class="k">作者称真正重要、且权重在上升的知识比例</span></li>
+        <li><span class="v">90%+</span><span class="k">不用 AI 或只拿 AI 娱乐聊天的人（作者估计）</span></li>
+        <li><span class="v">几十年</span><span class="k">作者称现行教育大框架已运行的时长</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>分析归纳</h3>
+      <div class="note">
+        <p>本节的论证对象是<b>培养目标与考核方式</b>：作者所述的问题不是具体的知识内容，而是「以储备量定义人才」的评价方式。视频中未给出 99% 与 1% 的划分标准，也未列出哪 1% 属于原理层、哪 99% 属于叠加层的具体清单。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第三节 -->
+  <section class="chapter" id="ch3">
+    <div class="chapter-head">
+      <span class="no">第 三 节</span>
+      <h2>商业结构：作者以期货与现货比喻用工</h2>
+      <p class="one-line">本节为作者对商业用工结构的论述，包括一笔硬件成本账与关于 HR 岗位的判断。</p>
+    </div>
+
+    <div class="block">
+      <h3>关键主张 · 作者主张</h3>
+      <ul class="claims">
+        <li><b>作者以「现货」指 AI、以「期货」指雇人。</b>作者称，雇人之前无法确定其能创造多大价值，回报不确定、不可控；AI 加硬件的成本可以计算，折旧、电力、Token 消耗都属于可控成本。</li>
+        <li><b>作者算的一笔账：一台 10 万元的电脑，按一年折旧，月成本约八千元，加电力与 Token 约一万二到一万四。</b>作者称，影视、大数据类公司对硬件要求已达 10 万元起，理由是电脑已经等同于员工。</li>
+        <li><b>作者估计，企业 70%–90% 的基础性工作可由「现货」完成。</b>作者称，凡可工程化的工作，都能用「电脑＋AI」解决，不再需要以「期货」型人力搭建底层。</li>
+        <li><b>作者认为，最先消失的不是编程、架构师或文秘，而是 HR。</b>作者将 HR 称为「期货操盘手」，即为解决「雇谁能最大化创造价值」这一不确定问题而存在；作者称，底层用工改用「现货」后，这一需求大面积消失。作者同时称，其中 99% 的 HR 权重跌到零，极少数人的权重上升。</li>
+        <li><b>作者称，仍需用人的部分包括：</b>指挥 AI 做高度创造性工作、承担数据整合之后无法预判的风险与责任、做决策。作者称，这类人通常不是由 HR 招聘，而是由老板亲自找来或挖来。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>作者给的理由</h3>
+      <div class="reasons">
+        <p><b>成本可计算性：</b>作者以影视公司为例，称 AI 剪辑要处理数个 T 的原视频，对智能、硬件、电力消耗的要求都高，企业因此持续升级硬件；作者认为，这类支出项目明确，花费与产出均可核算。</p>
+        <p><b>HR 存在的前提：</b>作者称，简历真伪、学历、性格、未来风险等问题，只在「雇期货」时才存在；不采用这种用工方式，这类问题与相应岗位一同消失。</p>
+        <p><b>该例子的定位：</b>作者称，HR 只是第一个例子，它代表所有「为管理不确定性而存在」的中间环节；用工结构改变后，这类环节都要重新估价。</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>本节的数字 · 均为作者口述</h3>
+      <ul class="nums">
+        <li><span class="v">10万起</span><span class="k">影视、大数据公司单台电脑的起步价（元）</span></li>
+        <li><span class="v">≈8千/月</span><span class="k">10 万元电脑按一年折旧的月成本</span></li>
+        <li><span class="v">1.2–1.45万/月</span><span class="k">再加电力与 Token 消耗后的总月成本</span></li>
+        <li><span class="v">70%–90%</span><span class="k">作者估计可用「现货」（AI＋硬件）完成的基础工作占比</span></li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>分析归纳</h3>
+      <div class="note">
+        <p>本节的推论顺序为：作者先提出基础工作可由 AI 与硬件完成，再提出 HR 的服务对象是回报不确定的「期货」型用工，最后得出 HR 岗位减少的结论。其中 70%–90% 为作者的估计，视频中未按行业拆分，也未给出统计来源。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第四节 -->
+  <section class="chapter" id="ch4">
+    <div class="chapter-head">
+      <span class="no">第 四 节</span>
+      <h2>大学与学科：作者的相关论述</h2>
+      <p class="one-line">本节为作者对大学选拔标准与学习主导权的论述。</p>
+    </div>
+
+    <div class="block">
+      <h3>关键主张 · 作者主张</h3>
+      <ul class="claims">
+        <li><b>作者认为，「人工智能专业」是个伪命题。</b>作者称，AI 已经像空气、血液、营养一样融入所有产业；多数人不是去研发 AI，而是拿它当工具解决问题、创造财富。作者以「你会在大学里学一个空气专业吗」作类比。</li>
+        <li><b>作者称，学科壁垒已经消失。</b>作者称，过去的培养方式是把人按专业分开培养（工程、数学、文学、设计各守一块），再靠人组合起来对应真实世界；现在由 AI 完成各学科之间的融合。作者将学校设置的「交叉学科」称为拼盘，并称融合发生在解决问题的现场。</li>
+        <li><b>作者提出，学习主导权应由学生掌握。</b>作者给出的理由是：人的时间有限，AI 的时间无限；AI 能解决的内容就不必学，AI 只能解决浅层、深层解决不了时，再去学习那个领域的原理。作者将教授比作菜单、将学生比作点单者。</li>
+        <li><b>作者提出，大学入学标准应改为「解决过什么问题」。</b>作者称，分数考的仍是知识（作者称之为「伪装成未知的已知」），没有价值；作者认为，能在初高中阶段发现问题、用 AI 解决并变现，才应是选拔依据。</li>
+        <li><b>作者称，这一两年突出的是懂艺术的人。</b>作者将艺术定义为所有可工程化、可数学化之上的那部分，包括灵光一现、第六感等无法言说、无法被工程化的内容，并称其在 AI 时代回归本源。作者以梁文锋为例，称其把一个数学问题变成人人可用的工具和大产业，并称「他就是艺术家」。</li>
+        <li><b>作者称，学科还在被宣称重要，部分原因是利益：</b>作者称，教授的专业已被 AI 架空，但教授为维持自身位置，必须维系自己所属的那块学科领域；这是作者对学科惯性给出的解释。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>作者给的例证：高考志愿填报网站</h3>
+      <div class="reasons">
+        <p>作者自述案例：作者称，高考志愿填报在中国本质上是<b>大数据的重新排列组合</b>，属于 AI 能做的事。作者称自己不懂编程，只抓住「社会焦虑的核心点」，用两周时间借助 AI 把网站做出来；填报期两周内，每天进账五千到三万多元，合计为公司创造十多万元价值。以上收入数字为作者自述。</p>
+        <p>作者用这个例子说明两点：一是<b>问题识别先于技能储备</b>，作者称自己离开高考二十多年、孩子也不参加高考，这一问题本应由学生发现；二是作者认为，学生若在中学阶段就能做成类似的事，这件事本身就应成为进大学的凭据，而非分数。</p>
+        <p>作者还举了影视创作的例子：作者称，一部片子成败背后是社会学、心理学、经济学、组织行为学的融合（例如当下大众焦虑决定主角用青蛙还是驴）；作者认为，AI 能完成画面制作，但「大众认不认、社会买不买单」的那一层判断，仍需由人完成多学科在现场的融合。</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>分析归纳</h3>
+      <div class="note">
+        <p>本节与第二节的论述对象不同：第二节讨论的是教育的内容与考核，本节讨论的是<b>由谁决定学习内容</b>。作者所述的变化是：主导权从供给方（学校排课、教授守科）转到需求方（学生按问题选择），作者称之为「主导权的颠覆」。</p>
+        <p>作者对「艺术」一词的用法与通行用法不同：作者所指不是绘画、作曲的技艺，而是「一切可解构之上的、不可工程化的判断与创造」。梁文锋的例子按通行分类属于工程与商业成就，作者将其归入其所定义的「艺术」。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第五节 -->
+  <section class="chapter" id="ch5">
+    <div class="chapter-head">
+      <span class="no">第 五 节</span>
+      <h2>给不同角色的建议</h2>
+      <p class="one-line">本节汇总作者对老板、老师、家长的建议，以及作者的各项预测。</p>
+    </div>
+
+    <div class="block">
+      <h3>分角色建议 · 作者主张</h3>
+      <div class="roles">
+        <div class="role">
+          <h4><span class="dot"></span>老板</h4>
+          <ul>
+            <li>作者建议，大量职位不再用「期货」，改用「现货」：用 AI 把成本算出来，以可控成本完成基础工作。</li>
+            <li>作者称，人只留给高度创造性、要担责任、要做决策的位置；这类人由老板亲自找、亲自挖。</li>
+          </ul>
+          <p class="warn">作者原话：大量的职位不可以用期货了，应该是用现货，因为你可以计算出成本来。</p>
+        </div>
+        <div class="role">
+          <h4><span class="dot"></span>老师</h4>
+          <ul>
+            <li>作者认为，以知识量为中心的教授方式将被淘汰。</li>
+            <li>作者未展开教师的具体做法，只给出时间判断：所有人最终都会认识到这一变化，区别只是时间长短。</li>
+          </ul>
+          <p class="warn">作者原话：你使劲拽着一个救命稻草，它是支撑不了你多久的。</p>
+        </div>
+        <div class="role">
+          <h4><span class="dot"></span>家长</h4>
+          <ul>
+            <li>作者建议，停止补数学、补语文式的补习；作者还建议多读庄子，从更高的层面看问题，并称柴米油盐不是最重要的。</li>
+            <li>作者建议，从小学开始让孩子用 AI：从找答案开始，凡 AI 能给的答案就不必学，要学答案之外的部分。</li>
+            <li>作者建议，引导孩子思考「这个年龄最痛的是什么、怎么解决」；作者称，从一年级用到六年级，能用 AI 创造东西，就是从社会毕业了。</li>
+          </ul>
+          <p class="warn">作者原话：这个社会不会因为你从 985 毕业了，就会给你一个好的空间。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>给所有人的总建议 · 作者主张</h3>
+      <ul class="claims">
+        <li><b>作者建议，把 AI 用于解决自己现实中的问题。</b>作者称，若不知道问题是什么，可从「没钱」开始：多与 AI 沟通解决没钱的问题，再深入到自己领域的问题，逐渐就有钱了；作者称，走完这个过程，才会理解这半小时所讲的内容。</li>
+        <li><b>作者称，社会的回报标准只有一个：你能创造什么。</b>作者引《道德经》「天地不仁，以万物为刍狗」作结，并称天地不会因学历给予任何人回报，规则改变而做法不变的人将被淘汰。作者同时声明，这不是制造焦虑，而是其建议。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>作者的预测汇总 · 作者主张</h3>
+      <ul class="claims">
+        <li><b>时间窗：</b>作者预测，本轮阶层流动两到三年内固化，比例为 0.2 与 99.8。</li>
+        <li><b>岗位：</b>作者预测，HR 在商业领域将减少（作者称 99% 权重归零，极少数上升）；基础性、可工程化的岗位大面积改由 AI＋硬件承担。</li>
+        <li><b>教育与大学：</b>作者预测，以知识量考核的教育将被改变；作者称学科壁垒消失，学习由学生主导，教授变为菜单；作者提出，入学标准应转向「解决过什么问题」。</li>
+        <li><b>人才：</b>作者预测，懂艺术（按作者定义：不可工程化的判断与创造）的人将突出；人才按「调动 AI 解决新问题」重新定价。</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3>分析归纳</h3>
+      <div class="note">
+        <p>三类角色的建议内容不同：对<b>老板和家长</b>，作者给出了具体做法（改用工结构、改孩子使用 AI 的方式）；对<b>老师</b>，作者只给出了形势判断，未给出具体做法。作者的预测基于其个人使用经验，视频中未提供行业数据或第三方来源。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 论证方式 -->
+  <section class="chapter" id="how">
+    <div class="chapter-head">
+      <span class="no">附</span>
+      <h2>论证方式特点</h2>
+      <p class="one-line">分析归纳 · 本节按结构、例证与表述方式整理本期视频的论证特点。</p>
+    </div>
+    <div class="block">
+      <div class="howto">
+        <div class="item">
+          <h4>单原点推演</h4>
+          <p>全片只立一个原点（知识权重下降），其余结论逐环推导。后四节的论证均以该原点为前提，作者未为该原点设置其他论证路径。</p>
+        </div>
+        <div class="item">
+          <h4>二分与比例数字</h4>
+          <p>视频中多次使用对立结构：期货／现货、颠覆／重构、1%／99%、0.2／99.8、二八被改写。上述比例数字均为作者的估计，视频中未给出数据出处。</p>
+        </div>
+        <div class="item">
+          <h4>成本账作为论据</h4>
+          <p>第三节的电脑折旧账（一台 10 万、月均约八千、总成本约一万二到一万四）给出了具体数字，可按作者的口径复算；其余部分主要为概念推演和个人经验陈述。</p>
+        </div>
+        <div class="item">
+          <h4>亲历案例</h4>
+          <p>高考志愿网站（两周、十多万元收入）是视频中唯一的亲历案例，用于说明「不懂编程也能创造」与「问题识别先行」两个论点；该案例为作者自述，视频中无第三方核对信息。</p>
+        </div>
+        <div class="item">
+          <h4>重新定义关键词</h4>
+          <p>「人才」「艺术」「现货／期货」「交叉学科」等词在视频中被赋予与通行用法不同的含义，作者的论证以其定义为前提展开。</p>
+        </div>
+        <div class="item">
+          <h4>经典与格言收束</h4>
+          <p>庄子鲲鹏、《道德经》「天地不仁」出现在建议部分，位于操作建议之后，未用于论证前文的结论。</p>
+        </div>
+        <div class="item">
+          <h4>经验来源的自我声明</h4>
+          <p>作者多次说明，结论来自「我个人深刻的使用 AI 过程中的体会」，并表示听众未必能完全理解。按作者自己的说明，这些结论属于个人经验，不是研究报告。</p>
+        </div>
+        <div class="item">
+          <h4>时间与后果表述</h4>
+          <p>「两到三年固化」「你不变就淘汰」等涉及时间期限与后果的表述在视频首尾多次出现；作者在结尾声明这不是制造焦虑。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>本页依据用户提供的视频文字版整理分析。标注「作者主张」的内容为视频作者袁希的观点与预测，不代表已被证实的事实；标注「分析归纳」的内容为本页对视频结构的提炼。文中数字（99%、0.2/99.8、成本账等）均为作者口述。</p>
+    <p>原视频：袁希看未来《AI重塑一切规则——未来3年，我们靠什么守住家底？》，微信视频号，<a href="https://weixin.qq.com/sph/AYRWQWQMDC">https://weixin.qq.com/sph/AYRWQWQMDC</a></p>
+    <a class="backtop" href="#chain">↑ 回到核心论点链</a>
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById('dlBtn').addEventListener('click', function () {
+    var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'AI重塑一切规则-分析.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  });
+</script>
+</body>
+</html>
