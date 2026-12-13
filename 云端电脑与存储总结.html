@@ -1,0 +1,1025 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>云端电脑与存储总结</title>
+<style>
+  :root{
+    --bg:#f2f5f3;
+    --paper:#ffffff;
+    --ink:#1a2420;
+    --ink2:#4a5a53;
+    --mint:#3ec98f;
+    --mint-dark:#1f9d6c;
+    --mint-light:#d9f5e8;
+    --mint-pale:#eefaf4;
+    --yellow:#ffe98a;
+    --yellow-bg:#fff8d6;
+    --peach:#ffd9c2;
+    --peach-bg:#fff1e8;
+    --pink:#ffc9d6;
+    --line:#1a2420;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:radial-gradient(#d3e6dc 1.2px, transparent 1.2px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--paper);
+    border:3px solid var(--line);
+    border-radius:24px;
+    box-shadow:8px 8px 0 var(--mint);
+    padding:28px 24px 24px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;
+    background:var(--mint-light);border-radius:50%;z-index:0;
+  }
+  .hero-in{position:relative;z-index:1}
+  .hero-tag{
+    display:inline-block;background:var(--yellow);border:2px solid var(--line);
+    border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800;letter-spacing:.02em;
+    transform:rotate(-1.5deg);
+  }
+  .hero h1{font-size:clamp(30px,6vw,48px);line-height:1.15;margin:14px 0 10px;font-weight:900;letter-spacing:-.01em}
+  .hero h1 .hl{background:linear-gradient(transparent 62%, var(--mint-light) 62%);padding:0 4px}
+  .hero p.lead{font-size:16.5px;color:var(--ink2);max-width:680px;margin:0}
+  .hero p.lead b{color:var(--ink)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;background:var(--mint-pale);
+    border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;
+    min-height:36px;text-decoration:none;
+  }
+  .chip:active{transform:translateY(1px)}
+  .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--mint);border:2px solid var(--line);flex:none}
+
+  /* ---------- SECTION ---------- */
+  section{margin-top:44px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+  .sec-num{
+    flex:none;width:52px;height:52px;border-radius:16px;background:var(--mint);
+    border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;
+    text-shadow:1px 1px 0 rgba(0,0,0,.25);
+  }
+  .sec-num.peach{background:#ff9d6b}
+  .sec-num.yellow{background:#f5c542;color:var(--ink);text-shadow:none}
+  .sec-num.pink{background:#f78fb0}
+  .sec-num.teal{background:#2bb3a3}
+  .sec-head h2{font-size:clamp(22px,4.5vw,30px);margin:2px 0 4px;line-height:1.25;font-weight:900}
+  .sec-head p{margin:0;color:var(--ink2);font-size:15px;max-width:680px}
+
+  /* comic strip */
+  .strip{display:grid;gap:0}
+  .strip.c4{grid-template-columns:1fr}
+  .strip.c3{grid-template-columns:1fr}
+  @media(min-width:760px){
+    .strip.c4{grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch}
+    .strip.c3{grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch}
+  }
+  .panel{
+    background:var(--paper);border:3px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 16px;position:relative;box-shadow:5px 5px 0 rgba(26,36,32,.12);
+  }
+  .panel .p-no{
+    position:absolute;top:-13px;left:14px;background:var(--ink);color:#fff;
+    font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.04em;z-index:2;
+  }
+  .panel h3{margin:0 0 6px;font-size:17.5px;line-height:1.35}
+  .panel p{margin:0;font-size:14.5px;color:var(--ink2)}
+  .panel p b,.panel li b{color:var(--ink)}
+
+  /* illustration scene inside each panel */
+  .scene{
+    background:#fbfdfc;border:2.5px solid var(--line);border-radius:12px;
+    padding:10px 8px 6px;margin:2px 0 12px;
+    background-image:radial-gradient(#e2efe8 1.1px, transparent 1.1px);
+    background-size:13px 13px;
+  }
+  .scene svg{width:100%;height:auto;display:block}
+  .vs-card .scene{margin-bottom:14px}
+
+  .arrow{
+    display:flex;align-items:center;justify-content:center;padding:6px 0;
+  }
+  .arrow span{
+    display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;
+    background:var(--mint);border:2.5px solid var(--line);border-radius:50%;
+    font-size:19px;font-weight:900;color:#fff;transform:rotate(90deg);
+  }
+  @media(min-width:760px){ .arrow span{transform:rotate(0deg)} .arrow{padding:0} }
+
+  .note{
+    margin-top:16px;background:var(--paper);border:2.5px dashed var(--mint-dark);border-radius:16px;
+    padding:14px 18px;font-size:15px;
+  }
+  .note b{background:var(--mint-light);padding:0 5px;border-radius:5px}
+  .note.warn{border-color:#e08a3c;background:#fffaf2}
+  .note.warn b{background:#ffe3c2}
+
+  /* compare panels */
+  .vs{display:grid;gap:14px}
+  @media(min-width:760px){.vs{grid-template-columns:1fr 1fr}}
+  .vs-card{border:3px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--paper);box-shadow:5px 5px 0 rgba(26,36,32,.12)}
+  .vs-card.hot{background:var(--yellow-bg);box-shadow:5px 5px 0 var(--mint)}
+  .vs-card h3{margin:0 0 4px;font-size:19px}
+  .vs-card .big{font-size:24px;font-weight:900;line-height:1.3}
+  .vs-card ul{margin:10px 0 0;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+  .vs-card li{margin:4px 0}
+  .vs-card li b{color:var(--ink)}
+
+  /* big flowchart */
+  .flow{
+    background:var(--paper);border:3px solid var(--line);border-radius:24px;
+    box-shadow:8px 8px 0 var(--mint);padding:22px 18px 20px;
+  }
+  .flow h2{font-size:clamp(22px,4.5vw,30px);margin:0 0 6px;font-weight:900}
+  .flow>p{color:var(--ink2);margin:0 0 18px;font-size:15px}
+  .lane{border:2.5px solid var(--line);border-radius:18px;padding:16px 14px 14px;margin-top:14px;position:relative}
+  .lane.a{background:var(--mint-pale)}
+  .lane.b{background:#fff8ec}
+  .lane-title{
+    position:absolute;top:-14px;left:14px;background:var(--ink);color:#fff;border-radius:999px;
+    padding:4px 14px;font-size:13px;font-weight:800;
+  }
+  .lane-flow{display:grid;gap:0;margin-top:8px}
+  @media(min-width:820px){ .lane-flow{grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr} .lane-flow.f3{grid-template-columns:1fr 30px 1fr 30px 1fr} }
+  .node{
+    background:#fff;border:2.5px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center;
+  }
+  .node .n-ill{line-height:0;display:flex;justify-content:center;margin-bottom:6px}
+  .node .n-ill svg{width:54px;height:54px}
+  .node .n-t{font-weight:900;font-size:16px}
+  .node .n-d{font-size:13px;color:var(--ink2);margin-top:2px}
+  .node.star{background:var(--yellow)}
+  .node.mint{background:var(--mint-light)}
+  .plus-join{
+    text-align:center;font-weight:800;font-size:14.5px;margin:12px 0 2px;color:var(--ink2);
+  }
+
+  /* summary list */
+  .recap{display:grid;gap:12px}
+  @media(min-width:760px){.recap{grid-template-columns:1fr 1fr}}
+  .recap-item{display:flex;gap:12px;background:var(--paper);border:2.5px solid var(--line);border-radius:16px;padding:14px 16px;align-items:flex-start}
+  .recap-item .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--mint);border:2.5px solid var(--line);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .recap-item p{margin:0;font-size:14.5px;color:var(--ink2)}
+  .recap-item p b{display:block;font-size:15.5px;color:var(--ink)}
+
+  footer{margin-top:44px;text-align:center;color:var(--ink2);font-size:13.5px;padding:0 10px}
+  footer .box{display:inline-block;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:8px 20px;font-weight:600}
+
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  @media(max-width:560px){.stat-row{grid-template-columns:1fr}}
+  .stat{background:var(--paper);border:2.5px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+  .stat .v{font-size:26px;font-weight:900;color:var(--mint-dark);line-height:1.2}
+  .stat .l{font-size:13px;color:var(--ink2);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-in">
+      <span class="hero-tag">概念说明 · 五个问题</span>
+      <h1>云端电脑与存储<br>是<span class="hl">如何运行</span>的</h1>
+      <p class="lead">本文说明五个问题：桌面版 App 的<b>授权与账号额度</b>的关系、<b>虚拟机</b>的来源、<b>文件</b>的存放位置、<b>算力与存储</b>的区别、<b>数据副本与删除</b>的关系。每个分格配有实物插画，文末附总流程图。</p>
+      <nav class="hero-meta" aria-label="本页目录">
+        <a class="chip" href="#s1"><span class="dot"></span>① 授权与额度</a>
+        <a class="chip" href="#s2"><span class="dot"></span>② 虚拟机的来源</a>
+        <a class="chip" href="#s3"><span class="dot"></span>③ 文件的存放位置</a>
+        <a class="chip" href="#s4"><span class="dot"></span>④ 算力与存储</a>
+        <a class="chip" href="#s5"><span class="dot"></span>⑤ 副本与删除</a>
+        <a class="chip" href="#bigflow"><span class="dot"></span>★ 总流程图</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1 -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div>
+        <h2>授权与额度：权限授予 App，额度按账号计算</h2>
+        <p>Muse 桌面版的系统权限授予 App 本身；用量额度按登录账号计算。以下四格说明更换账号前后的实际状态。</p>
+      </div>
+    </div>
+    <div class="strip c4">
+      <article class="panel">
+        <span class="p-no">第 1 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="MacBook 上打开的桌面版 App 窗口，窗口内有两项已开启的权限开关">
+            <rect x="52" y="18" width="116" height="80" rx="9" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <rect x="61" y="27" width="98" height="62" rx="5" fill="#eefaf4"/>
+            <rect x="71" y="35" width="78" height="46" rx="5" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="71" y1="46" x2="149" y2="46" stroke="#1a2420" stroke-width="2"/>
+            <circle cx="78" cy="40.5" r="2.2" fill="#f78fb0"/>
+            <circle cx="86" cy="40.5" r="2.2" fill="#f5c542"/>
+            <circle cx="94" cy="40.5" r="2.2" fill="#3ec98f"/>
+            <rect x="77" y="52" width="26" height="11" rx="5.5" fill="#3ec98f" stroke="#1a2420" stroke-width="2"/>
+            <circle cx="97" cy="57.5" r="4" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <line x1="109" y1="57.5" x2="141" y2="57.5" stroke="#9db4aa" stroke-width="4" stroke-linecap="round"/>
+            <rect x="77" y="67" width="26" height="11" rx="5.5" fill="#3ec98f" stroke="#1a2420" stroke-width="2"/>
+            <circle cx="97" cy="72.5" r="4" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <line x1="109" y1="72.5" x2="134" y2="72.5" stroke="#9db4aa" stroke-width="4" stroke-linecap="round"/>
+            <path d="M42 106 h136 l-10 10 H52 z" fill="#dfe8e3" stroke="#1a2420" stroke-width="3" stroke-linejoin="round"/>
+            <g transform="translate(170,6)">
+              <path d="M14 0 l16 5 v10 c0 11 -7 18 -16 22 C5 33 -2 26 -2 15 V5 z" fill="#ffe98a" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M6 18 l6 6 l11 -12" fill="none" stroke="#1a2420" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <h3>在 Mac 上为 App 授权</h3>
+        <p>在系统设置中为 <b>Muse 桌面版</b>开启权限。权限的授予对象是这个 App，与当时登录的账号无关，设置一次即可。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 2 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="两张账号卡片：账号 A 的额度条接近用完，账号 B 的额度条是满的，上方有交换箭头">
+            <path d="M58 28 q52 -18 104 0" fill="none" stroke="#1f9d6c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M162 28 l-12 -1 l5 11 z" fill="#1f9d6c"/>
+            <g transform="rotate(-4 70 78)">
+              <rect x="22" y="46" width="96" height="62" rx="9" fill="#dfe8e3" stroke="#1a2420" stroke-width="3"/>
+              <text x="106" y="63" font-size="13" font-weight="800" fill="#1a2420" text-anchor="middle">A</text>
+              <circle cx="46" cy="72" r="11" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+              <circle cx="46" cy="68" r="4" fill="#4a5a53"/>
+              <path d="M38 79 q8 -7 16 0" fill="none" stroke="#4a5a53" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="64" y1="66" x2="106" y2="66" stroke="#8fa89c" stroke-width="4" stroke-linecap="round"/>
+              <line x1="64" y1="78" x2="94" y2="78" stroke="#8fa89c" stroke-width="4" stroke-linecap="round"/>
+              <rect x="64" y="90" width="42" height="9" rx="4.5" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+              <rect x="66.5" y="92.5" width="9" height="4" rx="2" fill="#e08a3c"/>
+            </g>
+            <g transform="rotate(3 150 84)">
+              <rect x="102" y="50" width="96" height="62" rx="9" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+              <path d="M102 59 a9 9 0 0 1 9 -9 h78 a9 9 0 0 1 9 9 v7 h-96 z" fill="#d9f5e8"/>
+              <text x="186" y="63" font-size="13" font-weight="800" fill="#1a2420" text-anchor="middle">B</text>
+              <circle cx="126" cy="86" r="11" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5"/>
+              <circle cx="126" cy="82" r="4" fill="#1a2420"/>
+              <path d="M118 93 q8 -7 16 0" fill="none" stroke="#1a2420" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="144" y1="80" x2="186" y2="80" stroke="#9db4aa" stroke-width="4" stroke-linecap="round"/>
+              <line x1="144" y1="92" x2="174" y2="92" stroke="#9db4aa" stroke-width="4" stroke-linecap="round"/>
+              <rect x="144" y="102" width="42" height="9" rx="4.5" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+              <rect x="146.5" y="104.5" width="37" height="4" rx="2" fill="#3ec98f"/>
+            </g>
+          </svg>
+        </div>
+        <h3>更换登录账号</h3>
+        <p>用量额度<b>按账号计算</b>。一个账号的额度用完后，退出并登录另一个账号，即可使用新账号的额度；App 的权限设置保持不变，无需重新设置。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 3 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="MacBook 屏幕上打开的文件夹窗口，文件夹里露出几份文档">
+            <rect x="52" y="18" width="116" height="80" rx="9" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <rect x="61" y="27" width="98" height="62" rx="5" fill="#eefaf4"/>
+            <g transform="rotate(-8 96 48)">
+              <rect x="80" y="34" width="32" height="28" rx="3" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+              <line x1="86" y1="43" x2="106" y2="43" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="86" y1="51" x2="101" y2="51" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(7 122 46)">
+              <rect x="106" y="32" width="32" height="28" rx="3" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+              <line x1="112" y1="41" x2="132" y2="41" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="112" y1="49" x2="127" y2="49" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <path d="M72 84 v-24 a5 5 0 0 1 5 -5 h15 l6 7 h35 a5 5 0 0 1 5 5 v17 z" fill="#ffe98a" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M72 84 h66" stroke="#1a2420" stroke-width="2"/>
+            <path d="M42 106 h136 l-10 10 H52 z" fill="#dfe8e3" stroke="#1a2420" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>文件保存在 Mac 本地</h3>
+        <p>任务文件保存在 <b>Mac 本地</b>，不在账号内。更换账号后打开同一批文件，文件内容与处理进度保持原样。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 4 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="两个人先后使用同一摞文档：左侧人物 A，右侧人物 B，中间是同一批文件，上方箭头表示交接">
+            <path d="M72 38 q38 -20 76 0" fill="none" stroke="#1f9d6c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M148 38 l-12 -1 l5 11 z" fill="#1f9d6c"/>
+            <text x="46" y="24" font-size="13" font-weight="800" fill="#4a5a53" text-anchor="middle">A</text>
+            <circle cx="46" cy="50" r="13" fill="#dfe8e3" stroke="#1a2420" stroke-width="3"/>
+            <path d="M26 104 v-13 a20 17 0 0 1 40 0 v13 z" fill="#dfe8e3" stroke="#1a2420" stroke-width="3" stroke-linejoin="round"/>
+            <text x="174" y="24" font-size="13" font-weight="800" fill="#1a2420" text-anchor="middle">B</text>
+            <circle cx="174" cy="50" r="13" fill="#d9f5e8" stroke="#1a2420" stroke-width="3"/>
+            <path d="M154 104 v-13 a20 17 0 0 1 40 0 v13 z" fill="#d9f5e8" stroke="#1a2420" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="92" y="76" width="38" height="28" rx="3" fill="#ffffff" stroke="#1a2420" stroke-width="2.5" transform="rotate(-3 111 90)"/>
+            <rect x="90" y="70" width="38" height="28" rx="3" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="97" y1="79" x2="121" y2="79" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="97" y1="87" x2="116" y2="87" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="16" y1="106" x2="204" y2="106" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>记忆不跨账号</h3>
+        <p>每个账号的<b>对话记忆相互独立</b>。新账号无法读取原账号的记忆内容；任务背景与要求需要重新说明。文件与进度不受影响。</p>
+      </article>
+    </div>
+    <div class="note">权限与账号的关系：<b>关闭 App 的系统权限后，任何账号都无法通过该 App 操作 Mac</b>；开启后，任何账号登录均可使用。</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="sec-num peach">2</div>
+      <div>
+        <h2>云端电脑的来源：物理服务器划分出虚拟机</h2>
+        <p>云端电脑是虚拟机，由物理服务器划分产生；物理服务器安装在数据中心内。以下三格说明三者的关系与分配方式。</p>
+      </div>
+    </div>
+    <div class="strip c3">
+      <article class="panel">
+        <span class="p-no">第 1 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="一排物理服务器机柜，中间一台画出四个服务器单元，每个单元有散热孔和指示灯">
+            <rect x="24" y="28" width="34" height="92" rx="6" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="30" y1="52" x2="52" y2="52" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="30" y1="74" x2="52" y2="74" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="30" y1="96" x2="52" y2="96" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="162" y="28" width="34" height="92" rx="6" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="168" y1="52" x2="190" y2="52" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="168" y1="74" x2="190" y2="74" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="168" y1="96" x2="190" y2="96" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="72" y="8" width="76" height="112" rx="7" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <rect x="81" y="16" width="58" height="21" rx="3" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="87" y1="23" x2="105" y2="23" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="87" y1="30" x2="105" y2="30" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="126" cy="26.5" r="2.8" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <circle cx="134" cy="26.5" r="2.8" fill="#ffe98a" stroke="#1a2420" stroke-width="1.5"/>
+            <rect x="81" y="43" width="58" height="21" rx="3" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="87" y1="50" x2="105" y2="50" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="87" y1="57" x2="105" y2="57" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="126" cy="53.5" r="2.8" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <circle cx="134" cy="53.5" r="2.8" fill="#ffe98a" stroke="#1a2420" stroke-width="1.5"/>
+            <rect x="81" y="70" width="58" height="21" rx="3" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="87" y1="77" x2="105" y2="77" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="87" y1="84" x2="105" y2="84" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="126" cy="80.5" r="2.8" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <circle cx="134" cy="80.5" r="2.8" fill="#ffe98a" stroke="#1a2420" stroke-width="1.5"/>
+            <rect x="81" y="97" width="58" height="21" rx="3" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <line x1="87" y1="104" x2="105" y2="104" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="87" y1="111" x2="105" y2="111" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="126" cy="107.5" r="2.8" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <circle cx="134" cy="107.5" r="2.8" fill="#ffe98a" stroke="#1a2420" stroke-width="1.5"/>
+            <line x1="36" y1="124" x2="184" y2="124" stroke="#c3d4cb" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>物理服务器</h3>
+        <p>物理服务器是<b>实体计算机</b>，成排安装在数据中心内。数据中心为其提供电力、散热与网络连接。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 2 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="左侧一台物理服务器，三支箭头指向右侧六台小电脑，表示一台服务器划分出多台虚拟机">
+            <rect x="12" y="34" width="42" height="62" rx="5" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <line x1="12" y1="55" x2="54" y2="55" stroke="#1a2420" stroke-width="2"/>
+            <line x1="12" y1="76" x2="54" y2="76" stroke="#1a2420" stroke-width="2"/>
+            <circle cx="20" cy="45" r="2.6" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <circle cx="20" cy="66" r="2.6" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <circle cx="20" cy="87" r="2.6" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <line x1="29" y1="45" x2="47" y2="45" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="29" y1="66" x2="47" y2="66" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="29" y1="87" x2="47" y2="87" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M62 48 h26" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M90 48 l-10 -5 v10 z" fill="#1f9d6c"/>
+            <path d="M62 65 h26" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M90 65 l-10 -5 v10 z" fill="#1f9d6c"/>
+            <path d="M62 82 h26" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M90 82 l-10 -5 v10 z" fill="#1f9d6c"/>
+            <g stroke="#1a2420" stroke-width="2.5">
+              <rect x="100" y="26" width="30" height="22" rx="3" fill="#d9f5e8"/>
+              <rect x="140" y="26" width="30" height="22" rx="3" fill="#ffffff"/>
+              <rect x="180" y="26" width="30" height="22" rx="3" fill="#d9f5e8"/>
+              <rect x="100" y="80" width="30" height="22" rx="3" fill="#ffffff"/>
+              <rect x="140" y="80" width="30" height="22" rx="3" fill="#d9f5e8"/>
+              <rect x="180" y="80" width="30" height="22" rx="3" fill="#ffffff"/>
+            </g>
+            <g stroke="#1a2420" stroke-width="2.5" stroke-linecap="round">
+              <path d="M115 48 v6 M107 56 h16"/>
+              <path d="M155 48 v6 M147 56 h16"/>
+              <path d="M195 48 v6 M187 56 h16"/>
+              <path d="M115 102 v6 M107 110 h16"/>
+              <path d="M155 102 v6 M147 110 h16"/>
+              <path d="M195 102 v6 M187 110 h16"/>
+            </g>
+          </svg>
+        </div>
+        <h3>划分出虚拟机</h3>
+        <p>一台物理服务器可划分出<b>数十至数百台虚拟机</b>，具体数量取决于服务器配置与每台虚拟机分配的资源大小。用户使用的云端电脑即为其中一台虚拟机。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 3 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="三台小电脑并排，每台上方有一个循环箭头，表示虚拟机分配、使用、回收后再分配">
+            <g fill="none" stroke="#1f9d6c" stroke-width="3">
+              <circle cx="42" cy="26" r="11" stroke-dasharray="5 5"/>
+              <circle cx="110" cy="26" r="11" stroke-dasharray="5 5"/>
+              <circle cx="178" cy="26" r="11" stroke-dasharray="5 5"/>
+            </g>
+            <g fill="#1f9d6c">
+              <path d="M53 15 l1 10 l-10 -4 z"/>
+              <path d="M121 15 l1 10 l-10 -4 z"/>
+              <path d="M189 15 l1 10 l-10 -4 z"/>
+            </g>
+            <rect x="20" y="48" width="44" height="32" rx="4" fill="#d9f5e8" stroke="#1a2420" stroke-width="3"/>
+            <path d="M42 80 v7 M32 90 h20" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <rect x="88" y="48" width="44" height="32" rx="4" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <path d="M110 80 v7 M100 90 h20" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <path d="M126 44 l2.2 4.8 4.8 2.2 -4.8 2.2 -2.2 4.8 -2.2 -4.8 -4.8 -2.2 4.8 -2.2 z" fill="#ffe98a" stroke="#1a2420" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="156" y="48" width="44" height="32" rx="4" fill="#d9f5e8" stroke="#1a2420" stroke-width="3"/>
+            <path d="M178 80 v7 M168 90 h20" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <line x1="12" y1="106" x2="208" y2="106" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <text x="42" y="122" font-size="11.5" font-weight="700" fill="#4a5a53" text-anchor="middle">用户甲使用</text>
+            <text x="110" y="122" font-size="11.5" font-weight="700" fill="#4a5a53" text-anchor="middle">回收并清除</text>
+            <text x="178" y="122" font-size="11.5" font-weight="700" fill="#4a5a53" text-anchor="middle">用户乙使用</text>
+          </svg>
+        </div>
+        <h3>按需分配与回收</h3>
+        <p>虚拟机<b>按需分配</b>：用户使用时分配一台；使用结束后，虚拟机被回收并清除数据，再分配给下一位用户。所需服务器数量由同一时刻的使用人数（<b>峰值并发</b>）决定，与用户总数无关。</p>
+      </article>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="v">≈ 82 亿</div><div class="l">全球人口，其中使用 Muse 的用户只占一小部分</div></div>
+      <div class="stat"><div class="v">数十 ~ 数百台</div><div class="l">一台物理服务器可划分出的虚拟机数量</div></div>
+      <div class="stat"><div class="v">峰值并发</div><div class="l">决定所需服务器数量的是同一时刻的使用人数</div></div>
+    </div>
+    <div class="note">补充：Grok Bot 向用户显示的是虚拟机的桌面界面，用户可直接操作该界面；其底层同样是按需分配的虚拟机。</div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="sec-num yellow">3</div>
+      <div>
+        <h2>文件的存放位置：虚拟机与持久化存储相互独立</h2>
+        <p>文件保存在持久化存储中，不保存在虚拟机内。虚拟机被回收时，持久化存储中的文件不受影响。</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div class="vs-card">
+        <h3>虚拟机（临时工位）</h3>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="酒店房间：床、枕头、床头灯和房门，房门旁有房卡槽，表示用完退房清扫">
+            <rect x="14" y="12" width="192" height="106" rx="8" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <line x1="14" y1="98" x2="206" y2="98" stroke="#c3d4cb" stroke-width="3"/>
+            <rect x="26" y="46" width="10" height="52" rx="4" fill="#ffd9c2" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="36" y="72" width="88" height="24" rx="5" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="42" y="59" width="30" height="15" rx="5" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="80" y="66" width="44" height="30" rx="5" fill="#a9e6c9" stroke="#1a2420" stroke-width="2.5"/>
+            <path d="M130 62 h22 l-5 -15 h-12 z" fill="#ffe98a" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="141" y1="62" x2="141" y2="84" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <rect x="129" y="84" width="24" height="12" rx="2" fill="#dfe8e3" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="166" y="32" width="28" height="66" rx="4" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="171" y="56" width="4" height="11" rx="2" fill="#9db4aa"/>
+            <circle cx="189" cy="67" r="2.6" fill="#1a2420"/>
+          </svg>
+        </div>
+        <div class="big">使用结束后被回收</div>
+        <ul>
+          <li>是<b>运行程序的临时环境</b>，用户在使用期间占用</li>
+          <li>类比酒店房间：入住时使用，退房后清扫，供下一位客人使用</li>
+          <li>回收时，虚拟机内的数据被<b>清除</b></li>
+          <li>下一次分配到的，可能是<b>另一台虚拟机</b></li>
+        </ul>
+      </div>
+      <div class="vs-card hot">
+        <h3>持久化存储（储物柜）</h3>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="一排储物柜：六个柜门，其中一个柜门打开，里面放着文件夹和文档">
+            <rect x="34" y="12" width="152" height="106" rx="7" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <g fill="#eefaf4" stroke="#1a2420" stroke-width="2.5">
+              <rect x="42" y="20" width="40" height="40" rx="3"/>
+              <rect x="140" y="20" width="40" height="40" rx="3"/>
+              <rect x="42" y="68" width="40" height="40" rx="3"/>
+              <rect x="92" y="68" width="40" height="40" rx="3"/>
+              <rect x="140" y="68" width="40" height="40" rx="3"/>
+            </g>
+            <g stroke="#9db4aa" stroke-width="3" stroke-linecap="round">
+              <line x1="49" y1="28" x2="63" y2="28"/><line x1="49" y1="34" x2="63" y2="34"/>
+              <line x1="147" y1="28" x2="161" y2="28"/><line x1="147" y1="34" x2="161" y2="34"/>
+              <line x1="49" y1="76" x2="63" y2="76"/><line x1="49" y1="82" x2="63" y2="82"/>
+              <line x1="99" y1="76" x2="113" y2="76"/><line x1="99" y1="82" x2="113" y2="82"/>
+              <line x1="147" y1="76" x2="161" y2="76"/><line x1="147" y1="82" x2="161" y2="82"/>
+            </g>
+            <g fill="#ffffff" stroke="#1a2420" stroke-width="2">
+              <circle cx="75" cy="45" r="2.6"/>
+              <circle cx="173" cy="45" r="2.6"/>
+              <circle cx="75" cy="93" r="2.6"/>
+              <circle cx="125" cy="93" r="2.6"/>
+              <circle cx="173" cy="93" r="2.6"/>
+            </g>
+            <rect x="90" y="18" width="44" height="44" rx="3" fill="#ffffff" stroke="#1f9d6c" stroke-width="3"/>
+            <rect x="100" y="30" width="24" height="26" rx="2" fill="#ffe98a" stroke="#1a2420" stroke-width="2"/>
+            <line x1="105" y1="38" x2="119" y2="38" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="105" y1="45" x2="116" y2="45" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <path d="M90 18 l-17 8 v42 l17 -6 z" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="big">长期保存，不随虚拟机回收</div>
+        <ul>
+          <li>用户的<b>文件与记忆数据</b>存放于此</li>
+          <li>位于数据中心的<b>存储池</b>内，存储池由多块硬盘组成</li>
+          <li>虚拟机被回收或更换时，存储内容<b>保持不变</b></li>
+          <li>本账户的存储空间为 <b>150 GB</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="strip c3" style="margin-top:16px">
+      <article class="panel">
+        <span class="p-no">场景 A</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="使用期间：左侧电脑从右侧储物柜读取文件，箭头由储物柜指向电脑屏幕上的文档">
+            <rect x="34" y="40" width="56" height="40" rx="4" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <rect x="50" y="48" width="17" height="22" rx="2" fill="#ffe98a" stroke="#1a2420" stroke-width="2"/>
+            <line x1="54" y1="55" x2="63" y2="55" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="54" y1="61" x2="61" y2="61" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <path d="M62 80 v8 M50 92 h24" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <path d="M146 60 h-34" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M110 60 l12 -6 v12 z" fill="#1f9d6c"/>
+            <rect x="152" y="24" width="46" height="82" rx="5" fill="#eefaf4" stroke="#1a2420" stroke-width="3"/>
+            <line x1="160" y1="36" x2="178" y2="36" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="160" y1="43" x2="178" y2="43" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="160" y="58" width="30" height="34" rx="2" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <line x1="165" y1="66" x2="185" y2="66" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="165" y1="73" x2="181" y2="73" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="165" y1="80" x2="178" y2="80" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="191" cy="52" r="2.6" fill="#1a2420"/>
+            <line x1="14" y1="100" x2="130" y2="100" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>使用期间</h3>
+        <p>程序在<b>虚拟机</b>中运行，所需文件从<b>持久化存储</b>中读取。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">场景 B</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="使用结束：左侧工位只剩虚线轮廓，表示虚拟机已被回收清除；右侧储物柜完好，柜门上有对勾标记">
+            <rect x="34" y="40" width="56" height="40" rx="4" fill="none" stroke="#9db4aa" stroke-width="3" stroke-dasharray="7 6"/>
+            <path d="M62 80 v8 M50 92 h24" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <path d="M118 36 l2.2 4.8 4.8 2.2 -4.8 2.2 -2.2 4.8 -2.2 -4.8 -4.8 -2.2 4.8 -2.2 z" fill="#ffe98a" stroke="#1a2420" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="152" y="24" width="46" height="82" rx="5" fill="#eefaf4" stroke="#1a2420" stroke-width="3"/>
+            <line x1="160" y1="36" x2="178" y2="36" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="160" y1="43" x2="178" y2="43" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="160" y="58" width="30" height="34" rx="2" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <line x1="165" y1="66" x2="185" y2="66" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="165" y1="73" x2="181" y2="73" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="165" y1="80" x2="178" y2="80" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="198" cy="24" r="11" fill="#3ec98f" stroke="#1a2420" stroke-width="2.5"/>
+            <path d="M192 24 l4.5 4.5 L204 19" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="14" y1="100" x2="130" y2="100" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>使用结束</h3>
+        <p>虚拟机被回收并清除数据；<b>持久化存储及其中的文件保持不变</b>。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">场景 C</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="再次使用：一台新的电脑再次从同一个储物柜读取文件，屏幕上显示同一份文档">
+            <rect x="34" y="40" width="56" height="40" rx="4" fill="#d9f5e8" stroke="#1a2420" stroke-width="3"/>
+            <rect x="50" y="48" width="17" height="22" rx="2" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <line x1="54" y1="55" x2="63" y2="55" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="54" y1="61" x2="61" y2="61" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <path d="M62 80 v8 M50 92 h24" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+            <path d="M146 60 h-34" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M110 60 l12 -6 v12 z" fill="#1f9d6c"/>
+            <rect x="152" y="24" width="46" height="82" rx="5" fill="#eefaf4" stroke="#1a2420" stroke-width="3"/>
+            <line x1="160" y1="36" x2="178" y2="36" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="160" y1="43" x2="178" y2="43" stroke="#9db4aa" stroke-width="3.5" stroke-linecap="round"/>
+            <rect x="160" y="58" width="30" height="34" rx="2" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <line x1="165" y1="66" x2="185" y2="66" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="165" y1="73" x2="181" y2="73" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <line x1="165" y1="80" x2="178" y2="80" stroke="#9db4aa" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="191" cy="52" r="2.6" fill="#1a2420"/>
+            <line x1="14" y1="100" x2="130" y2="100" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>再次使用</h3>
+        <p>系统分配<b>新的虚拟机</b>，连接同一份持久化存储，文件内容与此前一致。</p>
+      </article>
+    </div>
+    <div class="note">本账户此前整理存储时删除的文件，位于该持久化存储内，共腾出 <b>57 GB</b> 空间。</div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="sec-head">
+      <div class="sec-num pink">4</div>
+      <div>
+        <h2>算力与存储的区别</h2>
+        <p>算力与存储是两种不同的资源：算力是计算能力，存储是保存数据的空间。两者的成本结构与扩展方式不同。</p>
+      </div>
+    </div>
+    <div class="vs">
+      <div class="vs-card hot">
+        <h3>算力（计算能力）</h3>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="左侧一颗带引脚的 CPU 芯片，右侧一块带散热风扇的 GPU 显卡，两者之间有电路连线">
+            <g stroke="#1a2420" stroke-width="3.5" stroke-linecap="round">
+              <path d="M42 30 v-10 M58 30 v-10 M74 30 v-10 M90 30 v-10"/>
+              <path d="M42 100 v10 M58 100 v10 M74 100 v10 M90 100 v10"/>
+              <path d="M30 42 h-10 M30 58 h-10 M30 74 h-10 M30 90 h-10"/>
+            </g>
+            <rect x="30" y="30" width="70" height="70" rx="9" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <rect x="48" y="48" width="34" height="34" rx="5" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5"/>
+            <path d="M57 65 h16" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <g stroke="#9db4aa" stroke-width="2.5">
+              <path d="M100 46 h14 M100 65 h20 M100 84 h14"/>
+            </g>
+            <g fill="#9db4aa">
+              <circle cx="117" cy="46" r="2.6"/><circle cx="123" cy="65" r="2.6"/><circle cx="117" cy="84" r="2.6"/>
+            </g>
+            <rect x="128" y="38" width="78" height="54" rx="7" fill="#eefaf4" stroke="#1a2420" stroke-width="3"/>
+            <circle cx="153" cy="65" r="15" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+            <path d="M153 65 v-11 M153 65 l10 6 M153 65 l-10 6" stroke="#1a2420" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="153" cy="65" r="3.2" fill="#dfe8e3" stroke="#1a2420" stroke-width="1.8"/>
+            <rect x="176" y="50" width="20" height="12" rx="2" fill="#d9f5e8" stroke="#1a2420" stroke-width="2"/>
+            <rect x="176" y="68" width="20" height="6" rx="2" fill="#dfe8e3" stroke="#1a2420" stroke-width="2"/>
+            <path d="M134 104 h66" stroke="#c3d4cb" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="big">CPU / GPU 单位时间内的计算量</div>
+        <ul>
+          <li>模型<b>生成回答</b>、<b>合成音频</b>、处理文件等任务消耗算力</li>
+          <li>同时使用的用户越多，需要的算力总量越大</li>
+          <li>用量额度限制的对象是<b>算力消耗</b></li>
+        </ul>
+      </div>
+      <div class="vs-card">
+        <h3>存储（保存数据的空间）</h3>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="左侧一块打开的硬盘，可见盘片和磁头臂；右侧叠放三块硬盘，上方有加号，表示可通过增加硬盘扩展">
+            <rect x="20" y="30" width="106" height="72" rx="9" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <circle cx="60" cy="66" r="25" fill="#dfe8e3" stroke="#1a2420" stroke-width="2.5"/>
+            <circle cx="60" cy="66" r="14" fill="none" stroke="#9db4aa" stroke-width="2"/>
+            <circle cx="60" cy="66" r="5.5" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+            <path d="M114 42 L76 58" stroke="#1a2420" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="74" cy="59" r="4.5" fill="#ffe98a" stroke="#1a2420" stroke-width="2"/>
+            <g fill="#9db4aa">
+              <circle cx="30" cy="40" r="2.2"/><circle cx="116" cy="40" r="2.2"/>
+              <circle cx="30" cy="92" r="2.2"/><circle cx="116" cy="92" r="2.2"/>
+            </g>
+            <path d="M170 12 v14 M163 19 h14" stroke="#1f9d6c" stroke-width="3.5" stroke-linecap="round"/>
+            <g fill="#eefaf4" stroke="#1a2420" stroke-width="2.5">
+              <rect x="140" y="34" width="62" height="16" rx="4"/>
+              <rect x="140" y="56" width="62" height="16" rx="4"/>
+              <rect x="140" y="78" width="62" height="16" rx="4"/>
+            </g>
+            <g fill="#3ec98f" stroke="#1a2420" stroke-width="1.5">
+              <circle cx="194" cy="42" r="2.6"/>
+              <circle cx="194" cy="64" r="2.6"/>
+              <circle cx="194" cy="86" r="2.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="big">由硬盘提供的存放空间</div>
+        <ul>
+          <li>存储池可通过<b>增加硬盘</b>扩大容量</li>
+          <li>内容相同的文件可只保存一份（<b>去重</b>）</li>
+          <li>单个账户占用的存储空间相对有限</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">因此，平台按账号限制的是计算用量；更换账号获得的新额度，同样是算力额度，而非存储空间。</div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="sec-head">
+      <div class="sec-num teal">5</div>
+      <div>
+        <h2>数据副本与删除</h2>
+        <p>用户数据在多个数据中心保存副本。副本的用途是应对机房故障；用户删除文件时，各副本同步删除。</p>
+      </div>
+    </div>
+    <div class="strip c3">
+      <article class="panel">
+        <span class="p-no">第 1 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="三座数据中心建筑并排，楼顶之间有虚线连接，每座楼里都有一份相同的文档，表示同一数据保存多份副本">
+            <path d="M38 44 q36 -20 72 -6" fill="none" stroke="#1f9d6c" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <path d="M110 38 q36 -14 72 6" fill="none" stroke="#1f9d6c" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <rect x="20" y="52" width="36" height="58" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <rect x="92" y="34" width="40" height="76" fill="#eefaf4" stroke="#1a2420" stroke-width="3"/>
+            <rect x="164" y="52" width="36" height="58" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <line x1="112" y1="34" x2="112" y2="24" stroke="#1a2420" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="112" cy="21" r="2.8" fill="#3ec98f" stroke="#1a2420" stroke-width="1.5"/>
+            <g fill="#ffffff" stroke="#1a2420" stroke-width="2">
+              <rect x="30" y="66" width="16" height="21" rx="2"/>
+              <rect x="104" y="52" width="16" height="21" rx="2"/>
+              <rect x="174" y="66" width="16" height="21" rx="2"/>
+            </g>
+            <g stroke="#9db4aa" stroke-width="2.5" stroke-linecap="round">
+              <path d="M34 73 h8 M34 79 h8"/>
+              <path d="M108 59 h8 M108 65 h8"/>
+              <path d="M178 73 h8 M178 79 h8"/>
+            </g>
+            <g fill="#a9e6c9">
+              <rect x="27" y="95" width="6" height="6"/><rect x="39" y="95" width="6" height="6"/>
+              <rect x="99" y="82" width="6" height="6"/><rect x="111" y="82" width="6" height="6"/><rect x="99" y="94" width="6" height="6"/><rect x="111" y="94" width="6" height="6"/>
+              <rect x="171" y="95" width="6" height="6"/><rect x="183" y="95" width="6" height="6"/>
+            </g>
+            <line x1="12" y1="112" x2="208" y2="112" stroke="#c3d4cb" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>数据保存多份副本</h3>
+        <p>同一份数据同时保存在<b>多个数据中心</b>。单个数据中心发生故障时，其他数据中心的副本可继续提供数据。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 2 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="左侧一座数据中心建筑，右侧上方是蓄电池、下方是带闪电标记的发电机，虚线电缆连接建筑与发电机">
+            <rect x="22" y="28" width="54" height="80" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <g fill="#a9e6c9">
+              <rect x="30" y="37" width="7" height="7"/><rect x="44" y="37" width="7" height="7"/><rect x="58" y="37" width="7" height="7"/>
+              <rect x="30" y="52" width="7" height="7"/><rect x="44" y="52" width="7" height="7"/><rect x="58" y="52" width="7" height="7"/>
+              <rect x="30" y="67" width="7" height="7"/><rect x="44" y="67" width="7" height="7"/><rect x="58" y="67" width="7" height="7"/>
+            </g>
+            <rect x="43" y="86" width="12" height="22" fill="#eefaf4" stroke="#1a2420" stroke-width="2"/>
+            <path d="M76 86 q14 4 28 -2" fill="none" stroke="#1a2420" stroke-width="2.5" stroke-dasharray="5 4"/>
+            <rect x="110" y="22" width="56" height="22" rx="5" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="166" y="29" width="6" height="8" fill="#dfe8e3" stroke="#1a2420" stroke-width="2"/>
+            <g fill="#3ec98f">
+              <rect x="116" y="27" width="10" height="12" rx="2"/>
+              <rect x="130" y="27" width="10" height="12" rx="2"/>
+              <rect x="144" y="27" width="10" height="12" rx="2"/>
+            </g>
+            <rect x="104" y="60" width="86" height="48" rx="7" fill="#ffe98a" stroke="#1a2420" stroke-width="3"/>
+            <path d="M148 68 l-13 20 h10 l-4 13 l16 -21 h-11 z" fill="#ffffff" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+            <g stroke="#b98a1c" stroke-width="3" stroke-linecap="round">
+              <path d="M112 72 h12 M112 82 h12 M112 92 h12"/>
+            </g>
+            <line x1="14" y1="112" x2="206" y2="112" stroke="#c3d4cb" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>电力保障</h3>
+        <p>数据中心配有<b>备用电源与发电机</b>，市电中断时可切换至备用电源维持运行。除硬件故障外，软件错误也是造成数据服务中断的常见原因之一。</p>
+      </article>
+      <div class="arrow" aria-hidden="true"><span>→</span></div>
+      <article class="panel">
+        <span class="p-no">第 3 格</span>
+        <div class="scene">
+          <svg viewBox="0 0 220 130" role="img" aria-label="上方三份相同的文件副本，虚线箭头汇入下方同一个垃圾桶，表示删除时所有副本同步删除">
+            <g fill="#ffffff" stroke="#1a2420" stroke-width="2.5">
+              <rect x="28" y="10" width="26" height="34" rx="3"/>
+              <rect x="97" y="6" width="26" height="34" rx="3"/>
+              <rect x="166" y="10" width="26" height="34" rx="3"/>
+            </g>
+            <g stroke="#9db4aa" stroke-width="3" stroke-linecap="round">
+              <path d="M34 19 h14 M34 26 h14 M34 33 h10"/>
+              <path d="M103 15 h14 M103 22 h14 M103 29 h10"/>
+              <path d="M172 19 h14 M172 26 h14 M172 33 h10"/>
+            </g>
+            <g fill="#3ec98f">
+              <rect x="46" y="12" width="6" height="6"/>
+              <rect x="115" y="8" width="6" height="6"/>
+              <rect x="184" y="12" width="6" height="6"/>
+            </g>
+            <g fill="none" stroke="#1f9d6c" stroke-width="2.5" stroke-dasharray="5 4">
+              <path d="M43 48 q8 20 28 28"/>
+              <path d="M110 44 v30"/>
+              <path d="M179 48 q-8 20 -28 28"/>
+            </g>
+            <g fill="#1f9d6c">
+              <path d="M71 76 l-9 -1 l4 9 z"/>
+              <path d="M110 76 l-5 -10 h10 z"/>
+              <path d="M151 76 l9 -1 l-4 9 z"/>
+            </g>
+            <rect x="99" y="80" width="22" height="7" rx="3.5" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+            <rect x="79" y="87" width="62" height="9" rx="4.5" fill="#ffffff" stroke="#1a2420" stroke-width="3"/>
+            <path d="M85 96 h50 l-4.5 24 a6 6 0 0 1 -6 5 h-29 a6 6 0 0 1 -6 -5 z" fill="#dfe8e3" stroke="#1a2420" stroke-width="3" stroke-linejoin="round"/>
+            <g stroke="#aebfb6" stroke-width="3" stroke-linecap="round">
+              <path d="M98 103 v15 M110 103 v15 M122 103 v15"/>
+            </g>
+          </svg>
+        </div>
+        <h3>删除同步到所有副本</h3>
+        <p>用户删除文件时，该文件在各数据中心的副本<b>同步删除</b>，存储空间随之释放。副本用于应对机房故障，不用于保留用户已删除的数据。</p>
+      </article>
+    </div>
+    <div class="note warn">副本与回收站的区别：<b>副本保存的是数据的当前状态</b>；用户删除后，副本随之更新，不能通过副本找回已删除的文件。</div>
+  </section>
+
+  <!-- BIG FLOW -->
+  <section id="bigflow">
+    <div class="flow">
+      <h2>★ 总流程图</h2>
+      <p>以下两条链路分别对应本地的使用过程与云端的运行结构，与前文五部分内容对应。</p>
+
+      <div class="lane a">
+        <span class="lane-title">链路一 · 本地：授权与换号</span>
+        <div class="lane-flow">
+          <div class="node">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="15" cy="13" r="6.5" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5"/>
+                <path d="M6 27 a9 8 0 0 1 18 0 z" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="25" y="22" width="19" height="14" rx="2.5" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+                <path d="M22 40 h24" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="n-t">用户</div>
+            <div class="n-d">在 Mac 上处理文件</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node mint">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="9" y="7" width="30" height="34" rx="4" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+                <path d="M9 17 h30" stroke="#1a2420" stroke-width="2"/>
+                <circle cx="14.5" cy="12" r="1.8" fill="#1a2420"/>
+                <circle cx="20.5" cy="12" r="1.8" fill="#1a2420"/>
+                <rect x="15" y="24" width="18" height="9" rx="4.5" fill="#3ec98f" stroke="#1a2420" stroke-width="2"/>
+                <circle cx="29" cy="28.5" r="3.2" fill="#ffffff" stroke="#1a2420" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="n-t">桌面版 App</div>
+            <div class="n-d">系统权限授予 App 本身，与账号无关</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="13" width="36" height="24" rx="4" fill="#dfe8e3" stroke="#1a2420" stroke-width="2.5"/>
+                <text x="12" y="31" font-size="12" font-weight="800" fill="#1a2420">A</text>
+                <rect x="23" y="26" width="16" height="7" rx="3.5" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+                <rect x="25" y="28" width="4" height="3" rx="1.5" fill="#e08a3c"/>
+              </svg>
+            </div>
+            <div class="n-t">账号 A</div>
+            <div class="n-d">该账号的额度已用完，额度按账号计算</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node star">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="13" width="36" height="24" rx="4" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+                <text x="12" y="31" font-size="12" font-weight="800" fill="#1a2420">B</text>
+                <rect x="23" y="26" width="16" height="7" rx="3.5" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+                <rect x="25" y="28" width="12" height="3" rx="1.5" fill="#3ec98f"/>
+              </svg>
+            </div>
+            <div class="n-t">账号 B 登录</div>
+            <div class="n-d">使用账号 B 的额度，打开本地文件继续处理</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lane b">
+        <span class="lane-title">链路二 · 云端：虚拟机与持久化存储</span>
+        <div class="lane-flow">
+          <div class="node">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="13" y="7" width="22" height="34" rx="2" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+                <g fill="#a9e6c9">
+                  <rect x="17" y="12" width="5" height="5"/><rect x="26" y="12" width="5" height="5"/>
+                  <rect x="17" y="21" width="5" height="5"/><rect x="26" y="21" width="5" height="5"/>
+                </g>
+                <rect x="21" y="31" width="6" height="10" fill="#eefaf4" stroke="#1a2420" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <div class="n-t">数据中心</div>
+            <div class="n-d">提供电力、散热与网络</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node mint">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="11" y="7" width="26" height="34" rx="3" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+                <path d="M11 18 h26 M11 29 h26" stroke="#1a2420" stroke-width="2"/>
+                <circle cx="16" cy="12.5" r="1.9" fill="#3ec98f"/>
+                <circle cx="16" cy="23.5" r="1.9" fill="#3ec98f"/>
+                <circle cx="16" cy="34.5" r="1.9" fill="#3ec98f"/>
+                <path d="M23 12.5 h9 M23 23.5 h9 M23 34.5 h9" stroke="#9db4aa" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="n-t">物理服务器</div>
+            <div class="n-d">安装在数据中心内的实体计算机</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <g fill="#d9f5e8" stroke="#1a2420" stroke-width="2.2">
+                  <rect x="8" y="8" width="15" height="12" rx="2"/>
+                  <rect x="25" y="8" width="15" height="12" rx="2"/>
+                  <rect x="8" y="26" width="15" height="12" rx="2"/>
+                  <rect x="25" y="26" width="15" height="12" rx="2"/>
+                </g>
+                <path d="M15.5 20 v3 M32.5 20 v3 M15.5 38 v3 M32.5 38 v3" stroke="#1a2420" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="n-t">划分出虚拟机</div>
+            <div class="n-d">一台服务器划分出数十至数百台</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node star">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="9" y="9" width="30" height="21" rx="3" fill="#d9f5e8" stroke="#1a2420" stroke-width="2.5"/>
+                <path d="M24 30 v5" stroke="#1a2420" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="5" y="37" width="38" height="4.5" rx="2.25" fill="#dfe8e3" stroke="#1a2420" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="n-t">临时工位</div>
+            <div class="n-d">按需分配，使用结束后回收并清除数据</div>
+          </div>
+        </div>
+        <div class="plus-join">文件存放在持久化存储中，与虚拟机相互独立：</div>
+        <div class="lane-flow f3">
+          <div class="node mint">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="14" y="6" width="20" height="36" rx="3" fill="#eefaf4" stroke="#1a2420" stroke-width="2.5"/>
+                <path d="M18 13 h10 M18 19 h10" stroke="#9db4aa" stroke-width="2.5" stroke-linecap="round"/>
+                <rect x="18" y="27" width="12" height="10" rx="1.5" fill="#ffffff" stroke="#1a2420" stroke-width="1.8"/>
+                <circle cx="30.5" cy="24" r="1.8" fill="#1a2420"/>
+              </svg>
+            </div>
+            <div class="n-t">持久化存储</div>
+            <div class="n-d">本账户空间 150 GB，不随虚拟机回收</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="7" y="13" width="19" height="28" fill="#dfe8e3" stroke="#1a2420" stroke-width="2.5"/>
+                <rect x="22" y="7" width="19" height="34" fill="#ffffff" stroke="#1a2420" stroke-width="2.5"/>
+                <g fill="#a9e6c9">
+                  <rect x="26" y="12" width="4.5" height="4.5"/><rect x="33" y="12" width="4.5" height="4.5"/>
+                  <rect x="26" y="20" width="4.5" height="4.5"/><rect x="33" y="20" width="4.5" height="4.5"/>
+                </g>
+              </svg>
+            </div>
+            <div class="n-t">多数据中心副本</div>
+            <div class="n-d">同一数据在多个数据中心各保存一份</div>
+          </div>
+          <div class="arrow" aria-hidden="true"><span>→</span></div>
+          <div class="node star">
+            <div class="n-ill">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="20" y="5" width="9" height="5" rx="2" fill="#ffffff" stroke="#1a2420" stroke-width="2"/>
+                <path d="M12 13 h24" stroke="#1a2420" stroke-width="3" stroke-linecap="round"/>
+                <path d="M15 13 h18 l-2 22 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4 z" fill="#dfe8e3" stroke="#1a2420" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M21 19 v13 M27 19 v13" stroke="#aebfb6" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="n-t">删除文件</div>
+            <div class="n-d">删除同步到所有副本，空间随之释放</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECAP -->
+  <section>
+    <div class="sec-head">
+      <div class="sec-num">✓</div>
+      <div>
+        <h2>要点汇总</h2>
+        <p>以上五部分内容的要点如下。</p>
+      </div>
+    </div>
+    <div class="recap">
+      <div class="recap-item"><div class="n">1</div><p><b>授权与额度</b>桌面版 App 的系统权限授予 App 本身；用量额度按账号计算，更换账号即使用新账号的额度，本地文件与进度不受影响。</p></div>
+      <div class="recap-item"><div class="n">2</div><p><b>虚拟机的来源</b>云端电脑是虚拟机，由物理服务器划分产生，按需分配，使用结束后回收并清除数据，再分配给其他用户。</p></div>
+      <div class="recap-item"><div class="n">3</div><p><b>文件的存放位置</b>文件保存在持久化存储中，不随虚拟机回收；本账户的存储空间为 150 GB。</p></div>
+      <div class="recap-item"><div class="n">4</div><p><b>算力与存储</b>算力是 CPU/GPU 的计算能力，用量额度限制的是算力消耗；存储由硬盘提供，容量可通过增加硬盘扩展。</p></div>
+      <div class="recap-item" style="grid-column:1/-1"><div class="n">5</div><p><b>副本与删除</b>数据在多个数据中心保存副本，用于应对机房故障；用户删除文件时，所有副本同步删除，空间随之释放。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="box">内容来源：2026 年 12 月 13 日的一次对话记录，主题为整理存储过程中涉及的云端电脑与存储问题</span>
+  </footer>
+
+</div>
+</body>
+</html>
