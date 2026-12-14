@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>街边商铺投诉与查处指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#16202a; --muted:#5a6b7a;
+  --line:#d7e0e7; --accent:#0f5e6b; --accent-soft:#e3eff1; --red:#b3261e; --red-soft:#fbeae8;
+  --amber:#8a5a00; --amber-soft:#faf0da; --num:#0f5e6b;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e141a;--surface:#16202a;--surface2:#1c2a37;--ink:#e8eff4;--muted:#9db0bf;--line:#2c3d4d;
+  --accent:#5fc4d4;--accent-soft:#17333b;--red:#ff9d94;--red-soft:#3a1f1d;--amber:#f0c36d;--amber-soft:#372c14;--num:#5fc4d4;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+a{color:var(--accent)}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 72px}
+
+/* header */
+header{padding:44px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--muted);margin:0 0 10px}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;font-size:clamp(28px,5.4vw,42px);
+  line-height:1.3;margin:0 0 12px}
+.sub{color:var(--muted);margin:0;max-width:44em}
+.meta{margin-top:18px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;font-size:14px;color:var(--muted)}
+.meta strong{color:var(--ink)}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 10px;margin-top:20px;
+  border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14px}
+nav.toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* sections */
+section{margin-top:44px;scroll-margin-top:76px}
+h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;font-weight:700;line-height:1.4;
+  margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+h2 .no{color:var(--accent);font-size:18px;font-family:"Noto Sans SC",sans-serif;font-weight:700;flex:none}
+.lede{color:var(--muted);margin:0 0 18px}
+h3{font-size:17px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:8px 0;padding-left:1.4em}
+li{margin:5px 0}
+small{color:var(--muted)}
+
+/* hotline strip */
+.hotlines{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 4px}
+.hotline{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.hotline .n{font-size:30px;font-weight:700;letter-spacing:.02em;color:var(--num);line-height:1.2}
+.hotline .t{font-weight:700;margin-top:2px}
+.hotline .d{font-size:14px;color:var(--muted);line-height:1.6}
+@media(max-width:640px){.hotlines{grid-template-columns:1fr}}
+
+/* tables */
+.tablewrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface2);font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td .big{font-size:19px;font-weight:700;color:var(--num);white-space:nowrap}
+tr.emerg td:first-child{color:var(--red);font-weight:700}
+@media(max-width:680px){
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:3px 14px}
+  td::before{content:attr(data-label);display:block;font-size:12px;letter-spacing:.08em;color:var(--muted);margin-bottom:1px}
+  td:first-child::before{display:none}
+  td:first-child{font-weight:700;font-size:16px}
+}
+
+/* callouts */
+.note{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0;background:var(--surface)}
+.note .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;padding:1px 8px;
+  border-radius:4px;margin-bottom:6px;background:var(--accent-soft);color:var(--accent)}
+.note.warn{background:var(--amber-soft);border-color:transparent}
+.note.warn .tag{background:transparent;color:var(--amber);padding-left:0}
+.note p{margin:4px 0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:18px 0}
+.step{position:relative;background:var(--surface);border:1px solid var(--line);padding:14px 14px 12px}
+.step:first-child{border-radius:12px 0 0 12px}
+.step:last-child{border-radius:0 12px 12px 0}
+.step+.step{border-left:none}
+.step .sn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:700;font-size:14px;margin-bottom:8px}
+@media(prefers-color-scheme:dark){.step .sn{color:#0e141a}}
+.step h4{margin:0 0 4px;font-size:15px}
+.step p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+.step:not(:last-child)::after{content:"›";position:absolute;right:-9px;top:16px;z-index:2;width:18px;height:18px;
+  display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--accent);
+  font-size:18px;font-weight:700;border-radius:50%}
+@media(max-width:760px){
+  .flow{grid-template-columns:1fr}
+  .step{border-radius:0}
+  .step:first-child{border-radius:12px 12px 0 0}
+  .step:last-child{border-radius:0 0 12px 12px}
+  .step+.step{border-left:1px solid var(--line);border-top:none}
+  .step:not(:last-child)::after{content:"⌄";right:auto;left:20px;top:auto;bottom:-10px}
+}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
+.check b{display:block;margin-bottom:2px}
+.check span{font-size:14px;color:var(--muted)}
+@media(max-width:640px){.check{grid-template-columns:1fr}}
+
+/* diagram */
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.65}
+figure svg{width:100%;height:auto;display:block}
+
+/* sources */
+.sources{list-style:none;padding:0;margin:14px 0;counter-reset:src}
+.sources li{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sources li:last-child{border-bottom:none}
+.sources a{display:inline-flex;align-items:center;min-height:32px;text-decoration:none}
+.sources a:hover{text-decoration:underline}
+.sources .host{color:var(--muted);font-size:13px;margin-left:8px;word-break:break-all}
+
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.law{white-space:nowrap}
+@media print{nav.toc{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">公开法规与政府公开信息整理</p>
+  <h1>街边商铺投诉与查处指南</h1>
+  <p class="sub">食品安全、消防安全及其他常见问题的投诉渠道、主管部门、处理时限与处罚档位。</p>
+  <div class="meta">
+    <strong>整理日期：</strong>2026 年 12 月 14 日。各地职责分工与行政处罚裁量基准存在差异，具体以属地主管部门的规定为准。本页为公开信息的整理，不构成法律意见。
+  </div>
+  <div class="hotlines" aria-label="非紧急投诉入口">
+    <div class="hotline"><div class="n">12315</div><div class="t">市场监管</div><div class="d">食品安全、证照、价格计量、消费纠纷的投诉与举报</div></div>
+    <div class="hotline"><div class="n">96119</div><div class="t">火灾隐患举报</div><div class="d">消防设施、疏散通道等火灾隐患举报（部分城市已并入 12345）</div></div>
+    <div class="hotline"><div class="n">12345</div><div class="t">政务服务热线</div><div class="d">分不清主管部门时由此转办；多个问题可一次反映、由平台分派</div></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <ul>
+    <li><a href="#s1">一、紧急情况</a></li>
+    <li><a href="#s2">二、食品安全</a></li>
+    <li><a href="#s3">三、没有发票</a></li>
+    <li><a href="#s4">四、消防安全</a></li>
+    <li><a href="#s5">五、其他角度</a></li>
+    <li><a href="#s6">六、低矮斜顶隔间</a></li>
+    <li><a href="#s7">七、处罚档位</a></li>
+    <li><a href="#s8">八、投诉材料</a></li>
+    <li><a href="#s9">九、来源</a></li>
+  </ul>
+</nav>
+
+<section id="s1">
+  <h2><span class="no">一</span>紧急情况</h2>
+  <p class="lede">正在发生、危及人身安全的情形，先拨打紧急电话；非紧急问题通过上方三个入口反映。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>情形</th><th>电话</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr class="emerg"><td>火灾、被困、需要救援</td><td data-label="电话"><span class="big">119</span></td><td data-label="说明">消防救援</td></tr>
+      <tr class="emerg"><td>食物中毒症状较重</td><td data-label="电话"><span class="big">120</span></td><td data-label="说明">持续呕吐腹泻、发热、脱水等；或直接前往医院就医</td></tr>
+      <tr class="emerg"><td>治安问题</td><td data-label="电话"><span class="big">110</span></td><td data-label="说明">打架斗殴、人身威胁等</td></tr>
+      <tr class="emerg"><td>明显燃气泄漏</td><td data-label="电话"><span class="big">抢修 / 119</span></td><td data-label="说明">先撤离至安全区域，再拨打燃气公司抢修电话或 119</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s2">
+  <h2><span class="no">二</span>食品安全投诉</h2>
+  <p class="lede">主管部门为市场监督管理局。《食品安全法》第 12 条规定，任何组织或者个人有权举报食品安全违法行为。</p>
+  <h3>投诉举报渠道</h3>
+  <ul>
+    <li>电话 <strong>12315</strong>（市场监管投诉举报热线）；</li>
+    <li>微信、支付宝中的「12315」小程序；</li>
+    <li>全国 12315 平台 <a href="https://www.12315.cn" target="_blank" rel="noopener">12315.cn</a>，可在线提交并上传证据材料。</li>
+  </ul>
+  <p>占道经营、无证摆摊、油烟噪音扰民等问题，分别由城市管理综合执法等部门处理，可拨打 12345 转办。</p>
+
+  <h3>食用后出现腹泻等症状的处理顺序</h3>
+  <div class="flow" role="list" aria-label="食用后出现症状的处理流程">
+    <div class="step" role="listitem"><span class="sn">1</span><h4>就医</h4><p>保留挂号记录、病历、检验报告、医疗费发票；请医生将进食史记入病历。</p></div>
+    <div class="step" role="listitem"><span class="sn">2</span><h4>固定证据</h4><p>小票或支付记录；问题食品实物与包装冷藏封存；拍摄现场照片。</p></div>
+    <div class="step" role="listitem"><span class="sn">3</span><h4>与经营者协商</h4><p>提出具体诉求，协商过程保留文字记录。</p></div>
+    <div class="step" role="listitem"><span class="sn">4</span><h4>12315 投诉举报</h4><p>提交证据与诉求，由市场监管部门受理、调解或查处。</p></div>
+    <div class="step" role="listitem"><span class="sn">5</span><h4>调解或诉讼</h4><p>调解不成的，可向人民法院起诉；金额较小的可适用小额诉讼程序。</p></div>
+  </div>
+  <p>症状较重，或多人同时出现相似症状时，医疗机构通常按食物中毒流程上报卫生健康、疾病预防控制部门介入调查。</p>
+
+  <h3>赔偿依据</h3>
+  <p>《食品安全法》第 148 条：生产不符合食品安全标准的食品或者经营明知是不符合食品安全标准的食品，消费者除要求赔偿损失外，还可以向生产者或者经营者要求支付<strong>价款十倍或者损失三倍的赔偿金</strong>；增加赔偿的金额不足 1000 元的，为 1000 元。医疗费、误工费、护理费、交通费、营养费等，可凭病历与票据一并主张。</p>
+
+  <h3>处理时限</h3>
+  <p>依据《市场监督管理投诉举报处理暂行办法》，市场监管部门自收到投诉之日起 <strong>7 个工作日内</strong>作出受理或者不予受理的决定；受理后组织调解，一般在 <strong>45 个工作日内</strong>完成，检测、鉴定等时间不计入。</p>
+</section>
+
+<section id="s3">
+  <h2><span class="no">三</span>没有发票的处理</h2>
+  <h3>消费凭证的替代证据</h3>
+  <p>发票是消费凭证的一种。微信、支付宝支付记录的账单详情页包含收款方名称、交易时间与金额，可作为消费凭证使用。投诉时可组合提交以下材料：</p>
+  <ul class="check">
+    <li><b>支付记录截图</b><span>截取账单详情页，含收款方名称、时间、金额</span></li>
+    <li><b>摊位或店铺照片</b><span>招牌、全景、具体位置（门牌、路口等参照物）、营业时间</span></li>
+    <li><b>价目表照片</b><span>记录所购食品的价格标示</span></li>
+    <li><b>问题食品</b><span>照片、实物与包装（冷藏封存）</span></li>
+    <li><b>就医记录</b><span>病历、检验报告、医疗费发票（如有）</span></li>
+  </ul>
+  <p>通过 12315 投诉时说明未取得发票，并提交上述替代证据，不影响受理。</p>
+
+  <h3>要求开具发票</h3>
+  <p>《消费者权益保护法》第 22 条规定，经营者提供商品或者服务，应当按照国家有关规定或者商业惯例向消费者出具购货凭证或者服务单据；消费者索要购货凭证、服务单据的，经营者必须出具。消费后也可要求补开。</p>
+  <p>经营者拒绝开具的，可向税务部门反映：拨打 <strong>12366</strong>（纳税服务热线），或通过电子税务局在线举报并上传付款记录。应当开具而未开具发票的，由税务机关责令改正，可以处 <strong>1 万元以下罚款</strong>（《发票管理办法》第 33 条）。</p>
+
+  <h3>无证流动摊贩</h3>
+  <p>无营业执照、无食品经营许可的流动摊贩无法开具发票，其经营行为本身属于无证经营：食品安全问题拨打 12315，占道经营问题拨打 12345 转城市管理部门处理。维权证据仍以支付记录、照片与就医记录为主。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="no">四</span>消防安全投诉与查处</h2>
+  <p class="lede">主管部门为属地消防救援机构，区县消防救援大队负责消防监督检查。应急管理部门负责安全生产综合监管；建设工程消防设计审查、消防验收由住房和城乡建设部门负责。</p>
+
+  <h3>举报渠道</h3>
+  <ul>
+    <li>拨打 <strong>96119</strong> 火灾隐患举报热线，或 <strong>12345</strong> 政务服务热线；也可直接到属地消防救援大队举报。部分城市 96119 已并入 12345，或双线并行。</li>
+    <li>可以匿名举报；留有联系方式的，可收到核查处理情况反馈。</li>
+    <li>部分城市对消防举报设有奖励制度，具体以当地规定为准。</li>
+  </ul>
+
+  <h3>公众聚集场所的开业前检查</h3>
+  <p>《消防法》第 15 条：公众聚集场所在投入使用、营业前，建设单位或者使用单位应当向场所所在地的县级以上地方人民政府消防救援机构申请消防安全检查（实行告知承诺管理）。建筑面积 <strong>300 平方米以上（含）</strong>的饭店、餐饮场所属于公众聚集场所，未经许可不得营业。建筑面积 300 平方米以下的小型餐饮场所不强制开业前检查，但日常消防监督检查同样适用。</p>
+
+  <h3>餐饮场所常见火灾隐患（列举）</h3>
+  <ul>
+    <li>疏散通道、安全出口被桌椅、货物占用或堵塞，安全出口上锁；</li>
+    <li>灭火器缺失、过期、压力不足，消火栓被遮挡或无水；</li>
+    <li>室内大量存放液化气罐；</li>
+    <li>油烟管道油垢堆积、长期未清洗；</li>
+    <li>私拉乱接电线，大功率设备串联使用插线板；</li>
+    <li>应急照明、疏散指示标志损坏或缺失；</li>
+    <li>厨房与就餐区未作防火分隔；</li>
+    <li>装修使用易燃材料。</li>
+  </ul>
+
+  <h3>核查时限</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>举报内容</th><th>核查时限</th></tr></thead>
+    <tbody>
+      <tr><td>占用、堵塞、封闭疏散通道、安全出口，或擅自停用消防设施</td><td data-label="核查时限"><strong>24 小时内</strong>核查</td></tr>
+      <tr><td>其他火灾隐患或消防违法行为</td><td data-label="核查时限"><strong>3 个工作日内</strong>核查</td></tr>
+    </tbody>
+  </table></div>
+  <p>核查处理情况应告知举报人。</p>
+
+  <h3>处罚档位</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>情形</th><th>处理</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>消防设施停用，占用、堵塞疏散通道等</td><td data-label="处理">责令改正；单位处 <strong>5000 元以上 5 万元以下</strong>罚款；拒不改正的强制执行</td><td data-label="依据"><span class="law">《消防法》第 60 条</span></td></tr>
+      <tr><td>公众聚集场所未经许可擅自营业，或核查发现与承诺内容不符</td><td data-label="处理">责令停止使用、停产停业，并处 <strong>3 万元以上 30 万元以下</strong>罚款</td><td data-label="依据"><span class="law">《消防法》第 58 条</span></td></tr>
+      <tr><td>重大火灾隐患，不及时消除可能严重威胁公共安全</td><td data-label="处理">对危险部位或场所<strong>临时查封</strong></td><td data-label="依据"><span class="law">《消防法》第 54 条</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>不予处罚的情形</h3>
+  <p>依据《行政处罚法》第 33 条及各地消防行政处罚裁量基准：</p>
+  <ul>
+    <li><strong>轻微不罚</strong>：违法行为轻微并及时改正、没有造成危害后果的，不予行政处罚；</li>
+    <li><strong>首违不罚</strong>：初次违法、危害后果轻微并在规定期限内改正的，可以不予行政处罚；</li>
+    <li>小微企业非重大火灾隐患首次免罚，个体工商户可参照执行（以各地裁量基准为准）。</li>
+  </ul>
+  <p>适用不予处罚的，消防救援机构下达责令改正文书，或口头责令改正。</p>
+</section>
+
+<section id="s5">
+  <h2><span class="no">五</span>其他投诉角度</h2>
+  <p class="lede">一家餐饮店铺的经营各环节分别对应不同主管部门。下表按角度列出主管部门、渠道与主要依据。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>角度</th><th>主管部门 / 渠道</th><th>主要内容与依据</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>证照资质</td>
+        <td data-label="主管部门 / 渠道">市场监管 · 12315</td>
+        <td data-label="主要内容与依据">营业执照、食品经营许可证是否齐全、过期，是否超范围经营，登记地址与实际经营地址是否一致，从业人员健康证明是否齐全。无食品经营许可从事经营的，依据《食品安全法》第 122 条，没收违法所得和用于违法生产经营的工具、设备、原料等物品；货值金额不足 1 万元的，处 <strong>5 万元以上 10 万元以下</strong>罚款；货值金额 1 万元以上的，处货值金额 <strong>10 倍以上 20 倍以下</strong>罚款。</td>
+      </tr>
+      <tr>
+        <td>油烟、噪音扰民</td>
+        <td data-label="主管部门 / 渠道">生态环境或城市管理综合执法（各地分工不一）· 12345 派单</td>
+        <td data-label="主要内容与依据">《大气污染防治法》第 118 条：未安装油烟净化设施、不正常使用油烟净化设施或者未采取其他油烟净化措施、超过排放标准排放油烟的，责令改正，处 <strong>5000 元以上 5 万元以下</strong>罚款；拒不改正的，责令停业整治。在居民住宅楼、未配套设立专用烟道的商住综合楼、商住综合楼内与居住层相邻的商业楼层内新建、改建、扩建产生油烟、异味、废气的餐饮服务项目，拒不改正的，予以关闭，并处 <strong>1 万元以上 10 万元以下</strong>罚款。在禁止的时段和区域内露天烧烤食品或者为露天烧烤食品提供场地的，没收烧烤工具和违法所得，并处 <strong>500 元以上 2 万元以下</strong>罚款。</td>
+      </tr>
+      <tr>
+        <td>燃气安全</td>
+        <td data-label="主管部门 / 渠道">住建 / 城管燃气管理 · 12345</td>
+        <td data-label="主要内容与依据">液化气瓶来源是否合规、是否超期未检，软管老化，私自改装燃气管道，未安装燃气报警器等。</td>
+      </tr>
+      <tr>
+        <td>价格计量与消费欺诈</td>
+        <td data-label="主管部门 / 渠道">市场监管 · 12315</td>
+        <td data-label="主要内容与依据">不明码标价、价外加价、计量器具不准确、虚假宣传、预付卡退卡纠纷等。</td>
+      </tr>
+      <tr>
+        <td>房屋与市容</td>
+        <td data-label="主管部门 / 渠道">住建 / 城管 · 12345</td>
+        <td data-label="主要内容与依据">违章搭建、拆改房屋结构、占道经营、招牌未经审批或破损存在坠落隐患、污水与厨余垃圾乱倒等。</td>
+      </tr>
+      <tr>
+        <td>治安</td>
+        <td data-label="主管部门 / 渠道">公安 · 110 / 辖区派出所</td>
+        <td data-label="主要内容与依据">深夜聚众喧哗、打架斗殴、向未成年人售酒等。</td>
+      </tr>
+      <tr>
+        <td>税务</td>
+        <td data-label="主管部门 / 渠道">税务部门 · 12366</td>
+        <td data-label="主要内容与依据">拒绝开具发票，见第三节。</td>
+      </tr>
+      <tr>
+        <td>劳动用工</td>
+        <td data-label="主管部门 / 渠道">人力资源和社会保障 · 12333</td>
+        <td data-label="主要内容与依据">拖欠工资、雇佣童工等。</td>
+      </tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s6">
+  <h2><span class="no">六</span>低矮斜顶隔间作就餐区的问题</h2>
+  <p class="lede">情形描述：店铺门面内私自开出一间三角形、低矮、顶部为斜面的空间，摆放桌椅供顾客就餐（烧烤）。以下按规范条文逐项列出。</p>
+
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-label="斜面顶部隔间剖面示意图：净高自一侧向另一侧递减，2.4 米与 1.2 米标线示意">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="currentColor" stroke-width="1" opacity=".25"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)">
+        <!-- room outline: sloped ceiling -->
+        <path d="M90 260 L90 70 L610 210 L610 260 Z" fill="var(--accent-soft)" stroke="var(--accent)"/>
+        <!-- floor -->
+        <line x1="60" y1="260" x2="700" y2="260" stroke-width="3"/>
+        <!-- 2.4m line -->
+        <line x1="90" y1="116" x2="610" y2="116" stroke="var(--amber)" stroke-dasharray="6 5"/>
+        <!-- 1.2m line -->
+        <line x1="90" y1="188" x2="610" y2="188" stroke="var(--red)" stroke-dasharray="6 5"/>
+        <!-- tables -->
+        <g stroke-width="2">
+          <path d="M150 260 v-34 h70 v34 M150 226 h70"/>
+          <path d="M300 260 v-34 h70 v34"/>
+          <path d="M450 260 v-34 h70 v34"/>
+        </g>
+        <!-- person -->
+        <circle cx="255" cy="176" r="11"/>
+        <path d="M255 187 v42 M255 200 l-16 14 M255 200 l16 14 M255 229 l-14 31 M255 229 l14 31"/>
+        <!-- dimension arrows right -->
+        <path d="M650 260 V70 M642 78 l8 -8 8 8 M642 252 l8 8 8 -8" stroke="var(--muted)"/>
+      </g>
+      <g font-size="21" fill="var(--muted)" font-family="inherit">
+        <text x="96" y="106">2.4 米标线</text>
+        <text x="96" y="178" fill="var(--red)">1.2 米标线</text>
+        <text x="350" y="105" fill="var(--ink)">斜面顶部</text>
+        <text x="150" y="292">桌椅</text>
+        <text x="452" y="292">低侧</text>
+        <text x="658" y="170">高侧</text>
+      </g>
+    </svg>
+    <figcaption>图：斜面顶部隔间剖面示意。净高自高侧向低侧递减；2.4 米为夹层就餐区最低净高标线，1.2 米以下部位不计入使用面积。标线位置按比例示意，不代表具体场所的实测数值，实际净高以现场测量为准。</figcaption>
+  </figure>
+
+  <h3>净高</h3>
+  <p>《饮食建筑设计标准》JGJ 64-2017 第 4.2.1 条：就餐区室内净高不应低于 <strong>2.6 米</strong>，设置集中空调时不应低于 <strong>2.4 米</strong>；夹层就餐区最低净高不应低于 2.4 米。斜面顶部空间的净高随位置变化，最低处位于低侧。另按建筑面积计算规范，净高低于 1.2 米的部位不计入使用面积，净高在 1.2 米至 2.1 米之间的部位按一半计入。</p>
+
+  <h3>通风</h3>
+  <p>JGJ 64-2017 第 4.2.2 条：就餐区应有良好的采光和通风，自然通风开口面积不应小于地面面积的 <strong>1/16</strong>；无自然通风的，应设置机械通风排气设施。在低矮、通风不良的空间内使用炭火或燃气烧烤，存在一氧化碳积聚的风险。</p>
+
+  <h3>疏散</h3>
+  <p>层高较低时，火灾烟气积聚、下沉较快，人员疏散可用时间相应缩短；出入口单一、桌椅挤占通道时，疏散条件受限。斜面顶部下，烟气沿斜面流动并积聚，低侧人员头部更接近烟气层。</p>
+
+  <h3>许可与搭建</h3>
+  <ul>
+    <li>实际就餐面积超出食品经营许可、消防许可核定范围的，涉及许可事项变更；</li>
+    <li>私自搭建夹层、隔断的，涉及违章搭建与楼板荷载，由住建、城管部门处理；</li>
+    <li>楼梯下方空间改作就餐区的，涉及疏散楼梯的防火分隔与畅通；</li>
+    <li>阁楼层改作就餐区的，涉及擅自改变建筑使用功能。</li>
+  </ul>
+
+  <h3>附带情形：隔间用于住宿（「三合一」场所）</h3>
+  <p>如该类隔间用于住宿，属于住宿与经营混合设置、且未有效防火分隔的「三合一」场所。《消防法》第 19 条规定：生产、储存、经营易燃易爆危险物品的场所不得与居住场所设置在同一建筑物内，并应当与居住场所保持安全距离；其他生产、储存、经营场所与居住场所设置在同一建筑物内的，应当符合国家工程建设消防技术标准。合规条件通常包括防火墙与耐火楼板完全分隔、乙级防火门、住宿区独立疏散出口。各地将沿街商铺「三合一」违规住人列为排查整治重点：具备改造条件的限期整改，不具备改造条件的清空住人；重大隐患拒不整改的，由消防救援机构处罚。</p>
+
+  <h3>顾客碰撞受伤</h3>
+  <p>顾客在低矮斜面空间内起身碰撞受伤的，涉及经营者的安全保障义务（《民法典》第 1198 条：经营场所的经营者、管理者未尽到安全保障义务，造成他人损害的，应当承担侵权责任）。</p>
+</section>
+
+<section id="s7">
+  <h2><span class="no">七</span>第六节情形的处罚档位</h2>
+  <p class="lede">同一情形可按不同定性处理，实际结果取决于定性、场所面积、是否首次违法及整改情况。</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>定性</th><th>处理</th><th>罚款区间</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>首次查出、配合整改</td>
+        <td data-label="处理">责令停止使用该隔间就餐，限期恢复原状</td>
+        <td data-label="罚款区间">可不予罚款</td>
+        <td data-label="说明">适用轻微不罚、首违不罚的，可不予处罚。食品许可方面，违法行为轻微、未造成危害后果的，可从轻、减轻或不予处罚（《食品经营许可和备案管理办法》第 52 条）。恢复原状的费用由经营者承担。</td>
+      </tr>
+      <tr>
+        <td>消防定性（疏散、设施问题）</td>
+        <td data-label="处理">责令改正；拒不改正的强制执行</td>
+        <td data-label="罚款区间">单位 <strong>5000 元至 5 万元</strong></td>
+        <td data-label="说明">《消防法》第 60 条。整店建筑面积 300 平方米以上、实际经营情况与消防许可承诺不符的，可适用第 58 条：停业并处 3 万元至 30 万元罚款；该档位通常针对整店，单间问题一般先责令整改，拒不整改的升级处理。</td>
+      </tr>
+      <tr>
+        <td>违章搭建定性</td>
+        <td data-label="处理">尚可采取改正措施的，限期改正；无法改正的，限期拆除</td>
+        <td data-label="罚款区间">工程造价的 <strong>5% 至 10%</strong>；不能拆除的没收实物或违法收入，可并处造价 10% 以下罚款</td>
+        <td data-label="说明">《城乡规划法》第 64 条。罚款基数为该搭建工程的造价；拆除与恢复原状为主要处理内容。</td>
+      </tr>
+      <tr>
+        <td>食品许可定性</td>
+        <td data-label="处理">经营布局、面积等事项变化未申请变更的，责令限期改正</td>
+        <td data-label="罚款区间">逾期不改的，<strong>1000 元至 1 万元</strong></td>
+        <td data-label="说明">《食品经营许可和备案管理办法》第 52 条。许可事项变化未依法变更的，依照《食品安全法》第 122 条处罚；情节轻微的，可从轻、减轻或不予处罚。</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <div class="note warn">
+    <span class="tag">说明</span>
+    <p>拒不整改、重复违法，或顺带查出整店无证经营的，适用更高档位处理，包括停业、临时查封等措施。</p>
+  </div>
+</section>
+
+<section id="s8">
+  <h2><span class="no">八</span>投诉材料与表述要点</h2>
+  <p class="lede">投诉举报时说清四件事，受理与核查的效率相应提高。</p>
+  <ul class="check">
+    <li><b>1. 哪家店</b><span>店铺名称与具体地址</span></li>
+    <li><b>2. 什么问题</b><span>问题内容、发生时间、具体位置（如隔间在店内的位置、顶部为斜面、最低处净高情况）</span></li>
+    <li><b>3. 有什么证据</b><span>照片、票据或支付记录、病历等；照片可包括隔间入口与内部全景、人员站立与顶部的高度对比、桌椅布局与通道宽度、通风口或排风设备情况</span></li>
+    <li><b>4. 具体诉求</b><span>退款赔偿、责令整改、依法查处等</span></li>
+  </ul>
+  <ul>
+    <li>在公共区域拍照、录像留证；不擅自进入后厨、隔间内部等非公共区域，不与经营者发生冲突。</li>
+    <li>举报内容应基于亲眼所见的事实，不夸大、不虚构。</li>
+    <li>多个问题可通过 12345 一次反映，由平台分派至各主管部门；12315 处理证照、食品、价格问题，96119 处理消防隐患，12366 处理发票问题。</li>
+  </ul>
+</section>
+
+<section id="s9">
+  <h2><span class="no">九</span>来源</h2>
+  <p class="lede">以下为本页整理所依据的公开法规与政府公开信息。</p>
+  <ol class="sources">
+    <li><a href="https://sfj.beijing.gov.cn/sfj/sfdt/fzxc74/543376070/" target="_blank" rel="noopener">北京市司法局《专「暑」说法：美食篇》</a><span class="host">食品安全维权、12315 渠道、《食品安全法》第 148 条 · sfj.beijing.gov.cn</span></li>
+    <li><a href="https://js.119.gov.cn/202501/e69f000763074b67b06e688da1c1a17a_c_8ed8794f5ef542c78fe5.html" target="_blank" rel="noopener">江苏省消防救援总队《公众聚集场所投入使用、营业前消防安全检查办事指南》</a><span class="host">js.119.gov.cn</span></li>
+    <li><a href="https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/spaql/202006/t20200618_1927794.html" target="_blank" rel="noopener">北京市市场监督管理局《中华人民共和国食品安全法》</a><span class="host">scjgj.beijing.gov.cn</span></li>
+    <li><a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202312/t20231222_3508160.html" target="_blank" rel="noopener">《食品经营许可和备案管理办法》（国家市场监督管理总局令第 78 号）</a><span class="host">beijing.gov.cn</span></li>
+    <li><a href="http://www.gd.gov.cn/zwgk/wjk/zcfgk/content/post_2531700.html" target="_blank" rel="noopener">广东省人民政府《中华人民共和国城乡规划法》</a><span class="host">gd.gov.cn</span></li>
+    <li><a href="https://www.yueyang.gov.cn/gfxwj/20052/content_2015887.html" target="_blank" rel="noopener">岳阳市《消防安全领域举报投诉管理办法》</a><span class="host">举报核查时限 · yueyang.gov.cn</span></li>
+    <li><a href="https://www.xp.gov.cn/xp/c133846/202610/8c07b160bd494d558782d4e0b236f966.shtml" target="_blank" rel="noopener">湖南省消防救援局行政处罚裁量权基准</a><span class="host">轻微不罚、首违不罚 · xp.gov.cn</span></li>
+    <li><a href="https://www.pes.gov.cn/info/19061/1781412.htm" target="_blank" rel="noopener">普洱市人民政府《噪声污染防治法》《大气污染防治法》部分条款部门职责分工</a><span class="host">含第 118 条油烟处罚 · pes.gov.cn</span></li>
+    <li><a href="https://www.yishu.pro/159.html" target="_blank" rel="noopener">《饮食建筑设计标准》JGJ 64-2017 条文转引</a><span class="host">yishu.pro</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>本页为公开法规与政府公开信息的整理，不构成法律意见；地方执行口径以属地主管部门规定为准。整理日期：2026 年 12 月 14 日。</p>
+</footer>
+
+</div>
+</body>
+</html>
