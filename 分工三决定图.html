@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>分工三决定图</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f2f5f3;
+    --bg2:#e9efec;
+    --paper:#fcfdfc;
+    --ink:#17251f;
+    --ink2:#43544c;
+    --ink3:#75847c;
+    --line:#d5ded9;
+    --mint:#0da37e;
+    --mint-deep:#07755c;
+    --mint-soft:#d9f3e8;
+    --mint-pale:#eefaf4;
+    --amber:#c07f13;
+    --amber-soft:#fbf0d3;
+    --slate:#5b6b62;
+    --slate-soft:#e6ebe8;
+    --rose:#b85450;
+    --radius:18px;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 420px at 85% -80px, #d9f3e8 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ max-width:1060px; margin:0 auto; padding:28px 20px 56px; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:26px 0 8px; }
+  .hero-quote{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(1.65rem, 4.6vw, 2.7rem);
+    line-height:1.45; font-weight:700; letter-spacing:.01em;
+    margin:0 0 10px; max-width:22em;
+  }
+  .hero-quote em{ font-style:normal; color:var(--mint-deep); box-shadow:inset 0 -0.42em 0 var(--mint-soft); padding:0 .06em; }
+  .hero-sub{ color:var(--ink2); font-size:1.02rem; max-width:40em; margin:0; }
+  .hero-flow{
+    display:flex; align-items:stretch; gap:0; margin:26px 0 6px;
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .hero-flow .step{ flex:1; padding:16px 18px 14px; }
+  .hero-flow .step + .step{ border-left:1px dashed var(--line); }
+  .hero-flow .k{ font-size:.82rem; color:var(--ink3); margin-bottom:2px; }
+  .hero-flow .v{ font-weight:700; font-size:1.06rem; }
+  .hero-flow .v span{ color:var(--mint-deep); }
+  .hero-flow .arrow{ align-self:center; color:var(--mint); font-weight:700; padding:0 2px; font-size:1.1rem; }
+
+  /* ---------- sections ---------- */
+  section.chapter{
+    margin-top:34px; background:var(--paper); border:1px solid var(--line);
+    border-radius:22px; padding:26px 26px 24px;
+  }
+  .ch-head{ display:flex; gap:16px; align-items:flex-start; margin-bottom:6px; }
+  .ch-num{
+    flex:none; width:46px; height:46px; border-radius:14px;
+    background:var(--ink); color:#eafff6; display:grid; place-items:center;
+    font-family:Georgia,serif; font-size:1.25rem; font-weight:700;
+  }
+  .ch-head h2{ margin:0; font-size:clamp(1.25rem,3vw,1.6rem); line-height:1.35; }
+  .ch-head h2 b{ color:var(--mint-deep); }
+  .ch-head p{ margin:4px 0 0; color:var(--ink2); font-size:.97rem; max-width:44em; }
+  .fig{ margin-top:18px; background:var(--mint-pale); border:1px solid #dcebe3; border-radius:16px; padding:20px; }
+  .fig.plain{ background:#f7f9f7; }
+  .cap{ margin-top:12px; color:var(--ink2); font-size:.93rem; }
+  .cap b{ color:var(--ink); }
+
+  /* section 1 : splitting */
+  .split-stage{ display:grid; grid-template-columns:200px 1fr; gap:20px; align-items:start; }
+  .whole{
+    background:var(--ink); color:#eafff6; border-radius:14px; padding:16px;
+    min-height:196px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .whole .t{ font-weight:700; font-size:1.05rem; }
+  .whole .d{ color:#b9cec4; font-size:.85rem; margin-top:6px; }
+  .whole .foot{ font-size:.8rem; color:#8fb3a4; border-top:1px dashed #3d554a; padding-top:10px; margin-top:14px; }
+  .tiles{ display:grid; gap:6px; min-height:196px; align-content:start; transition:all .25s ease; }
+  .tile{
+    background:#fff; border:1.5px solid var(--mint); border-radius:9px;
+    padding:7px 9px; font-size:.8rem; font-weight:600; color:var(--ink);
+    display:flex; align-items:center; gap:6px; min-height:38px;
+  }
+  .tile i{ flex:none; width:8px; height:8px; border-radius:50%; background:var(--mint); }
+  .tile small{ display:block; font-weight:400; color:var(--ink3); font-size:.72rem; }
+  .ctl{ margin-top:18px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 12px; }
+  .ctl label{ font-weight:700; font-size:.95rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .ctl label output{ color:var(--mint-deep); }
+  input[type="range"]{ width:100%; accent-color:var(--mint); height:36px; cursor:pointer; }
+  .scale{ display:flex; justify-content:space-between; color:var(--ink3); font-size:.8rem; margin-top:-4px; }
+  .stage-note{ margin-top:12px; font-size:.95rem; color:var(--ink2); background:var(--mint-pale); border-radius:10px; padding:10px 14px; }
+  .stage-note b{ color:var(--mint-deep); }
+
+  /* section 2 : distribution */
+  .scene-tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+  .scene-tabs button{
+    border:1.5px solid var(--line); background:#fff; color:var(--ink2);
+    border-radius:999px; padding:8px 18px; font-size:.93rem; font-weight:600; cursor:pointer; min-height:40px;
+    font-family:inherit;
+  }
+  .scene-tabs button[aria-pressed="true"]{ background:var(--ink); color:#eafff6; border-color:var(--ink); }
+  .dist{ display:grid; grid-template-columns:150px 34px 1fr; gap:0 6px; align-items:stretch; }
+  .dist-source{
+    background:var(--ink); color:#eafff6; border-radius:14px; padding:14px;
+    display:flex; flex-direction:column; justify-content:center; text-align:center;
+  }
+  .dist-source .big{ font-weight:700; font-size:1rem; line-height:1.4; }
+  .dist-source .sm{ color:#a9c4b8; font-size:.78rem; margin-top:4px; }
+  .dist-arrows{ display:flex; flex-direction:column; justify-content:space-around; align-items:center; color:var(--mint); font-size:1.15rem; font-weight:700; padding:8px 0; }
+  .dist-rows{ display:flex; flex-direction:column; gap:10px; }
+  .exec{ border-radius:14px; padding:13px 16px; border:1.5px solid; background:#fff; }
+  .exec.rule{ border-color:#e3c98a; background:#fffdf4; }
+  .exec.judge{ border-color:#8fd8c2; background:#f4fdf9; }
+  .exec.human{ border-color:#c3cec7; background:#f8faf8; }
+  .exec .who{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+  .exec .who .name{ font-weight:700; font-size:1rem; }
+  .tag{ font-size:.74rem; font-weight:700; border-radius:999px; padding:2px 10px; }
+  .tag.rule{ background:var(--amber-soft); color:var(--amber); }
+  .tag.judge{ background:var(--mint-soft); color:var(--mint-deep); }
+  .tag.human{ background:var(--slate-soft); color:var(--slate); }
+  .exec .why{ color:var(--ink2); font-size:.88rem; margin-top:2px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+  .chip{ font-size:.82rem; background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 10px; }
+  .exec.rule .chip{ border-color:#ecd9a4; }
+  .exec.judge .chip{ border-color:#a9e2cd; }
+  .legend{ display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; font-size:.87rem; color:var(--ink2); }
+  .legend span::before{ content:""; display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .legend .l-rule::before{ background:var(--amber); }
+  .legend .l-judge::before{ background:var(--mint); }
+  .legend .l-human::before{ background:var(--slate); }
+
+  /* section 3 : survival */
+  .surv-wrap{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 8px 2px; }
+  svg.surv{ width:100%; height:auto; display:block; }
+  .surv-legend{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .surv-card{ border-radius:14px; padding:14px 16px; }
+  .surv-card.live{ background:var(--mint-pale); border:1.5px solid #8fd8c2; }
+  .surv-card.die{ background:#faf6f5; border:1.5px solid #e3cfcc; }
+  .surv-card .h{ font-weight:700; display:flex; align-items:center; gap:8px; }
+  .surv-card .h::before{ content:""; width:22px; height:4px; border-radius:2px; }
+  .surv-card.live .h::before{ background:var(--mint); }
+  .surv-card.die .h::before{ background:var(--rose); }
+  .surv-card p{ margin:5px 0 0; color:var(--ink2); font-size:.9rem; }
+  .smith{ margin-top:14px; font-size:.93rem; color:var(--ink2); border-top:1px dashed var(--line); padding-top:12px; }
+  .smith b{ color:var(--ink); }
+
+  /* example strip */
+  .example{
+    margin-top:34px; border-radius:22px; padding:26px;
+    background:linear-gradient(135deg,#17352b,#1f4a3a); color:#eafff6;
+  }
+  .example h2{ margin:0 0 4px; font-size:1.3rem; }
+  .example .sub{ color:#a9cdbc; margin:0 0 18px; font-size:.95rem; }
+  .ex-track{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+  .ex-cell{ border-radius:14px; padding:15px 16px; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.16); }
+  .ex-cell.done{ border-color:#3ecfa5; }
+  .ex-cell.open{ border-style:dashed; border-color:rgba(255,255,255,.4); background:transparent; }
+  .ex-cell .st{ font-size:.8rem; letter-spacing:.04em; margin-bottom:4px; }
+  .ex-cell.done .st{ color:#5fe0b8; }
+  .ex-cell.open .st{ color:#cbb9a0; }
+  .ex-cell .tt{ font-weight:700; font-size:1.02rem; line-height:1.45; }
+  .ex-cell .dd{ color:#bcd6c9; font-size:.87rem; margin-top:5px; }
+  .ex-cell.open .dd{ color:#9db4a8; }
+  .example .verdict{ margin:18px 0 0; font-size:.98rem; color:#dff5ea; }
+  .example .verdict b{ color:#5fe0b8; }
+
+  /* closing */
+  .closing{ text-align:center; padding:44px 12px 8px; }
+  .closing .line{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(1.3rem,3.6vw,1.9rem); font-weight:700; line-height:1.55; margin:0 auto; max-width:26em;
+  }
+  .closing .line em{ font-style:normal; color:var(--mint-deep); box-shadow:inset 0 -0.42em 0 var(--mint-soft); padding:0 .06em; }
+  .closing .small{ color:var(--ink3); margin-top:12px; font-size:.9rem; }
+
+  @media (max-width:720px){
+    .wrap{ padding:18px 14px 44px; }
+    section.chapter{ padding:20px 16px; }
+    .fig{ padding:14px; }
+    .hero-flow{ flex-direction:column; }
+    .hero-flow .step + .step{ border-left:none; border-top:1px dashed var(--line); }
+    .hero-flow .arrow{ transform:rotate(90deg); padding:2px 0; align-self:flex-start; margin-left:18px; }
+    .split-stage{ grid-template-columns:1fr; }
+    .whole{ min-height:0; }
+    .tiles{ min-height:0; }
+    .dist{ grid-template-columns:1fr; gap:10px; }
+    .dist-arrows{ flex-direction:row; justify-content:center; padding:0; }
+    .dist-arrows span{ transform:rotate(90deg); }
+    .dist-arrows span:nth-child(1), .dist-arrows span:nth-child(3){ display:none; }
+    .surv-legend{ grid-template-columns:1fr; }
+    .ex-track{ grid-template-columns:1fr; }
+  }
+  @media print{
+    body{ background:#fff; }
+    .ctl{ display:none; }
+    section.chapter, .example{ break-inside:avoid; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Hero ===== -->
+  <header class="hero">
+    <p class="hero-quote">强模型决定活能<em>分多细</em>，场景决定<em>分给谁</em>，市场决定这种分工能<em>活多久</em>。</p>
+    <p class="hero-sub">一件活从「被切开」到「被分出去」再到「活下去」，中间隔着三道关。每道关由不同的东西说了算——搞混任何一道，都会把力气用错地方。下面逐关拆开看。</p>
+    <div class="hero-flow" aria-label="三道关总览">
+      <div class="step"><div class="k">第一关 · 粒度</div><div class="v"><span>强模型</span> → 切多细</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><div class="k">第二关 · 分配</div><div class="v"><span>场景</span> → 分给谁</div></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><div class="k">第三关 · 寿命</div><div class="v"><span>市场</span> → 活多久</div></div>
+    </div>
+  </header>
+
+  <!-- ===== 1. 强模型 → 分多细 ===== -->
+  <section class="chapter" id="ch1">
+    <div class="ch-head">
+      <div class="ch-num">1</div>
+      <div>
+        <h2>强模型决定：活能<b>分多细</b></h2>
+        <p>切分不是想切就能切。每一块切出去，都得有人能独立接住、做完、交付。模型越强，能可靠兜住的块越小、越多——粒度上限，是能力划的。</p>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="split-stage">
+        <div class="whole">
+          <div>
+            <div class="t">一整件活</div>
+            <div class="d">比如：把一本教材做成能听、能查、能自测的学习材料。</div>
+          </div>
+          <div class="foot">切分之前，它只能整块压在一个人（或一个模型）身上。</div>
+        </div>
+        <div class="tiles" id="tiles" aria-live="polite"></div>
+      </div>
+      <div class="ctl">
+        <label for="power">模型强度 <output id="powerOut">强 — 切成 12 块</output></label>
+        <input type="range" id="power" min="0" max="3" step="1" value="2" aria-label="模型强度，0 最弱，3 最强" />
+        <div class="scale"><span>弱</span><span>中</span><span>强</span><span>很强</span></div>
+        <div class="stage-note" id="stageNote"></div>
+      </div>
+    </div>
+    <p class="cap"><b>看点：</b>弱模型不是不想分工，是分了也没人接得住——块一切小，它自己就先乱了。强模型带来的第一件事不是「做得更快」，而是<b>分工第一次成为可能</b>。</p>
+  </section>
+
+  <!-- ===== 2. 场景 → 分给谁 ===== -->
+  <section class="chapter" id="ch2">
+    <div class="ch-head">
+      <div class="ch-num">2</div>
+      <div>
+        <h2>场景决定：切好的块<b>分给谁</b></h2>
+        <p>同一批小块，在不同场景里去向完全不同。判据只有一条：这个节点的情况能不能提前写全、错了代价大不大。能写全、代价大的，写死进流程；写不全、要临场判断的，交给 agent；要负责任、要拍板的，留给人。</p>
+      </div>
+    </div>
+
+    <div class="fig plain">
+      <div class="scene-tabs" role="group" aria-label="切换场景示例">
+        <button type="button" data-scene="study" aria-pressed="true">场景 A · 内容产品生产</button>
+        <button type="button" data-scene="service" aria-pressed="false">场景 B · 客服工单</button>
+        <button type="button" data-scene="video" aria-pressed="false">场景 C · 短视频生产</button>
+      </div>
+      <div class="dist">
+        <div class="dist-source">
+          <div class="big" id="distTitle">切好的小块</div>
+          <div class="sm" id="distSub">一套课程材料从原料到成品</div>
+        </div>
+        <div class="dist-arrows" aria-hidden="true"><span>→</span><span>→</span><span>→</span></div>
+        <div class="dist-rows">
+          <div class="exec rule">
+            <div class="who"><span class="name">流程节点</span><span class="tag rule">写死 · 规则说了算</span></div>
+            <div class="why" id="whyRule"></div>
+            <div class="chips" id="chipsRule"></div>
+          </div>
+          <div class="exec judge">
+            <div class="who"><span class="name">Agent</span><span class="tag judge">交判断 · 模型临场定</span></div>
+            <div class="why" id="whyJudge"></div>
+            <div class="chips" id="chipsJudge"></div>
+          </div>
+          <div class="exec human">
+            <div class="who"><span class="name">人</span><span class="tag human">拍板 · 责任在人</span></div>
+            <div class="why" id="whyHuman"></div>
+            <div class="chips" id="chipsHuman"></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="l-rule"><b>写死</b>：规则能提前写全、错了代价大</span>
+        <span class="l-judge"><b>交判断</b>：情况多变、写不全</span>
+        <span class="l-human"><b>留给人</b>：要负责、要取舍</span>
+      </div>
+    </div>
+    <p class="cap"><b>看点：</b>切换上面的场景——块还是那些块，去向全变了。所以「该用 agent 还是写死流程」没有脱离场景的标准答案，<b>场景才是分配表本身</b>。</p>
+  </section>
+
+  <!-- ===== 3. 市场 → 活多久 ===== -->
+  <section class="chapter" id="ch3">
+    <div class="ch-head">
+      <div class="ch-num">3</div>
+      <div>
+        <h2>市场决定：这种分工能<b>活多久</b></h2>
+        <p>分工搭起来只是出生，能不能活下去是另一回事。分工要靠反复被使用来养：有人持续付钱，它就被一遍遍打磨、越分越稳；没人付钱，再精细的分工也会慢慢散掉。</p>
+      </div>
+    </div>
+
+    <div class="fig">
+      <div class="surv-wrap">
+        <svg class="surv" viewBox="0 0 720 300" role="img" aria-label="分工生存曲线：有人付钱的分工随时间延续并走稳，没人付钱的分工逐渐衰减直至消亡">
+          <!-- grid -->
+          <g stroke="#e2eae5" stroke-width="1">
+            <line x1="60" y1="40" x2="690" y2="40"/><line x1="60" y1="100" x2="690" y2="100"/>
+            <line x1="60" y1="160" x2="690" y2="160"/><line x1="60" y1="220" x2="690" y2="220"/>
+          </g>
+          <!-- axes -->
+          <line x1="60" y1="252" x2="690" y2="252" stroke="#9db3a8" stroke-width="1.5"/>
+          <line x1="60" y1="30" x2="60" y2="252" stroke="#9db3a8" stroke-width="1.5"/>
+          <text x="68" y="24" font-size="12" fill="#75847c">分工的活跃度 ↑</text>
+          <text x="60" y="272" font-size="12" fill="#75847c">搭起来</text>
+          <text x="330" y="272" font-size="12" fill="#75847c">半年</text>
+          <text x="520" y="272" font-size="12" fill="#75847c">一年</text>
+          <text x="648" y="272" font-size="12" fill="#75847c">更久 →</text>
+          <!-- paid curve -->
+          <path d="M60,205 C160,180 220,150 320,138 C430,125 540,118 690,104" fill="none" stroke="#0da37e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="205" r="5" fill="#0da37e"/>
+          <text x="470" y="92" font-size="14" font-weight="700" fill="#07755c">有人付钱 · 被反复使用，越磨越稳</text>
+          <!-- unpaid curve -->
+          <path d="M60,205 C150,196 230,205 310,226 C380,244 450,250 540,252" fill="none" stroke="#b85450" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+          <g stroke="#b85450" stroke-width="3" stroke-linecap="round">
+            <line x1="560" y1="240" x2="574" y2="254"/><line x1="574" y1="240" x2="560" y2="254"/>
+          </g>
+          <text x="330" y="200" font-size="14" font-weight="700" fill="#b85450">没人付钱 · 热度退去，分工散场</text>
+          <!-- birth point -->
+          <text x="60" y="292" font-size="12" fill="#43544c">两条线起点相同：刚搭起来时，看不出谁活得久</text>
+        </svg>
+      </div>
+      <div class="surv-legend">
+        <div class="surv-card live">
+          <div class="h">活下去的分工</div>
+          <p>有人持续为结果付钱 → 每一轮使用都在修问题、补规则、换更强的模型 → 分工不只是活着，还会进化。</p>
+        </div>
+        <div class="surv-card die">
+          <div class="h">散掉的分工</div>
+          <p>没人付钱 → 用一次就停，问题没人修，模型换代也没人跟 → 搭得再漂亮，也只是个一次性工程。</p>
+        </div>
+      </div>
+      <p class="smith">这正是斯密那句老话的现代版：<b>分工的深度，受市场范围的限制。</b>市场越大、付钱的人越多，养得起的分工就越细；市场接不上，前两关做得再好，也只是在为自己一个人分工。</p>
+    </div>
+  </section>
+
+  <!-- ===== Closing ===== -->
+  <footer class="closing">
+    <p class="line">活分多细，看<em>模型</em>；分到谁手里，看<em>场景</em>；<br />能分多久，看有没有人<em>买单</em>。</p>
+    <p class="small">三关顺序不能颠倒：先有能力切分，才谈得上分配；分配落了地，才轮到市场检验它配活多久。</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Section 1: splitting ---------- */
+  var stages = [
+    { label:"弱 — 切不动，1 整块", cols:1,
+      tiles:[{t:"整件活", d:"一个人从头扛到尾，中途没法交接、没法并行"}],
+      note:"<b>弱模型：</b>块一切开就接不住——子任务的说明、边界、验收标准它都 hold 不住。结果只能整块硬做，慢，而且错了要整块重来。" },
+    { label:"中 — 切成 4 块", cols:2,
+      tiles:[
+        {t:"拆内容", d:"按章节切开教材"},{t:"写讲解", d:"逐节成稿"},
+        {t:"做音频", d:"合成朗读"},{t:"做自测", d:"出题配答案"}],
+      note:"<b>中等模型：</b>能按大块分工了，4 个环节可以分开推进。但每块内部还是粗的——块里出了问题，仍然要整块返工。" },
+    { label:"强 — 切成 12 块", cols:3,
+      tiles:[
+        {t:"拆章", d:""},{t:"拆节", d:""},{t:"逐句精讲", d:""},{t:"标重点", d:""},
+        {t:"配口诀", d:""},{t:"合成音频", d:""},{t:"对字幕", d:""},{t:"切分段", d:""},
+        {t:"速查表", d:""},{t:"错题回溯", d:""},{t:"质检", d:""},{t:"打包", d:""}],
+      note:"<b>强模型：</b>每块的边界、输入输出都能说清楚，块与块之间可以并行、可以单独验收。哪块坏了修哪块，不用推倒重来。" },
+    { label:"很强 — 切成 30 块", cols:5,
+      tiles:[
+        {t:"拆章",d:""},{t:"拆节",d:""},{t:"拆句",d:""},{t:"释义",d:""},{t:"举例",d:""},
+        {t:"辨析",d:""},{t:"口诀",d:""},{t:"配图",d:""},{t:"朗读稿",d:""},{t:"合成",d:""},
+        {t:"字幕",d:""},{t:"切分",d:""},{t:"速查",d:""},{t:"出题",d:""},{t:"解析",d:""},
+        {t:"回溯",d:""},{t:"难度标",d:""},{t:"易混点",d:""},{t:"复习卡",d:""},{t:"抽查",d:""},
+        {t:"质检",d:""},{t:"修错",d:""},{t:"版本",d:""},{t:"打包",d:""},{t:"目录",d:""},
+        {t:"索引",d:""},{t:"进度",d:""},{t:"提醒",d:""},{t:"归档",d:""},{t:"交付",d:""}],
+      note:"<b>很强的模型：</b>粒度细到每一小块都能独立完成、独立交付——分工可以交给不同的执行者同时跑，整件活第一次有了「流水线」的样子。" }
+  ];
+  var tilesEl = document.getElementById('tiles');
+  var powerEl = document.getElementById('power');
+  var outEl = document.getElementById('powerOut');
+  var noteEl = document.getElementById('stageNote');
+
+  function renderStage(i){
+    var s = stages[i];
+    tilesEl.style.gridTemplateColumns = "repeat(" + s.cols + ", 1fr)";
+    tilesEl.innerHTML = "";
+    s.tiles.forEach(function(t){
+      var d = document.createElement('div');
+      d.className = 'tile';
+      var html = '<i aria-hidden="true"></i><span>' + t.t + (t.d ? '<small>' + t.d + '</small>' : '') + '</span>';
+      d.innerHTML = html;
+      tilesEl.appendChild(d);
+    });
+    outEl.textContent = s.label;
+    noteEl.innerHTML = s.note;
+  }
+  powerEl.addEventListener('input', function(){ renderStage(parseInt(powerEl.value, 10)); });
+  renderStage(2);
+
+  /* ---------- Section 2: scenes ---------- */
+  var scenes = {
+    study: {
+      title:"切好的小块", sub:"一套课程材料从原料到成品",
+      ruleWhy:"步骤固定、格式不能错，错了整批都要返工——写死最稳。",
+      rule:["按章切分","音频合成","字幕对齐","打包导出"],
+      judgeWhy:"每份材料内容都不一样，讲什么、怎么讲写不成固定规则——交判断。",
+      judge:["逐节讲解撰写","重点提炼","易混点辨析","练习题设计"],
+      humanWhy:"成品好不好、能不能发布，要有人看过、有人负责——留给人。",
+      human:["样本确认","质量抽查","发布拍板"]
+    },
+    service: {
+      title:"切好的小块", sub:"每天涌进来的客服工单",
+      ruleWhy:"政策写得明明白白，执行错了要赔钱——写死，不许临场发挥。",
+      rule:["工单分类","规则内退款","物流状态查询","发票开具"],
+      judgeWhy:"用户的话千奇百怪，问题到底出在哪要先理解再判断——交判断。",
+      judge:["问题定性","回复起草","工单总结","情绪识别"],
+      humanWhy:"赔多少、认不认错，是要有人负责的决定——留给人。",
+      human:["投诉升级","大额赔付","公开道歉"]
+    },
+    video: {
+      title:"切好的小块", sub:"一条短视频从选题到发布",
+      ruleWhy:"尺寸、格式、流程全是硬标准，自动化跑就行——写死。",
+      rule:["素材转码","字幕烧录","封面导出","定时发布"],
+      judgeWhy:"什么梗能接、镜头怎么剪，每条片子都不一样——交判断。",
+      judge:["选题角度","脚本起草","镜头取舍","标题拟定"],
+      humanWhy:"发不发、像不像本人风格，最后这一下得人点头。",
+      human:["终审拍板","风格把关","账号责任"]
+    }
+  };
+  var btns = document.querySelectorAll('.scene-tabs button');
+  function chips(id, arr){
+    var el = document.getElementById(id);
+    el.innerHTML = "";
+    arr.forEach(function(c){
+      var s = document.createElement('span');
+      s.className = 'chip'; s.textContent = c;
+      el.appendChild(s);
+    });
+  }
+  function renderScene(key){
+    var sc = scenes[key];
+    document.getElementById('distTitle').textContent = sc.title;
+    document.getElementById('distSub').textContent = sc.sub;
+    document.getElementById('whyRule').textContent = sc.ruleWhy;
+    document.getElementById('whyJudge').textContent = sc.judgeWhy;
+    document.getElementById('whyHuman').textContent = sc.humanWhy;
+    chips('chipsRule', sc.rule);
+    chips('chipsJudge', sc.judge);
+    chips('chipsHuman', sc.human);
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-scene') === key ? 'true' : 'false'); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ renderScene(b.getAttribute('data-scene')); });
+  });
+  renderScene('study');
+})();
+</script>
+</body>
+</html>
