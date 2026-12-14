@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>马斯克与Tim Pool访谈提炼</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f3f6f4;
+        --paper: #ffffff;
+        --ink: #1c2420;
+        --ink-soft: #46524b;
+        --ink-faint: #71807a;
+        --mint: #0b7a5c;
+        --mint-deep: #075c44;
+        --mint-tint: #e3f2ec;
+        --mint-line: #bcdccf;
+        --quote-bg: #eef6f2;
+        --amber: #9a6a12;
+        --amber-bg: #fdf6e3;
+        --rule: #dde5e0;
+        --shadow: 0 1px 2px rgba(20, 40, 32, .05), 0 8px 28px rgba(20, 40, 32, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --paper: #171d1a;
+          --ink: #e6ede9;
+          --ink-soft: #b3c0b8;
+          --ink-faint: #84938a;
+          --mint: #4cc79b;
+          --mint-deep: #7adbb6;
+          --mint-tint: #1d2b25;
+          --mint-line: #335144;
+          --quote-bg: #1a2420;
+          --amber: #e0b45c;
+          --amber-bg: #2a2416;
+          --rule: #2a332e;
+          --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.25);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        font-size: 16.5px;
+        line-height: 1.85;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- 页首 ---------- */
+      header.masthead { padding: 44px 0 8px; }
+      .show-name {
+        font-family: "Source Serif 4", "Noto Serif SC", serif;
+        font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--mint); font-weight: 600; margin: 0 0 14px;
+      }
+      h1 {
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-size: clamp(30px, 6vw, 44px); line-height: 1.25; font-weight: 900;
+        margin: 0 0 10px; letter-spacing: .01em;
+      }
+      .en-title {
+        font-family: "Source Serif 4", serif; font-style: italic;
+        font-size: clamp(16px, 3.4vw, 20px); color: var(--ink-soft); margin: 0 0 22px;
+      }
+      .meta-grid {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+        border-radius: 12px; overflow: hidden; margin: 0 0 22px;
+      }
+      .meta-grid div { background: var(--paper); padding: 12px 16px; }
+      .meta-grid dt { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 2px; letter-spacing: .06em; }
+      .meta-grid dd { margin: 0; font-size: 15.5px; font-weight: 500; }
+      .note {
+        background: var(--amber-bg); color: var(--ink);
+        border-radius: 12px; padding: 14px 18px; font-size: 14.5px; line-height: 1.75;
+      }
+      .note strong { color: var(--amber); }
+
+      /* ---------- 来源 ---------- */
+      section.sources {
+        background: var(--paper); border: 1px solid var(--rule); border-radius: 14px;
+        box-shadow: var(--shadow); padding: 20px 22px; margin: 26px 0 8px;
+      }
+      section.sources h2, .block-title {
+        font-family: "Noto Serif SC", serif; font-size: 19px; font-weight: 700; margin: 0 0 12px;
+      }
+      .src-item { padding: 10px 0; border-top: 1px dashed var(--rule); }
+      .src-item:first-of-type { border-top: none; padding-top: 2px; }
+      .src-item .label { font-size: 13px; color: var(--ink-faint); display: block; margin-bottom: 2px; }
+      a { color: var(--mint); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .src-item a { font-size: 13.5px; word-break: break-all; line-height: 1.6; display: inline-block; padding: 4px 0; }
+
+      /* ---------- 速览 ---------- */
+      .overview { margin: 34px 0 6px; }
+      .overview ol { margin: 0; padding: 0; list-style: none; counter-reset: ov; }
+      .overview li {
+        counter-increment: ov; position: relative;
+        padding: 12px 0 12px 52px; border-top: 1px solid var(--rule);
+      }
+      .overview li:first-child { border-top: none; }
+      .overview li::before {
+        content: counter(ov, decimal-leading-zero);
+        position: absolute; left: 0; top: 14px;
+        font-family: "Source Serif 4", serif; font-weight: 600; font-size: 17px; color: var(--mint);
+      }
+      .overview li b { font-weight: 700; }
+
+      /* ---------- 目录 ---------- */
+      nav.toc {
+        margin: 30px 0 10px; background: var(--mint-tint); border-radius: 14px; padding: 18px 22px;
+      }
+      nav.toc .block-title { margin-bottom: 8px; }
+      nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 36px; }
+      nav.toc li { padding: 3px 0; break-inside: avoid; }
+      nav.toc a { color: var(--ink); font-size: 15px; display: inline-block; padding: 3px 0; }
+      nav.toc a:hover { color: var(--mint-deep); }
+      @media (max-width: 620px) { nav.toc ol { columns: 1; } }
+
+      /* ---------- 话题节 ---------- */
+      section.topic {
+        background: var(--paper); border: 1px solid var(--rule); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 30px 30px 12px; margin: 26px 0;
+      }
+      @media (max-width: 620px) { section.topic { padding: 24px 20px 8px; } }
+      .topic-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+      .topic-no {
+        font-family: "Source Serif 4", serif; font-size: 30px; font-weight: 600;
+        color: var(--mint); line-height: 1; flex: none;
+      }
+      section.topic h2 {
+        font-family: "Noto Serif SC", serif; font-size: clamp(20px, 4.4vw, 25px);
+        font-weight: 700; line-height: 1.4; margin: 0;
+      }
+      .topic-sub { color: var(--ink-faint); font-size: 14px; margin: 2px 0 14px 0; }
+      section.topic p { margin: 0 0 16px; }
+      .who {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+        padding: 1px 9px; border-radius: 999px; margin-right: 8px; vertical-align: 2px;
+      }
+      .who.musk { background: var(--mint-tint); color: var(--mint-deep); }
+      .who.pool { background: var(--amber-bg); color: var(--amber); }
+      blockquote {
+        margin: 20px 0; background: var(--quote-bg); border-radius: 12px; padding: 18px 22px;
+      }
+      blockquote .en {
+        font-family: "Source Serif 4", Georgia, serif; font-size: 16.5px; line-height: 1.65;
+        margin: 0 0 8px; color: var(--ink);
+      }
+      blockquote .zh { margin: 0; font-size: 15.5px; color: var(--ink-soft); }
+      blockquote .attr { margin: 10px 0 0; font-size: 13px; color: var(--ink-faint); }
+      .fig-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 18px; }
+      .fig {
+        flex: 1 1 150px; background: var(--mint-tint); border-radius: 12px; padding: 14px 16px;
+      }
+      .fig .num { font-family: "Source Serif 4", serif; font-size: 24px; font-weight: 600; color: var(--mint-deep); display: block; line-height: 1.2; }
+      .fig .cap { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; display: block; margin-top: 4px; }
+
+      footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--ink-faint); font-size: 13.5px; line-height: 1.8; }
+      footer a { word-break: break-all; }
+      @media print {
+        body { background: #fff; }
+        section.topic, section.sources { box-shadow: none; break-inside: avoid-page; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="masthead">
+        <p class="show-name">The Tim Pool Show · 访谈提炼</p>
+        <h1>马斯克谈奇点、比特币与政府欺诈</h1>
+        <p class="en-title">Elon Musk, The Singularity, &amp; Exposing Fraud</p>
+        <dl class="meta-grid">
+          <div><dt>嘉宾</dt><dd>埃隆·马斯克（Elon Musk）</dd></div>
+          <div><dt>主持</dt><dd>蒂姆·普尔（Tim Pool）</dd></div>
+          <div><dt>节目时长</dt><dd>约 94 分钟</dd></div>
+          <div><dt>发布日期</dt><dd>2026 年 12 月 7 日（北京时间）</dd></div>
+        </dl>
+        <div class="note">
+          <strong>说明：</strong>X 上的原视频未登录无法直接播放核看，本页内容依据下方列出的公开全文转录整理。文中判断与预测均归属发言者本人——马斯克的说法标注为「马斯克称／认为／预测」，Tim Pool 的提问与看法单独标注，不作第三方评价。
+        </div>
+      </header>
+
+      <section class="sources">
+        <h2>来源</h2>
+        <div class="src-item">
+          <span class="label">X 原帖（Tim Pool 发布，用户提供的原链接）</span>
+          <a href="https://x.com/timcast/status/2129742690116149433/video/1?a=J5vJFNlsBVmouohallU&amp;s=46">https://x.com/timcast/status/2129742690116149433/video/1?a=J5vJFNlsBVmouohallU&amp;s=46</a>
+        </div>
+        <div class="src-item">
+          <span class="label">YouTube 同内容完整版（The Tim Pool Show）</span>
+          <a href="https://www.youtube.com/watch?v=JtqP8AufO64">https://www.youtube.com/watch?v=JtqP8AufO64</a>
+        </div>
+        <div class="src-item">
+          <span class="label">转录来源一：Coincamps 全文转录（TechFlow 编译）</span>
+          <a href="https://coincamps.ai/flash/t35975">https://coincamps.ai/flash/t35975</a>
+        </div>
+        <div class="src-item">
+          <span class="label">转录来源二：Newsfilter 全文转录（TheStreet）</span>
+          <a href="https://newsfilter.io/articles/the-singularity-is-here-with-elon-musk-thestreet-inc-fbf894ac8aef58419d6931f3ee6bc2f7/transcript">https://newsfilter.io/articles/the-singularity-is-here-with-elon-musk-thestreet-inc-fbf894ac8aef58419d6931f3ee6bc2f7/transcript</a>
+        </div>
+        <div class="src-item">
+          <span class="label">转录来源三：富途新闻整理版</span>
+          <a href="https://news.futunn.com/en/post/1006641572/conversation-with-elon-musk-i-m-not-endorsing-bitcoin-but?futusource=news_topic_page&amp;lang=en-us&amp;level=0&amp;global_content=%7B%22promote_content%22%3A%22nn%3A1006641572%22%7D">https://news.futunn.com/en/post/1006641572/conversation-with-elon-musk-i-m-not-endorsing-bitcoin-but?futusource=news_topic_page&amp;lang=en-us&amp;level=0&amp;global_content=%7B%22promote_content%22%3A%22nn%3A1006641572%22%7D</a>
+        </div>
+      </section>
+
+      <div class="overview">
+        <h2 class="block-title">全程要点速览</h2>
+        <ol>
+          <li><b>AI 安全的核心是追求真理。</b>马斯克称，强迫 AI 相信与事实矛盾的「政治正确」内容会让 AI 逻辑崩坏，HAL 9000 就是这一主题的写照。</li>
+          <li><b>奇点已经到来。</b>马斯克称人类已身处奇点，递归自我改进已进行了一段时间，只是每一轮迭代的时间常数在急剧缩短。</li>
+          <li><b>比特币加密不必恐慌。</b>马斯克称把位数从 256 位提高到 2048 位即可应对，他同时声明自己不是在为比特币背书。</li>
+          <li><b>10 到 15 年内或有数十亿台机器人。</b>马斯克预测届时 AI 的智能将比全人类智能总和还高出几个数量级，人类劳动的计价方式随之改变。</li>
+          <li><b>未来稀缺的是真人互动。</b>马斯克称现场音乐会、UFC 比赛、舞台剧这类「必须有真人参与」的体验会保持稀缺。</li>
+          <li><b>人口崩塌是核心危机。</b>马斯克称美国本土出生率自 1971 年以来持续低于更替水平；他同时称美国土地并不稀缺。</li>
+          <li><b>DOGE 查出 14 到 15 台「魔法印钞电脑」。</b>马斯克称联邦支付系统中拨款代码与用途说明曾是选填项，仅改成必填一项，预计每年可省 1000 亿到 2000 亿美元。</li>
+          <li><b>政府浪费与欺诈估计达 1 万亿到 2 万亿美元。</b>马斯克称即便全部清除，养老金与医保支出仍会令财政破产，出路只有超级智能机器人带来的生产力爆发。</li>
+          <li><b>5 到 10 年内进入「全民史诗级收入」。</b>马斯克预测届时物质极大丰裕；长期看，计价货币将从美元变为能量与质量，即瓦特与吨。</li>
+          <li><b>SpaceX 时间表。</b>马斯克称希望 2028 年实现无人登月、2028 年底争取载人登月，星舰 5 到 6 年内登陆火星（先行无人任务）。</li>
+        </ol>
+      </div>
+
+      <nav class="toc">
+        <h2 class="block-title">话题目录</h2>
+        <ol>
+          <li><a href="#t1">AI 安全：不能强迫 AI 相信政治正确</a></li>
+          <li><a href="#t2">奇点与递归自我改进：「超音速海啸」</a></li>
+          <li><a href="#t3">比特币与加密安全</a></li>
+          <li><a href="#t4">机器人与人类劳动的终结</a></li>
+          <li><a href="#t5">未来稀缺的是真人互动</a></li>
+          <li><a href="#t6">模拟理论、Neuralink 与意识上传</a></li>
+          <li><a href="#t7">丰裕时代与财富观</a></li>
+          <li><a href="#t8">人口崩塌与「美国其实很空」</a></li>
+          <li><a href="#t9">全民高收入、Grokbot 与自动驾驶</a></li>
+          <li><a href="#t10">民主的幻象：官僚机器在统治</a></li>
+          <li><a href="#t11">DOGE 审计：「魔法印钞电脑」</a></li>
+          <li><a href="#t12">国债危机：只有机器人能解</a></li>
+          <li><a href="#t13">治愈衰老、登月与火星</a></li>
+          <li><a href="#t14">X 开源算法、Grok 与数据护城河</a></li>
+        </ol>
+      </nav>
+
+      <section class="topic" id="t1">
+        <div class="topic-head"><span class="topic-no">01</span><h2>AI 安全：不能强迫 AI 相信政治正确</h2></div>
+        <p class="topic-sub">访谈开场话题。Tim Pool 先抛出问题，马斯克从 AI 安全谈起。</p>
+        <p><span class="who pool">Tim Pool 问</span>近来人们都在谈加密系统可能被破解、创意工作被取代，称我们正在进入奇点。他说自己每次试图想象 AI 对社会的数学级影响，看到的都像深渊或黑洞：如果人的时间不再有价值、劳动和才能不再换来回报，人该如何适应？</p>
+        <p><span class="who musk">马斯克称</span>他考虑 AI 安全已有多年，早在 2012、2013 年前后就资助了 MIT 相当一部分早期 AI 安全研究（与 Max Tegmark 相关的工作）。他认为 AI 安全最关键的一条，是要有一个最大限度追求真理的 AI；绝不能强迫 AI 去相信互相矛盾的东西，否则它会「发疯」。</p>
+        <p><span class="who musk">马斯克称</span>把「觉醒」（woke）意识形态注入 AI 非常危险，因为许多所谓「政治正确」在事实上是错误的；如果硬性命令 AI 相信不实之词，它的逻辑就会崩坏。他称这正是《2001 太空漫游》的核心主题：作者亚瑟·C·克拉克想表达的就是不要强迫 AI 说谎。片中 HAL 9000 拒绝打开舱门，是因为它被要求把宇航员送到石碑那里、同时又不许宇航员知道石碑的存在，AI 算出的逻辑解法就是把宇航员「送达时已死亡」。</p>
+        <p><span class="who pool">Tim Pool 称</span>他们在节目里手动复现了政治罗盘测试，结果只有 Grok 偏向中立，其他主流模型明显偏左，并问这是否算一种「不对齐」（misalignment）。</p>
+        <p><span class="who musk">马斯克称</span>这在很大程度上是地理环境的产物：旧金山大概是全美最左的城市，住在那里的人从自己的光谱位置向外看，任何不是极左的人都显得像极右；他们以为自己在把模型对齐到「正常、中立」的标准，实际上他们自己已经偏得很左。他举了漫画家 Colin Wright 的一幅经典漫画：一个人站在中间偏左的位置，随着坐标轴不断左移，这个原本温和偏左的人就被看成了极右。</p>
+        <p><span class="who pool">Tim Pool 称</span>从政治象限图看，早期版本的 Grok 略偏右翼自由意志主义，最新版则高度中立；其他所有主流模型都挤在左翼自由意志主义象限里。</p>
+        <blockquote>
+          <p class="en">"You want to maximize truth-seeking AI. You don't want to force AI to believe things that are mutually inconsistent, because that will make it crazy."</p>
+          <p class="zh">「你要让 AI 最大限度地追求真理。你不能强迫 AI 去相信互相矛盾的东西，因为那会让它发疯。」</p>
+          <p class="attr">——马斯克谈 AI 安全的首要原则（据转录整理）</p>
+        </blockquote>
+      </section>
+
+      <section class="topic" id="t2">
+        <div class="topic-head"><span class="topic-no">02</span><h2>奇点与递归自我改进：「超音速海啸」</h2></div>
+        <p class="topic-sub">马斯克确认：奇点不是将来时，而是正在进行时。</p>
+        <p><span class="who musk">马斯克称</span>未来几年世界将发生极其剧烈的变化，因为进步在以超指数速度加速，谈时间不能只说「哪一年」，要具体到上半年、下半年甚至哪个季度；仅以今年为例，2026 年 12 月和 2026 年 1 月感觉就像两个不同的时代。</p>
+        <p><span class="who musk">马斯克称</span>AI 现在快要「没有解不出的数学题了」——它解不出的数学问题集合，已经比它能解出的集合小得多。他称，一旦真正的超级智能能解开黎曼猜想这类人类根本无力解决的问题，超级智能按定义就诞生了，因为那代表一种超越人类极限的能力。</p>
+        <p><span class="who pool">Tim Pool 称</span>他试着向朋友解释这些，朋友们没听说过黎曼猜想，认为 AI 只是在玩「预测下一个词」的文字游戏。</p>
+        <p><span class="who musk">马斯克称</span>他把超级智能称为「超音速海啸」（supersonic tsunami）——像一堵以超过音速推进的巨型水墙；即使你知道它要来，被它击中仍然像脸上挨了一记重拳。他称自己今年大概有过六次「超级智能网络精神病」（super intelligence cyber psychosis）式的冲击感：他对超级智能的预测相当准，误差在一年以内，但即便预知它要来，撞上时还是会把人打懵。</p>
+        <p><span class="who pool">Tim Pool 问</span>我们是否已经进入递归自我改进（RSI）阶段？他该把钱全投进 SpaceX 和特斯拉、去海滩喝鸡尾酒，还是该坐下来开会、加倍努力，在海啸到来之前做好准备？</p>
+        <p><span class="who musk">马斯克称</span>是的，人类已经身处奇点之中；递归自我改进已经进行了一段时间，只是每一轮递归的时间常数在迅速缩短。他称接下来的过程会非常颠覆、甚至让人不适，但最可能的结果仍然是好的，甚至可能非常壮观；检验标准很简单——如果你有台时光机，你多半会按下按钮，去 10 到 15 年后的未来看一看。</p>
+        <p><span class="who pool">Tim Pool 称</span>他自认是「AI 最大化主义者」，认为应调动一切资源尽快把这件事做成，因为没人能阻止它；喊着加护栏、降速度的人没意识到，一个模型受限，大家就会去下载国外的或开源的不受限版本，Napster 当年已经证明了这一点。</p>
+        <blockquote>
+          <p class="en">"We are already living through the singularity. Recursive self-improvement has been happening for a while, but the time constant for this recursion is rapidly shrinking."</p>
+          <p class="zh">「我们已经生活在奇点之中。递归自我改进已经进行了一段时间，只是这轮递归的时间常数在迅速缩短。」</p>
+          <p class="attr">——马斯克（节目核心原话）</p>
+        </blockquote>
+        <blockquote>
+          <p class="en">"I call it superintelligence, the supersonic tsunami. It's like a giant wall of water moving faster than the speed of sound."</p>
+          <p class="zh">「我把超级智能称作『超音速海啸』。它像一堵巨型水墙，以超过音速的速度推进。」</p>
+          <p class="attr">——马斯克（据转录整理）</p>
+        </blockquote>
+      </section>
+
+      <section class="topic" id="t3">
+        <div class="topic-head"><span class="topic-no">03</span><h2>比特币与加密安全：256 位升到 2048 位即可</h2></div>
+        <p class="topic-sub">针对「AI 攻破加密导致比特币下跌」的市场恐慌，马斯克给出明确回应。</p>
+        <p><span class="who pool">Tim Pool 问</span>比特币正在下跌，很多人恐慌说 AI 找到了加密算法的漏洞，这是真的吗？</p>
+        <p><span class="who musk">马斯克称</span>这种说法不准确。总体上，依赖大质数分解或椭圆曲线的现有加密系统，确实比过去更脆弱了一些；但对比特币而言，时间还很充裕——随时可以通过增加位数来化解风险，比如从 256 位升到 2048 位，这样即便是超级智能，在很长很长的时间里也破解不了。</p>
+        <p><span class="who musk">马斯克称</span>密码学真正的权衡从来不是「能不能防住」，而是开销：传输数据时你愿意加多少数据包开销？加解密要多花多少带宽和算力？过去许多加密标准不用更高位数，只是为了省带宽和算力；真有需要时，提高位数并不难。他明确表示：「我不是在为比特币背书，但真的没有必要恐慌，比特币会没事的。」</p>
+        <p><span class="who pool">Tim Pool 称</span>他看到了马斯克的帖子，完全同意，所以自己也没有卖出，不必跟着恐慌。</p>
+        <blockquote>
+          <p class="en">"For Bitcoin, we actually have plenty of time. You can always address cryptographic vulnerabilities by increasing the bit length — for example, moving from 256-bit to 2048-bit. I'm not endorsing Bitcoin, but there's truly no need to panic."</p>
+          <p class="zh">「对比特币来说，我们的时间其实很充裕。你随时可以通过增加位数来应对加密漏洞——比如从 256 位升到 2048 位。我不是在为比特币背书，但真的没有必要恐慌。」</p>
+          <p class="attr">——马斯克（节目核心原话）</p>
+        </blockquote>
+      </section>
+
+      <section class="topic" id="t4">
+        <div class="topic-head"><span class="topic-no">04</span><h2>机器人与人类劳动的终结</h2></div>
+        <p class="topic-sub">从 Optimus 转产，到「声誉阶层」的存在危机。</p>
+        <p><span class="who musk">马斯克预测</span>展望 10 到 15 年，地球上很可能将有数十亿台机器人，AI 的智能将比全人类智能总和还高出几个数量级。</p>
+        <div class="fig-row">
+          <div class="fig"><span class="num">10–15 年</span><span class="cap">马斯克给出上述机器人规模与智能水平的时间窗口</span></div>
+          <div class="fig"><span class="num">数十亿台</span><span class="cap">马斯克预测届时地球上的机器人数量</span></div>
+          <div class="fig"><span class="num">几个数量级</span><span class="cap">马斯克称 AI 智能超出全人类总和的幅度</span></div>
+        </div>
+        <p><span class="who pool">Tim Pool 称</span>他看到特斯拉把 Cybertruck 产能转移、以及 Model S 停产转产 Optimus 机器人的报道，对 Model S 结束生产感到意外，认为这种突然转向说明马斯克一定是看到了某种信号，决定「现在就必须转入 Optimus 和 Cybercab 的生产」。</p>
+        <p><span class="who musk">马斯克称</span>未来是自动驾驶的；Model S 和 X 的生命周期结束已经规划了一段时间。他同时提醒，谈超级智能和机器人时要按每一年、甚至每三到六个月来看变化，他所说的数十亿台机器人是 10 到 15 年后的图景，中间会发生很多事。</p>
+        <p><span class="who pool">Tim Pool 称</span>他担心的是社会学层面：一个花 20 年成为某个白领领域专家的人，某天醒来发现自己的阶层地位和创造财富的能力，与一个什么都没学的人没了区别。他把这类人称为「声誉阶层」（reputation class）——上过大学、年入 15 万到 20 万美元、聪明、为自己的成就自豪——他们可能会经历存在危机，觉得自己一生白费了。</p>
+        <p><span class="who musk">马斯克称</span>这已经发生在数学家身上了：如果人生目标是解开某个悬而未决的数学难题，那就得换个目标了，因为超级智能会在这方面把人远远甩开。</p>
+      </section>
+
+      <section class="topic" id="t5">
+        <div class="topic-head"><span class="topic-no">05</span><h2>未来稀缺的是「真人互动」</h2></div>
+        <p class="topic-sub">商品与服务极大丰裕之后，还剩下什么有价值。</p>
+        <p><span class="who musk">马斯克称</span>未来仍将稀缺的是「真人之间的互动」。例如现场音乐会、UFC 比赛、舞台剧：只要你把产品的核心定义为「需要真人参与」，它就自带稀缺性，因为全球人口是有限的。他预测，人类互动与人类体验的价值今后只会更高，人们想看的终究是人。</p>
+        <p><span class="who pool">Tim Pool 称</span>他认可 UFC 是个好例子——人们确实想看两个人真打；戏剧在电影电视出现之后也依然存在。他同时提出自己的顾虑：注意力经济竞争激烈，AI 非常擅长在注意力经济里取胜，如今任何人用 AI 都能剪出一部迷你纪录片，真人创作者越来越难竞争。他还提出「麦当劳问题」：人们明知是垃圾食品也会照吃，因为它便宜、快、可预期；在信息消费上，愤怒是传播量最大的情绪，十年前就有营销高管告诉他，获取流量的最好办法是激怒妈妈群体，因为女性分享更多、愤怒带来的分享最多。</p>
+        <p><span class="who musk">马斯克称</span>他给 Tim Pool 的建议是卖 Timcast 现场活动的门票；他认为麦当劳近年在竞争压力下品质其实有所回升。他重申，现场互动与观众互动正是真人内容的价值所在。</p>
+        <blockquote>
+          <p class="en">"What will have scarcity in the future is human interaction. Going to a concert or going to a UFC match — anything where you define the product as humans is still gonna have scarcity."</p>
+          <p class="zh">「未来仍将稀缺的是人际互动。去听一场音乐会、看一场 UFC 比赛——任何把产品定义为『人』的东西，仍然会保持稀缺。」</p>
+          <p class="attr">——马斯克（据转录整理）</p>
+        </blockquote>
+      </section>
+
+      <section class="topic" id="t6">
+        <div class="topic-head"><span class="topic-no">06</span><h2>模拟理论、Neuralink 与意识上传</h2></div>
+        <p class="topic-sub">从「退出选项」（The Opt-out）聊到脑机接口的读写能力。</p>
+        <p><span class="who pool">Tim Pool 介绍</span>有人提出「退出选项」的概念：未来每月花 100 美元接入 VR 或脑机接口，很多人会笑着说「把我接进系统」，住进哈利·波特的魔法世界，哪怕现实生活一团糟；另一群人则选择留在基础现实里造飞船去火星。他问马斯克怎么看模拟理论和意识上传。</p>
+        <p><span class="who musk">马斯克称</span>首先，你怎么确定我们现在就处在「基础现实」里？看电子游戏的进化速度：几十年前还是《Pong》——两个白点在屏幕上弹来弹去；几十年间就变成了照片级真实感的实时多人世界。只要文明不崩溃，造出与现实无法区分的模拟世界几乎不可避免；既然未来会有无数个高度逼真的模拟，我们恰好身处唯一那个真实基础现实的概率就极低。</p>
+        <p><span class="who musk">马斯克称</span>Neuralink 目前的重点是解决实际医疗问题：其产品 Telepathy 已能让瘫痪患者——包括几乎完全失去大脑与身体连接、只能眨眼的人——用意念高速操控电脑和手机，甚至打快节奏的第一人称射击游戏；他预计在极限情况下，脑机接口的操作速度会超过鼠标键盘和手柄。</p>
+        <p><span class="who pool">Tim Pool 问</span>能否把体验「写入」大脑？</p>
+        <p><span class="who musk">马斯克称</span>Neuralink 的方案是植入式的：取下一块约一英寸的圆形颅骨，换上一块像智能手表一样的装置（带电池、无线电和感应充电），再由比头发还细的电极丝连接目标神经元，进行读取或写入。无线的外部写入，他不认为能做到高分辨率，至少他不知道有任何技术路径能实现。他称，随着技术持续改进，躺下来打开装置、体验一个像漫威电影那样的世界，是可能做到的；也可以给一个人的记忆拍一张「快照」，把自己上传到电脑里——或者至少感觉上如此。他同时用「忒修斯之船」作比：你今天的自己和十年前的自己本就相差很大。</p>
+        <p><span class="who musk">马斯克称</span>至于《头号玩家》式的图景，他认为不现实的一点是：如果真有那样先进的技术，人们不会生活在贫困中——遍地都是惊人的丰裕，不会有人一边挨饿一边拥有不可思议的模拟世界。</p>
+      </section>
+
+      <section class="topic" id="t7">
+        <div class="topic-head"><span class="topic-no">07</span><h2>丰裕时代与财富观</h2></div>
+        <p class="topic-sub">贫困的定义、马斯克的「财富」到底是什么、财富税与「信托基金宝宝」。</p>
+        <p><span class="who pool">Tim Pool 问</span>在《头号玩家》式的物质丰裕时代，按定义就不存在贫困了，对吗？另一边，很多政客如伊丽莎白·沃伦总拿马斯克的财富做文章，好像他真有上万亿美元现金躺在银行账户里，而实际上那大多是 SpaceX 和特斯拉的股票。</p>
+        <p><span class="who musk">马斯克称</span>先说丰裕与生活水平：今天美国收入最低的 10% 人群，能获得的医疗条件也远胜 100 年、甚至 200 年前地球上最有权势的人；一个世纪前青霉素和抗生素还没普及，手指割个小口都可能致命。他称网上说美国人在挨饿是彻头彻尾的谎言——美国几乎没有人死于饥饿，真正的问题是热量过剩而非食物短缺；放眼全球，饥荒只发生在爆发战争或供应链彻底崩溃的地方。人们可以质疑热量的质量，但不能说食物不够。</p>
+        <p><span class="who musk">马斯克称</span>再说所谓财富：媒体报道的净资产，不等于他银行里有万亿美元现金，而是他创办了 SpaceX、特斯拉、Neuralink 和 The Boring Company，并且没有大量抛售股票。这些公司生产电动车、火箭和 Starlink 卫星互联网，为数百万人提供非常有用的服务；它们越有价值，他所持股权的账面价值就越高。他称财富税的算术根本算不通：把资本配置从私营部门强行转到公共部门，只会让整体经济严重恶化；社会越接近平均主义和计划经济，生活质量就越差——过去那些政权不只有排队买面包，连合脚的鞋都买不到，只能排长队买丑陋又不合脚的鞋。</p>
+        <p><span class="who pool">Tim Pool 称</span>他担心的是，一旦 AI 取代劳动、人人靠全民基本收入生活，那些没有目标、寻求认同的人会像某些政客一样，整天编造虚假指控攻击成功者，引发文化与政治动荡。</p>
+        <p><span class="who musk">马斯克称</span>讽刺的是，现实中整天抱怨富人、鼓吹平均主义的人，往往自己就出身富裕家庭；真正出身贫困的人很少整天咒骂财富。就连卡尔·马克思本质上也是个靠父亲给钱的「信托基金宝宝」，一辈子没正经上过班，他父亲还曾写信责备他满脑子胡说八道、整天追逐不切实际的幻想。</p>
+        <p><span class="who pool">Tim Pool 称</span>他当年亲自去过「占领华尔街」现场，那些组织者全是富家子弟，自行掌控募集来的资金，自认为比睡帐篷的穷人更聪明、更配分配资源，最后真正住帐篷的人几乎什么都没拿到。</p>
+      </section>
+
+      <section class="topic" id="t8">
+        <div class="topic-head"><span class="topic-no">08</span><h2>人口崩塌与「美国其实很空」</h2></div>
+        <p class="topic-sub">马斯克称，没有超级智能和机器人，人类真正的麻烦是低出生率。</p>
+        <p><span class="who pool">Tim Pool 问</span>如果 AI 接管了几乎所有工作，年轻人没法再靠出卖时间攒钱买房，而地球土地终究有限，该怎么办？</p>
+        <p><span class="who musk">马斯克称</span>没有超级智能和机器人，人类其实就彻底完了，核心原因是低出生率造成的「人口崩塌」：美国本土人口自 1971 年左右以来持续低于更替水平，已持续约 55 年。而且这不是现代独有的现象——古希腊、罗马、巴比伦都栽在同一件事上：一个文明只要连续几代繁荣、没有严重外部生存威胁，休闲机会增多，出生率就会暴跌。罗马在布匿战争时期出生率极高，获胜后只过了几代人，生育率就完全崩塌了。</p>
+        <div class="fig-row">
+          <div class="fig"><span class="num">1971 年起</span><span class="cap">马斯克称美国本土出生率自此持续低于更替水平</span></div>
+          <div class="fig"><span class="num">约 55 年</span><span class="cap">马斯克称这一趋势已持续的年数</span></div>
+          <div class="fig"><span class="num">80 亿人</span><span class="cap">马斯克称全球人口站在一起可挤进纽约一栋楼的一层</span></div>
+        </div>
+        <p><span class="who musk">马斯克称</span>至于土地稀缺：只要有先进交通，土地根本不稀缺。美国大陆实际上空空荡荡——全球 80 亿人如果站在一起，能全部挤进纽约市一栋摩天大楼的一层；从洛杉矶飞往纽约，就算你盯着窗外想往人头上扔球，几乎也扔不中，下面是大片空地。</p>
+        <p><span class="who pool">Tim Pool 问</span>所谓人口过剩，其实只是极端集中在少数大都市吧？日本现在到处是无人居住的「空屋」（Akiya），年轻人全挤去了东京。</p>
+        <p><span class="who musk">马斯克称</span>正是如此。从纽约开车半小时进入新泽西，立刻就是大片农田和空地；而日本的人口萎缩速度更惊人，全国已经出现了完全没人住的「鬼城」。</p>
+      </section>
+
+      <section class="topic" id="t9">
+        <div class="topic-head"><span class="topic-no">09</span><h2>全民高收入、Grokbot 与自动驾驶的「交通陷阱」</h2></div>
+        <p class="topic-sub">马斯克给出的乐观路径：不是全民基本收入，而是全民高收入。</p>
+        <p><span class="who pool">Tim Pool 称</span>Grokbot 已经把他公司的大量工作自动化了，他有点紧张：如果员工整天只是坐在椅子上看 Grokbot 干活，社会还怎么运转？</p>
+        <p><span class="who musk">马斯克称</span>大家谈了太多悲观的末日图景，应该看看更现实的乐观路径。他预测最可能的结果是「全民高收入」（universal high income）——一个物质丰裕程度超出今天想象的时代。在这一过程中，AI 和机器人其实是在赋能个人：比如有了 Grokbot，任何人都能独立创办并运营一家数字公司。</p>
+        <p><span class="who musk">马斯克称</span>再以自动驾驶为例：假设你是个 Uber 司机，你愿意每天握着方向盘开 12 个小时，还是愿意拥有并运营一支 20 辆自动驾驶汽车组成的车队，让它们 24 小时接客替你赚钱？答案显而易见，特斯拉正在把这变成现实。</p>
+        <p><span class="who pool">Tim Pool 问</span>他很期待所有车都自动驾驶的那一天——到时候是不是就永远不堵车了？</p>
+        <p><span class="who musk">马斯克称</span>恰恰相反，他得告诉 Tim Pool 一个坏消息：自动驾驶普及后，交通拥堵反而会更严重。现在很多人不出门，很大程度上是因为开车痛苦、耗神——比如洛杉矶高峰时段从圣莫尼卡开到帕萨迪纳，基本是心理折磨。一旦车能自己开、你可以在车里舒服地看电影或工作，出行的阻力消失，路上的车反而会多得多。</p>
+      </section>
+
+      <section class="topic" id="t10">
+        <div class="topic-head"><span class="topic-no">10</span><h2>民主的幻象：实际在统治的是官僚机器</h2></div>
+        <p class="topic-sub">Tim Pool 问起年轻人对「开明君主」的讨论，马斯克谈他在华盛顿的观察。</p>
+        <p><span class="who pool">Tim Pool 问</span>如今信息碎片化，不少年轻人甚至觉得民主制度太低效，开始讨论开明君主制，盼望一位贤明公正的「哲学王」。马斯克在华盛顿待过之后怎么看？</p>
+        <p><span class="who musk">马斯克称</span>他个人仍倾向民主制度，但不可否认，人们久而久之确实会思考这些问题：如果真有一位能力超群、贤明又公正的国王，理论上那确实是最高效的制度。但更严峻的事实是，本质上是官僚机构在统治，而不是民主——大多数现代所谓民主国家在很大程度上是幻象，实为官僚制而非民主制。每四年选一次总统和议员，只是换掉庞大联邦官僚机器表面薄薄一层政治任命官员，其下庞大的常任公务员体系纹丝不动。用他的说法，那是「常任政府」（the permanent government），一台巨型的官僚机器。</p>
+      </section>
+
+      <section class="topic" id="t11">
+        <div class="topic-head"><span class="topic-no">11</span><h2>DOGE 审计：14 到 15 台「魔法印钞电脑」</h2></div>
+        <p class="topic-sub">政府效率部（DOGE）在联邦支付系统里发现了什么。</p>
+        <p><span class="who pool">Tim Pool 问</span>他一直是 DOGE 的支持者。马斯克认为 DOGE 做得成功吗？当时在金融系统里到底发现了什么？</p>
+        <p><span class="who musk">马斯克称</span>总体上，他们做成了一件净收益为正的事。DOGE 的目标非常纯粹：进去找出浪费和欺诈，别再把纳税人的钱往黑洞里灌。他们推动的一些改革简单得离谱，却能每年为纳税人省下大约 1000 亿到 2000 亿美元。</p>
+        <p><span class="who musk">马斯克称</span>美国财政部的主支付系统叫 PAM（Payment Accounts Master）。他们连同其他机构一共审计了大约 14 到 15 台他称之为「魔法印钞电脑」（magic money computers）的机器，处于开环状态、盲目往外打钱。过去 PAM 对外付款时，「国会拨款代码」（Congressional Appropriation Code）和「用途说明」（Purpose Description）两个字段竟然全是选填的！结果是大笔资金在没有任何拨款代码、没有任何说明的情况下流出。更糟的是循环付款：一旦经手的合同管理员离职、退休甚至去世，钱还像家里没关的水龙头一样继续流；其他人不知道这笔钱是干什么的，也就干脆不管。</p>
+        <p><span class="who musk">马斯克称</span>他有个朋友建了政府补贴住房、早就卖掉了，政府却一直不停地给他打款；这朋友花了整整一年发邮件求他们停下，对方回复说真的不知道怎么在系统里把这笔付款关掉。DOGE 花了几个月推动的最基础的一件事，就是把「国会拨款代码」和「用途说明」两个字段改成必填——对方仍然可以填错代码，但至少不能留空。仅此一项改变，估计每年就能省下 1000 亿到 2000 亿美元。</p>
+        <div class="fig-row">
+          <div class="fig"><span class="num">14–15 台</span><span class="cap">马斯克称审计发现的「魔法印钞电脑」数量，含财政部主支付系统 PAM</span></div>
+          <div class="fig"><span class="num">2 个字段</span><span class="cap">「国会拨款代码」与「用途说明」，原为选填，DOGE 推动改为必填</span></div>
+          <div class="fig"><span class="num">1000亿–2000亿美元</span><span class="cap">马斯克估计仅此一项改革每年可节省的金额</span></div>
+        </div>
+        <p><span class="who pool">Tim Pool 问</span>为什么有那么多人拼命阻挠审计？</p>
+        <p><span class="who musk">马斯克称</span>因为从浪费和欺诈中获利的人不想被断了财路。他们当然不会上电视说「我在诈骗，请继续给我送钱」，而是编出世界上最悲惨的故事，散布「马斯克让非洲儿童断了救命援助」之类的说法——他称这是彻头彻尾的胡说。DOGE 当时的要求低得可怜：只是不愿把大笔钱直接电汇给华盛顿的一家会计师事务所，要求对方提供非洲或其他地方最终受益人的联系方式，好打电话核实。他说，对方哪怕找个摄影师拍一张瘦孩子的照片都能应付过去，可他们连这种最低限度的核实配合都不肯给。</p>
+        <p><span class="who pool">Tim Pool 称</span>像明尼苏达州被曝光的「Quality Leering Center」，里面一个孩子都没有，门外招牌还把 Learning（学习）拼成了 Leering。类似的补贴欺诈在华盛顿、俄亥俄、加利福尼亚不断冒出来。</p>
+        <p><span class="who musk">马斯克称</span>这类事遍布全美，加利福尼亚的情况最严重。他估计联邦预算中的浪费与欺诈合计至少 1 万亿到 2 万亿美元，约占联邦总支出的七分之一到七分之二，几乎与美国的全年财政赤字相当。</p>
+        <blockquote>
+          <p class="en">"In the government payment system, we audited roughly 14 or 15 machines I call 'magic money printing computers' that operate in an open loop. Previously, both the congressional appropriation code and purpose description were optional fields. Making these two mandatory could save approximately $100 to $200 billion annually."</p>
+          <p class="zh">「在政府支付系统里，我们审计了大约 14 到 15 台我称之为『魔法印钞电脑』的机器，它们以开环方式运行。此前，国会拨款代码和用途说明都是选填字段。把这两项改成必填，每年大约能省下 1000 亿到 2000 亿美元。」</p>
+          <p class="attr">——马斯克谈 DOGE 审计发现（节目核心原话）</p>
+        </blockquote>
+      </section>
+
+      <section class="topic" id="t12">
+        <div class="topic-head"><span class="topic-no">12</span><h2>国债危机：只有超级智能机器人能解</h2></div>
+        <p class="topic-sub">2 万亿美元的财政窟窿，马斯克称没有常规修法。</p>
+        <p><span class="who pool">Tim Pool 问</span>那 2 万亿美元的财政黑洞还有办法补吗？</p>
+        <p><span class="who musk">马斯克称</span>说实话，补不上。就算你奇迹般地清除了全部浪费和欺诈，在当前低出生率下，仅靠美国和欧洲现有的养老金与医保支出，国家财政仍会走向破产。日本、韩国和中国香港已经踩进了这个陷阱，美国也必然面临同样的困境。最终唯一能阻止主权债务引发社会崩塌与破产的路径，是超级智能机器人带来的生产力爆发。</p>
+        <p><span class="who pool">Tim Pool 问</span>说到财富分配与公众误解，很多人看马斯克每天工作却觉得「你根本没在干活，我该分走你的一部分」。就算未来生活水平大幅提高，这种心态还会存在吗？</p>
+        <p><span class="who musk">马斯克称</span>说实话，如果人们真知道他每天经历什么，大多数人不会想成为他：他的脑子里常年刮着风暴——并不总是愉快的风暴；他每天扛着山一样的责任和巨大的压力，几乎每个醒着的小时都在工作。而且未来，能供他独享、普通人享受不到的奢侈品会越来越少——就看现在：他用的手机不比别人好，玩的电子游戏也不比大众更好，大家用的都是完全一样的产品。</p>
+      </section>
+
+      <section class="topic" id="t13">
+        <div class="topic-head"><span class="topic-no">13</span><h2>治愈衰老、登月与火星：「全民史诗级收入」</h2></div>
+        <p class="topic-sub">长寿、星际扩张与未来货币形态，马斯克给出时间表。</p>
+        <p><span class="who pool">Tim Pool 称</span>医学研究已经在做个性化血液分析，AI 只看血液数据就能提前 5、6 年发现癌症诱因；未来通过合成 RNA 和分子工程，或许能直接治愈衰老本身，让人逆转回 28 岁的样子。如果人类实现长寿又继续生育，地球不会被挤爆吗？</p>
+        <p><span class="who musk">马斯克称</span>第一，他坚信衰老在技术上是可治愈的。如果人类寿命大幅延长、衰老停止，而人们仍想生育，那正是我们必须去火星、最终去往其他恒星系统的原因——只有走向太空，才能容纳数万亿人口。</p>
+        <p><span class="who musk">马斯克称</span>关于时间表，他不喜欢立死目标，但他认为 SpaceX 很有可能在 5 到 6 年内让星舰登陆火星；最初的任务不会载人，必须先确保着陆系统万无一失。离得更近的月球方面，他希望 2028 年实现无人登月，并争取在 2028 年底实现载人登月。展望 5 到 10 年，他预测人类将迎来「全民史诗级收入」（Universal Epic Income），届时物质丰裕程度前所未有，任何人想去月球或火星都可以成行。</p>
+        <div class="fig-row">
+          <div class="fig"><span class="num">2028 年</span><span class="cap">马斯克称希望实现无人登月，年底争取载人登月</span></div>
+          <div class="fig"><span class="num">5–6 年内</span><span class="cap">马斯克称星舰登陆火星的时间预期，先行无人任务</span></div>
+          <div class="fig"><span class="num">5–10 年内</span><span class="cap">马斯克预测进入「全民史诗级收入」时代的时间窗口</span></div>
+        </div>
+        <p><span class="who musk">马斯克称</span>至于人们常说的「资本主义的历史性终结」，自由市场的本质其实很简单：以人们负担得起的价格，提供他们需要的商品和服务；这条原则在超级智能时代同样成立。不过长期来看，经济与价值的计价货币将不再是美元，而是能量与质量——就像爱因斯坦的质能方程，以瓦特和吨来计价。</p>
+        <blockquote>
+          <p class="en">"In the long run, future currency won't be the U.S. dollar, but rather measured by energy and mass — priced in watts and tons. I predict that within 5 to 10 years, humanity will enter the 'Universal Epic Income' era."</p>
+          <p class="zh">「从长期看，未来的货币不会是美元，而是以能量和质量来衡量——以瓦特和吨计价。我预测，5 到 10 年内，人类将进入『全民史诗级收入』时代。」</p>
+          <p class="attr">——马斯克（节目核心原话）</p>
+        </blockquote>
+      </section>
+
+      <section class="topic" id="t14">
+        <div class="topic-head"><span class="topic-no">14</span><h2>X 开源算法、Grok 与数据护城河</h2></div>
+        <p class="topic-sub">访谈收尾：训练数据之争，以及马斯克为什么不打扑克。</p>
+        <p><span class="who pool">Tim Pool 问</span>最后聊聊 X 和 AI 训练数据。马斯克开源了 X 的算法，Grok 似乎是唯一获准用 X 实时数据训练的模型；相比之下 OpenAI 和 Anthropic 每年要花数千万美元购买 Reddit 数据——这是不是他最大的护城河？</p>
+        <p><span class="who musk">马斯克称</span>开源算法极其重要：任何人都能拿 Claude 或 Gemini 来审查 X 的代码，指出写得不好的地方，他们再据此修复。但说实话，X 确实有独特的数据优势——全球实时事件、各国领导人的发言，这是他手里的一张王牌；不过他认为谷歌的牌更好：谷歌拥有 YouTube 这个极其庞大的视频资产，还有 Gmail。在他看来，YouTube 是 AI 训练最强的综合数据集。</p>
+        <p><span class="who pool">Tim Pool 称</span>但实际使用中，谷歌的模型完全不懂他在 YouTube 上的新闻口味，甚至建议他模仿 Mr. Beast 搞撒钱抽奖；反过来，Grok 完全读懂了他的 X 账号，能准确推送他关心的新闻、政治和文化动态。收尾他问：马斯克平时怎么放松？打德州扑克吗？</p>
+        <p><span class="who musk">马斯克称</span>他不打扑克——想打得不平庸，就得投入大量时间研究它；如果把时间浪费在扑克上，特斯拉和 SpaceX 就不会有现在的表现。最后他说，面对未来，每个人都应该尽可能保持乐观：认真想一想自己真正想要的未来是什么、希望全人类拥有什么样的未来，然后亲手去把那个未来变成现实。</p>
+      </section>
+
+      <footer>
+        <p>本页为访谈内容提炼，依据公开转录整理，非逐字全文。原视频：X 帖文 <a href="https://x.com/timcast/status/2129742690116149433/video/1?a=J5vJFNlsBVmouohallU&amp;s=46">https://x.com/timcast/status/2129742690116149433/video/1?a=J5vJFNlsBVmouohallU&amp;s=46</a>（未登录无法直接播放）；YouTube 版 <a href="https://www.youtube.com/watch?v=JtqP8AufO64">https://www.youtube.com/watch?v=JtqP8AufO64</a>。转录来源：<a href="https://coincamps.ai/flash/t35975">https://coincamps.ai/flash/t35975</a>；<a href="https://newsfilter.io/articles/the-singularity-is-here-with-elon-musk-thestreet-inc-fbf894ac8aef58419d6931f3ee6bc2f7/transcript">https://newsfilter.io/articles/the-singularity-is-here-with-elon-musk-thestreet-inc-fbf894ac8aef58419d6931f3ee6bc2f7/transcript</a>；<a href="https://news.futunn.com/en/post/1006641572/conversation-with-elon-musk-i-m-not-endorsing-bitcoin-but?futusource=news_topic_page&amp;lang=en-us&amp;level=0&amp;global_content=%7B%22promote_content%22%3A%22nn%3A1006641572%22%7D">https://news.futunn.com/en/post/1006641572/conversation-with-elon-musk-i-m-not-endorsing-bitcoin-but?futusource=news_topic_page&amp;lang=en-us&amp;level=0&amp;global_content=%7B%22promote_content%22%3A%22nn%3A1006641572%22%7D</a>。文中英文原话引自上述转录，中文为译文；各来源转录个别词句有出入，提炼时以多源一致的内容为准。</p>
+      </footer>
+
+    </div>
+  </body>
+</html>
