@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>国富论与货币本质 — 五集提炼与 Crypto 衔接</title>
+<style>
+  :root{
+    --bg:#f4f7f5;
+    --bg2:#ffffff;
+    --ink:#1a2420;
+    --ink2:#4a5a53;
+    --ink3:#71827a;
+    --line:#d8e2dc;
+    --mint:#0f9d7a;
+    --mint-deep:#0a7a5f;
+    --mint-soft:#e2f4ec;
+    --mint-soft2:#eef8f3;
+    --amber:#b7791f;
+    --amber-soft:#fdf3dd;
+    --rose:#b4534a;
+    --rose-soft:#fbecea;
+    --card:#ffffff;
+    --shadow:0 1px 3px rgba(20,50,40,.06),0 8px 28px rgba(20,50,40,.05);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#121a17;
+      --bg2:#18221e;
+      --ink:#e8f0ec;
+      --ink2:#b6c6bf;
+      --ink3:#8aa198;
+      --line:#2a3a34;
+      --mint:#3ec9a3;
+      --mint-deep:#3ec9a3;
+      --mint-soft:#1d2f29;
+      --mint-soft2:#182824;
+      --amber:#e0aa4e;
+      --amber-soft:#2c2618;
+      --rose:#e08a82;
+      --rose-soft:#2e2220;
+      --card:#18221e;
+      --shadow:0 1px 3px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--mint-deep);text-underline-offset:3px;word-break:break-all}
+  a:hover{text-decoration-thickness:2px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  /* ---------- top ---------- */
+  .topbar{
+    background:var(--bg2);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{padding-top:28px;padding-bottom:24px}
+  .series-line{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    font-size:13px;color:var(--ink2);letter-spacing:.02em;
+  }
+  .series-line .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);flex:none}
+  h1{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(30px,6vw,44px);
+    line-height:1.25;font-weight:700;margin:12px 0 10px;letter-spacing:.01em;
+  }
+  h1 .thin{font-weight:400;color:var(--mint-deep)}
+  .lede{font-size:16.5px;color:var(--ink2);margin:0;max-width:42em}
+  .lede strong{color:var(--ink);font-weight:600}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;
+    font-size:13.5px;color:var(--ink3);
+  }
+  .meta-row b{color:var(--ink2);font-weight:600}
+
+  /* ---------- nav ---------- */
+  nav.chapters{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg2) 92%,transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.chapters .wrap{
+    display:flex;flex-wrap:wrap;gap:4px;padding-top:8px;padding-bottom:8px;
+  }
+  nav.chapters a{
+    flex:none;text-decoration:none;color:var(--ink2);
+    font-size:14px;padding:8px 12px;border-radius:999px;min-height:36px;
+    display:inline-flex;align-items:center;
+  }
+  nav.chapters a:hover{background:var(--mint-soft);color:var(--ink)}
+  nav.chapters a.active{background:var(--mint);color:#fff;font-weight:600}
+  @media (prefers-color-scheme: dark){ nav.chapters a.active{color:#0d1512} }
+
+  main .wrap{padding-top:8px;padding-bottom:56px}
+
+  /* ---------- notes ---------- */
+  .note{
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--bg2);padding:16px 18px;margin:22px 0 8px;
+    font-size:14.5px;color:var(--ink2);
+  }
+  .note b{color:var(--ink)}
+  .note.amber{background:var(--amber-soft);border-color:transparent}
+  .note.amber b{color:var(--amber)}
+
+  /* ---------- episode ---------- */
+  section.ep{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);
+    padding:26px 26px 22px;margin:26px 0;
+  }
+  @media (max-width:560px){ section.ep{padding:20px 18px 16px} }
+  .ep-head{display:flex;gap:16px;align-items:flex-start}
+  .ep-no{
+    flex:none;width:52px;height:52px;border-radius:14px;
+    background:var(--mint-soft);color:var(--mint-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Songti SC","STSong",serif;font-size:24px;font-weight:700;
+  }
+  .ep-head h2{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(20px,4.5vw,25px);line-height:1.4;margin:2px 0 4px;font-weight:700;
+  }
+  .ep-meta{font-size:13px;color:var(--ink3)}
+  .ep-meta a{font-size:12.5px}
+  .ep-theme{
+    margin:16px 0 4px;padding:12px 16px;border-radius:12px;
+    background:var(--mint-soft2);font-size:15px;
+  }
+  .ep-theme .lab{font-size:12px;letter-spacing:.12em;color:var(--mint-deep);font-weight:700;display:block;margin-bottom:2px}
+  h3.sub{
+    font-size:15px;font-weight:700;margin:20px 0 6px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h3.sub::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--mint);flex:none}
+  section.ep p{margin:6px 0;color:var(--ink)}
+  section.ep p.dim, section.ep li.dim{color:var(--ink2)}
+  section.ep ul{margin:6px 0 6px;padding-left:1.25em}
+  section.ep li{margin:5px 0}
+  section.ep li::marker{color:var(--mint)}
+  .attr{color:var(--ink3);font-size:.92em}
+  .terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .terms span{
+    font-size:12.5px;padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--ink2);background:var(--bg2);
+  }
+  blockquote{
+    margin:14px 0;padding:4px 0 4px 16px;
+    border-left:3px solid var(--amber);
+    color:var(--ink2);font-size:15px;
+  }
+  blockquote b{color:var(--ink)}
+
+  /* fourfold table -> stacked cards on phone */
+  .fourfold{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
+  @media (max-width:560px){ .fourfold{grid-template-columns:1fr} }
+  .fourfold div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2)}
+  .fourfold b{display:block;font-size:14.5px;margin-bottom:2px}
+  .fourfold p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.6}
+
+  /* ---------- bridge sections ---------- */
+  section.bridge{
+    margin:34px 0 0;
+  }
+  .bridge-head{margin-bottom:6px}
+  .bridge-head .k{
+    font-size:13px;color:var(--mint-deep);font-weight:700;letter-spacing:.06em;
+  }
+  .bridge-head h2{
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;
+    font-size:clamp(24px,5vw,32px);margin:4px 0 6px;line-height:1.35;
+  }
+  .bridge-head p{color:var(--ink2);margin:0;max-width:44em}
+  .panel{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:24px 26px;margin:18px 0;
+  }
+  @media (max-width:560px){ .panel{padding:18px} }
+  .panel h3{margin:0 0 8px;font-size:17px}
+  .panel p{margin:6px 0}
+  .panel ul{margin:6px 0;padding-left:1.25em}
+  .panel li{margin:5px 0}
+  .panel li::marker{color:var(--mint)}
+
+  /* timeline */
+  .steps{list-style:none;margin:14px 0 4px;padding:0;counter-reset:st}
+  .steps li{
+    position:relative;padding:0 0 20px 44px;margin:0;
+  }
+  .steps li::before{
+    counter-increment:st;content:counter(st);
+    position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;
+    background:var(--mint);color:#fff;font-size:14px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media (prefers-color-scheme: dark){ .steps li::before{color:#0d1512} }
+  .steps li::after{
+    content:"";position:absolute;left:14.5px;top:38px;bottom:2px;width:2px;background:var(--line);
+  }
+  .steps li:last-child{padding-bottom:2px}
+  .steps li:last-child::after{display:none}
+  .steps b{display:block;font-size:15.5px}
+  .steps p{margin:2px 0 0;color:var(--ink2);font-size:14.5px}
+
+  /* compare */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 4px}
+  @media (max-width:640px){ .vs{grid-template-columns:1fr} }
+  .vs .col{border-radius:14px;padding:16px 18px}
+  .vs .col.fiat{background:var(--mint-soft2);border:1px solid var(--line)}
+  .vs .col.crypto{background:var(--amber-soft);border:1px solid transparent}
+  .vs h4{margin:0 0 8px;font-size:16px}
+  .vs ul{margin:0;padding-left:1.2em;font-size:14.5px}
+  .vs li{margin:5px 0}
+  .vs .col.fiat li::marker{color:var(--mint)}
+  .vs .col.crypto li::marker{color:var(--amber)}
+
+  /* chain */
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:14px 0 6px}
+  .chain .node{
+    flex:1 1 140px;border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;background:var(--bg2);
+  }
+  .chain .node b{display:block;font-size:14.5px}
+  .chain .node p{margin:2px 0 0;font-size:13px;color:var(--ink2);line-height:1.6}
+  .chain .arr{align-self:center;color:var(--ink3);font-size:18px;flex:none}
+  @media (max-width:640px){ .chain .arr{transform:rotate(90deg);margin:0 auto} .chain{flex-direction:column} .chain .node{flex:none} }
+
+  .token-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 4px}
+  @media (max-width:640px){ .token-vs{grid-template-columns:1fr} }
+  .token-vs div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg2)}
+  .token-vs .t{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;color:var(--mint-deep);font-weight:700}
+  .token-vs h4{margin:4px 0 6px;font-size:16px}
+  .token-vs p{margin:0;font-size:14.5px;color:var(--ink2)}
+
+  /* sources */
+  .sources{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+  .sources h2{font-size:18px;margin:0 0 10px;font-family:"Songti SC","STSong",serif}
+  .sources ol{margin:0;padding-left:1.4em;font-size:14px;color:var(--ink2)}
+  .sources li{margin:8px 0}
+  .sources .t{color:var(--ink);font-weight:600}
+  footer{margin-top:28px;font-size:13px;color:var(--ink3);line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="series-line"><span class="dot"></span><span>B站 · UP主「清月已经不困了」·《国富论》深度解读系列</span></div>
+    <h1>国富论与货币本质<br><span class="thin">五集提炼 · 附 Crypto 衔接</span></h1>
+    <p class="lede">本页以五集视频字幕为据，逐集提炼亚当·斯密《国富论》的核心概念，并接续第五集「钱究竟是什么」未展开的部分，把<strong>货币本质</strong>与此前讨论的 <strong>crypto（加密货币）</strong>概念链放在同一条线上对照。文中判断均注明出处：斯密原著的观点标「斯密」，UP主的解读标「UP主称／UP主指出」。</p>
+    <div class="meta-row">
+      <span><b>共 5 集</b> · 总时长约 3 小时 38 分</span>
+      <span><b>原著</b> 亚当·斯密《国民财富的性质和原因的研究》（1776）</span>
+      <span><b>译本</b> UP主选用杨敬年译本（陕西人民出版社 2011 年版）</span>
+    </div>
+  </div>
+</header>
+
+<nav class="chapters" aria-label="章节导航">
+  <div class="wrap" id="chapNav">
+    <a href="#ep1">第1集 导论</a>
+    <a href="#ep2">第2集 利己与利他</a>
+    <a href="#ep3">第3集 道德·贫富·高考</a>
+    <a href="#ep4">第4集 学历与孔乙己</a>
+    <a href="#ep5">第5集 钱是什么</a>
+    <a href="#bridge">货币与 Crypto</a>
+    <a href="#books">原版书籍</a>
+    <a href="#sources">来源</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <div class="note">
+    <b>材料说明：</b>第 1、2、4、5 集依据完整字幕提炼；<b>第 3 集无字幕轨，本页第 3 集部分为画面字幕抽样整理的提纲</b>，只列主题与要点框架，细节密度低于其余四集。第 5 集 UP主说明：原稿约 4 小时，发布版删减至 27 分 35 秒，其中财政、货币政策与 crypto 部分未发布——本页末尾的 crypto 衔接据此前讨论的概念链补齐，属对照整理，不在视频内容之内，文中已分开标注。
+  </div>
+
+  <!-- ============ EP 1 ============ -->
+  <section class="ep" id="ep1">
+    <div class="ep-head">
+      <div class="ep-no">一</div>
+      <div>
+        <h2>导论：怎样读《国富论》</h2>
+        <div class="ep-meta">44 分 22 秒 · BV1iz421Q78G<br>
+        <a href="https://www.bilibili.com/video/BV1iz421Q78G/">https://www.bilibili.com/video/BV1iz421Q78G/</a></div>
+      </div>
+    </div>
+
+    <div class="ep-theme"><span class="lab">本集主题</span>在进入具体概念之前，先交代阅读方法：这本书写于什么世界观之下、该选哪个译本、以及几个入口问题上的常见误读。</div>
+
+    <h3 class="sub">译本与文本</h3>
+    <ul>
+      <li>UP主选用<b>杨敬年译本</b>（陕西人民出版社 2011 年版）。UP主称，选用理由是该译本译文相对贴近原文表述、注释便于对照原著结构。</li>
+      <li>UP主指出，《国富论》不是格言集：单个句子脱离上下文容易被读反，需要按卷、章的论证顺序读。</li>
+    </ul>
+
+    <h3 class="sub">「斯密问题」：同情与利己是否矛盾</h3>
+    <ul>
+      <li>斯密另著有《道德情操论》，以<b>同情（sympathy）</b>为道德判断的基础；《国富论》则从人的<b>利己心</b>出发分析交换与分工。</li>
+      <li>后世把两本书的表面对立称为「斯密问题」。UP主称，两本书讨论的是不同场景下的人：前者问「人如何评判行为」，后者问「交换如何组织生产」，并非同一问题上的自相矛盾。</li>
+    </ul>
+
+    <h3 class="sub">看不见的手</h3>
+    <ul>
+      <li>出处为《国富论》<b>第四卷第二章</b>。原文语境是资本投向：个人出于自身收益与安全考虑把资本投向国内产业，其结果增加了社会总收益，尽管这并非其本意。</li>
+      <li>UP主指出，「看不见的手」在全书中出现次数很少，把它当作全书总纲、或理解为「市场自动解决一切」，都超出了原文的论述范围。</li>
+    </ul>
+
+    <h3 class="sub">政府的三个职责</h3>
+    <p>斯密在第四卷中把君主（政府）的职责归纳为三项：</p>
+    <ul>
+      <li><b>国防</b>——保护社会免受外来侵害；</li>
+      <li><b>司法</b>——设立司法体系，保护每个成员免受不公正与压迫；</li>
+      <li><b>公共工程与公共机构</b>——建设和维持那些对社会有益、但个人或少数人无利可图因而不会自发提供的设施与制度，如道路、教育等。</li>
+    </ul>
+
+    <h3 class="sub">科学分类、涌现与计划的限度</h3>
+    <ul>
+      <li><b>科学分类：</b>UP主称，斯密的写作带有 18 世纪科学分类的痕迹——先区分对象、再逐类考察，与同时代自然史的分类方法相通。</li>
+      <li><b>涌现：</b>整体秩序可以由大量个体的局部行为自发形成，不需要一个事先设计整体的人。分工、价格、产业分布在斯密的叙述中都属于这类结果。</li>
+      <li><b>计划的限度：</b>与涌现相对，UP主指出，斯密对「人自以为能像摆棋子一样安排社会」的想法持批评态度——棋子有自己的运动原则，安排者掌握的信息不足以替代分散在各人手中的具体知识。</li>
+    </ul>
+
+    <h3 class="sub">无知、愚蠢与二元论批判</h3>
+    <ul>
+      <li>UP主区分<b>无知</b>与<b>愚蠢</b>：无知是缺少信息，可以通过学习补足；愚蠢是在已有信息下仍拒绝修正判断。读书首先处理的是无知。</li>
+      <li><b>二元论批判：</b>UP主称，把问题先切成「好／坏」「利己／利他」「市场／政府」两极再站队，会遮住斯密原文中的条件与限度；本系列后续各集反复回到这一点。</li>
+    </ul>
+
+    <h3 class="sub">世界观背景：牛顿式的机械图景与不确定性</h3>
+    <ul>
+      <li>UP主指出，斯密身处牛顿力学确立权威的时代，其著作带有机械世界观的印记：把社会看作由规律支配、可拆解分析的系统。</li>
+      <li>同时 UP主提醒，社会系统与天体系统不同：个体有预期、会改变行为，因此由历史材料归纳出的「规律」带有不确定性，不能按力学公式那样外推。</li>
+    </ul>
+
+    <div class="terms"><span>科学分类</span><span>涌现</span><span>斯密问题</span><span>同情</span><span>看不见的手（第四卷第二章）</span><span>政府三职责</span><span>计划的限度</span></div>
+  </section>
+
+  <!-- ============ EP 2 ============ -->
+  <section class="ep" id="ep2">
+    <div class="ep-head">
+      <div class="ep-no">二</div>
+      <div>
+        <h2>利己与利他：动机不是二选一</h2>
+        <div class="ep-meta">46 分 53 秒 · BV1cm41167VG<br>
+        <a href="https://www.bilibili.com/video/BV1cm41167VG/">https://www.bilibili.com/video/BV1cm41167VG/</a></div>
+      </div>
+    </div>
+
+    <div class="ep-theme"><span class="lab">本集主题</span>拆解《国富论》最常被引用、也最常被误读的一组概念：利己与利他。UP主的结论是——两者不是对立标签，而是同一行为中可以同时存在的动机成分。</div>
+
+    <h3 class="sub">利己不等于自私</h3>
+    <ul>
+      <li>斯密在《国富论》第一卷中写道，人们指望从屠夫、酿酒师、面包师那里得到晚餐，并非出于他们的仁爱，而是出于他们对自身利益的关切；人们诉诸的不是对方的人道，而是对方的利己心。</li>
+      <li>UP主指出，这段话说的是<b>交换的说服方式</b>：在交易中，向对方说明「这对你有什么好处」比乞求善心更可靠。它描述的是陌生人之间大规模协作如何可能，不是对「自私」的褒奖。</li>
+      <li><b>利己与自私的区别</b>（UP主称）：利己是关切自身利益，是中性的动机事实；自私是只顾自身利益、不顾他人正当权益，带有价值评判。把两者等同，是后续许多误读的起点。</li>
+    </ul>
+
+    <h3 class="sub">利他的构成：同情与声誉</h3>
+    <ul>
+      <li>UP主把日常所说的「利他」拆为至少两条来源：一是《道德情操论》意义上的<b>同情</b>——设身处地感受他人处境而产生的行动倾向；二是<b>声誉</b>——希望被他人认可、愿意维持可信形象而产生的约束与动力。</li>
+      <li>两条来源都不需要假设人性纯粹无私：声誉本身就连着行为者自身的长远利益。</li>
+    </ul>
+
+    <h3 class="sub">动机混合</h3>
+    <ul>
+      <li>UP主称，现实行为的动机通常是混合的：同一笔交易里可以同时有赚钱的考虑、维持口碑的考虑和对熟客的情分。分析一个行为时问「哪种成分占多大比重、在什么条件下起作用」，比给它贴单一标签更接近斯密的写法。</li>
+      <li>由此回到第 1 集的「斯密问题」：同情与利己在斯密那里本就是同一套人性描述的两个侧面，对立是后人标签化的产物。</li>
+    </ul>
+
+    <h3 class="sub">鱼群类比：没有指挥者的秩序</h3>
+    <ul>
+      <li>UP主以<b>鱼群</b>作类比：每条鱼只对相邻同伴的位置作出简单反应，整个鱼群却呈现出转向、聚散等整体形态，没有一条鱼在指挥全局。</li>
+      <li>类比对应第 1 集的<b>涌现</b>：市场价格、行业分布这类整体结果，可以由大量个体各自追逐自身利益的局部行为汇成，不需要预先存在的总设计者；但类比只说明「秩序可以无设计者」，不说明「任何自发结果都好」——这是 UP主反复加注的限度。</li>
+    </ul>
+
+    <div class="terms"><span>利己 ≠ 自私</span><span>同情</span><span>声誉</span><span>动机混合</span><span>二元标签的局限</span><span>鱼群涌现</span></div>
+  </section>
+
+  <!-- ============ EP 3 ============ -->
+  <section class="ep" id="ep3">
+    <div class="ep-head">
+      <div class="ep-no">三</div>
+      <div>
+        <h2>道德、贫富与高考红利（提纲）</h2>
+        <div class="ep-meta">77 分 45 秒 · BV1fF4m1A7CZ<br>
+        <a href="https://www.bilibili.com/video/BV1fF4m1A7CZ/">https://www.bilibili.com/video/BV1fF4m1A7CZ/</a></div>
+      </div>
+    </div>
+
+    <div class="note amber" style="margin-top:16px"><b>本集说明：</b>第 3 集无字幕轨，以下内容为画面字幕抽样整理的提纲，只保留主题结构与概念清单，未按完整口播逐段提炼。</div>
+
+    <div class="ep-theme"><span class="lab">本集主题（提纲）</span>把前两集的框架用到三个具体议题上：道德评判与财富的关系、贫富差距的成因层次、以及「高考红利」作为一种制度性收益的分配。</div>
+
+    <h3 class="sub">外部性</h3>
+    <ul>
+      <li class="dim">一个人的行为对未参与交易的第三方产生影响、而这部分影响未计入价格，即外部性。提纲中以此概念讨论：只看交易双方得失得出的结论，会漏掉第三方承担的成本或获得的收益。</li>
+    </ul>
+
+    <h3 class="sub">边际效用与货币的边际效用</h3>
+    <ul>
+      <li class="dim"><b>边际效用：</b>多消费一单位物品带来的满足增量随数量增加而递减。</li>
+      <li class="dim"><b>货币的边际效用：</b>同一笔钱对不同收入者价值不同——收入越低，单位货币的边际效用越高。提纲中以此讨论贫富与道德评判：同样的金额、同样的行为，放在不同的收入位置上衡量，结果不同。</li>
+    </ul>
+
+    <h3 class="sub">物品的四种分类</h3>
+    <div class="fourfold">
+      <div><b>必需品</b><p>维持基本生存与体面生活所不可缺少的物品，范围随社会习俗而变。</p></div>
+      <div><b>便利品</b><p>非生存所必需，但能显著改善生活便利程度的物品。</p></div>
+      <div><b>奢侈品</b><p>超出便利层级、主要满足享受与显示需求的物品。</p></div>
+      <div><b>有害／无益品</b><p>消费带来净损害或无实际效用的物品，讨论中与税收、管制议题相连。</p></div>
+    </div>
+    <p class="dim">提纲要点：分类的用途在于区分政策与评判的对象——对必需品与奢侈品课以同样的负担，按货币边际效用衡量并不等值。</p>
+
+    <h3 class="sub">高考红利</h3>
+    <ul>
+      <li class="dim">提纲所指：特定年代通过高考进入大学的人群，除个人努力外，还分享了此后数十年经济增长、学历稀缺与行业扩张带来的整体性收益，这部分收益称为「红利」。</li>
+      <li class="dim">讨论落点：把一代人的结果全部归因于个人品德或全部归因于时代，都漏掉了另一半；此议题与下一集「学历贬值」前后衔接——红利随学历供给增加而摊薄。</li>
+    </ul>
+
+    <div class="terms"><span>外部性</span><span>边际效用</span><span>货币的边际效用</span><span>物品四分类</span><span>高考红利</span></div>
+  </section>
+
+  <!-- ============ EP 4 ============ -->
+  <section class="ep" id="ep4">
+    <div class="ep-head">
+      <div class="ep-no">四</div>
+      <div>
+        <h2>学历不值钱与孔乙己的长衫</h2>
+        <div class="ep-meta">21 分 05 秒 · BV1cB4reVEUG<br>
+        <a href="https://www.bilibili.com/video/BV1cB4reVEUG/">https://www.bilibili.com/video/BV1cB4reVEUG/</a></div>
+      </div>
+    </div>
+
+    <div class="ep-theme"><span class="lab">本集主题</span>「学历不值钱了」与「脱不下孔乙己的长衫」是同一现象的两种说法。UP主用信号、人力资本、分工与沉没成本四个概念拆解它。</div>
+
+    <h3 class="sub">学历贬值：先分清贬的是什么</h3>
+    <ul>
+      <li>UP主指出，学历的价值由两部分构成：<b>人力资本</b>——教育实际增加的知识与技能；<b>信号</b>——文凭向雇主传递的筛选信息，证明持有者通过了某种选拔。</li>
+      <li>当大学扩招、毕业生数量大幅增加，文凭作为信号的<b>稀缺性下降</b>：同样的岗位收到更多同等学历应聘者，单个文凭能换到的议价随之下降。贬值首先发生在信号部分。</li>
+      <li>UP主称，这不等于「读书无用」：人力资本部分是否贬值，取决于所学技能与市场需求的匹配程度，与文凭信号是两个问题。</li>
+    </ul>
+
+    <h3 class="sub">分工与需求匹配</h3>
+    <ul>
+      <li>回到斯密的分工框架：分工的深度受市场范围限制，岗位结构由需求决定。毕业生供给集中涌向少数热门行业时，错配表现为「有文凭找不到对口岗位」，而不是社会不再需要技能。</li>
+      <li>UP主指出，把结构性错配讲成个人「眼高手低」，与第 3 集讨论贫富时犯的是同一种归因错误。</li>
+    </ul>
+
+    <h3 class="sub">孔乙己的长衫与沉没成本</h3>
+    <ul>
+      <li>「长衫」在讨论中指与学历绑定的身份预期：读过大学，便只接受与该身份相称的工作与收入。</li>
+      <li><b>沉没成本：</b>已经付出且不可收回的成本（多年学费与时间）不应决定下一步选择；但 UP主指出，沉没成本之所以难放下，不只是算错账——身份预期里还包含家庭投入、同辈比较与自我认同，这些是真实的心理与社会成本，不能用一句「理性一点」消解。</li>
+      <li>UP主的落点：讨论这一议题时，区分「文凭信号贬值」「技能需求错配」「身份预期调整」三层，比归结为某一方的道德问题更接近事实结构。</li>
+    </ul>
+
+    <div class="terms"><span>学历贬值</span><span>信号</span><span>人力资本</span><span>分工与市场范围</span><span>需求匹配</span><span>沉没成本</span></div>
+  </section>
+
+  <!-- ============ EP 5 ============ -->
+  <section class="ep" id="ep5">
+    <div class="ep-head">
+      <div class="ep-no">五</div>
+      <div>
+        <h2>钱究竟是什么</h2>
+        <div class="ep-meta">27 分 35 秒 · BV1PHzBYDELt<br>
+        <a href="https://www.bilibili.com/video/BV1PHzBYDELt/">https://www.bilibili.com/video/BV1PHzBYDELt/</a></div>
+      </div>
+    </div>
+
+    <div class="ep-theme"><span class="lab">本集主题</span>从物物交换的困难出发，追踪货币的形态演变，最后落到定义：钱不是某种材料，而是一种社会关系。UP主说明，本集原稿约 4 小时，财政、货币政策与 crypto 部分在发布版中删去。</div>
+
+    <h3 class="sub">起点：物物交换与双重巧合</h3>
+    <ul>
+      <li>物物交换要求<b>需求的双重巧合</b>：想换出猎物的人，必须恰好遇上持有他所需之物、且正好需要猎物的人。交换规模越大，这种巧合越难凑齐。</li>
+      <li>分工越深，交换越频繁，双重巧合的成本越高——货币的出现是对这一成本的回应，斯密在《国富论》第一卷第四章的叙述与此一致：人们自发留存一种大家都不拒绝的中间物。</li>
+    </ul>
+
+    <h3 class="sub">形态演变：从商品货币到法币</h3>
+    <ol class="steps">
+      <li><b>商品货币</b><p>牲畜、盐、贝壳、金属等本身有使用价值、又被普遍接受充当交换媒介的商品。金属因可分割、可久存、可标准化而胜出。</p></li>
+      <li><b>铸币</b><p>由权威机构在金属上加盖印记，证明成色与重量，省去每次交换时的称量与验质。</p></li>
+      <li><b>纸币与信用货币</b><p>票据先是金属的收据，凭发行者的信用流通；流通范围扩大后，票据本身成为交换媒介，与实物储备逐步脱钩。</p></li>
+      <li><b>法定货币（法币）</b><p>由国家以法律规定为货币、自身无对应商品价值的货币。其被接受的基础不在材料，而在发行秩序与使用网络，见下节。</p></li>
+    </ol>
+
+    <h3 class="sub">货币的三个职能</h3>
+    <ul>
+      <li><b>交换媒介</b>——充当交易的中间物，消除双重巧合的要求；</li>
+      <li><b>价值尺度（记账单位）</b>——用统一单位标示不同物品的价格，使价值可以比较与计算；</li>
+      <li><b>价值贮藏</b>——把当前的购买力保存到未来使用。</li>
+    </ul>
+    <p class="dim">UP主指出，判断一样东西「是不是钱」，看的是它在多大程度上实际承担这三个职能，而不是它长什么样。</p>
+
+    <h3 class="sub">本质：社会信用关系与对他人劳动的索取权</h3>
+    <blockquote>UP主给出的定义：<b>货币的本质是一种社会信用关系</b>——持有货币，等于持有一张被社会普遍承认的凭证，可以据此<b>索取他人已经付出或将要付出的劳动及其成果</b>。</blockquote>
+    <ul>
+      <li>按此定义，货币的价值不在纸张或金属本身，而在「别人愿意接受它」这一集体事实。接受网络崩解时，同样的实物立即失去货币性。</li>
+      <li>斯密的对应表述：一个人是富是贫，取决于他能支配或购买多少他人劳动——货币是这种支配权的可转让形式。</li>
+    </ul>
+
+    <h3 class="sub">税收驱动货币需求</h3>
+    <ul>
+      <li>UP主指出，法币体系中有一条具体的接受机制：<b>国家以本国货币征税</b>。每个纳税人都必须先获得法币才能完税，这为法币创造了不依赖个人偏好的基础需求。</li>
+      <li>由此，法币的信用链条是：法律规定计税与偿付单位 → 全民有持续的获取需求 → 接受网络自我维持 → 国家信用成为货币价值的锚。</li>
+    </ul>
+
+    <div class="terms"><span>双重巧合</span><span>商品货币 → 法币</span><span>交换媒介</span><span>价值尺度</span><span>价值贮藏</span><span>社会信用关系</span><span>劳动索取权</span><span>税收驱动</span></div>
+  </section>
+
+  <!-- ============ BRIDGE ============ -->
+  <section class="bridge" id="bridge">
+    <div class="bridge-head">
+      <div class="k">衔接部分 · 据此前讨论的概念链整理</div>
+      <h2>从法币到 Crypto：换了一种「被接受」的方式</h2>
+      <p>第 5 集删去了 crypto 部分。以下内容接续此前从 crypto 开始的讨论链，与第五集的货币定义对接：若货币的本质是「被普遍接受的索取凭证」，问题就变成——接受的基础可以由什么提供。</p>
+    </div>
+
+    <div class="panel">
+      <h3>两种接受基础的对照</h3>
+      <div class="vs">
+        <div class="col fiat">
+          <h4>法币：国家信用与税收</h4>
+          <ul>
+            <li>发行与规则制定：国家（中央银行与财政体系）</li>
+            <li>接受基础：法律规定 + 以法币征税形成的基础需求</li>
+            <li>账本：由银行体系与央行记账，中心化维护</li>
+            <li>规则变更：经立法与政策程序可以调整</li>
+            <li>信任对象：发行机构的信用与制度的持续性</li>
+          </ul>
+        </div>
+        <div class="col crypto">
+          <h4>Crypto：代码与分布式账本</h4>
+          <ul>
+            <li>发行与规则制定：写定在协议代码中的规则</li>
+            <li>接受基础：参与者共同运行并认可同一套规则</li>
+            <li>账本：分布式记账——账本副本由网络中众多节点共同保存与核对，无单一记账者</li>
+            <li>规则变更：需网络参与者达成共识，单方难以更改</li>
+            <li>信任对象：代码的公开性与账本的不可单方篡改性</li>
+          </ul>
+        </div>
+      </div>
+      <p class="dim" style="color:var(--ink2);font-size:14.5px">此前讨论中的对照要点：两者都是「凭证 + 接受网络」的结构，差别在担保接受的东西——一个是国家信用与税收义务，一个是代码规则与分布式账本的共同维护。</p>
+    </div>
+
+    <div class="panel">
+      <h3>Crypto 的基本构成（此前讨论链）</h3>
+      <ul>
+        <li><b>Crypto</b> 即加密货币（cryptocurrency）：以密码学技术保证发行与转移、以分布式账本记录归属的数字资产。</li>
+        <li><b>比特币（Bitcoin）：</b>总量上限写定为 <b>2100 万</b>枚，发行节奏由协议规则决定，不随发行者意志增减。</li>
+        <li><b>以太坊（Ethereum）：</b>在记账之外引入<b>智能合约</b>，使账本可以执行预先写定的程序规则。</li>
+        <li><b>稳定币（stablecoin）：</b>以与法币等资产锚定价格为目标设计的加密资产，试图保留链上结算形式、减少价格波动。</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h3>智能合约与「代码即物理」</h3>
+      <p><b>智能合约</b>是写定在链上的程序：条件满足时自动执行预先写死的规则，不需要执行环节的人工裁量。</p>
+      <div class="chain">
+        <div class="node"><b>去中心化分布式记账</b><p>账本由众多节点共同保存、互相核对，没有单一机构掌管总账。</p></div>
+        <span class="arr">→</span>
+        <div class="node"><b>Code is law（代码即法律）</b><p>规则以代码形式部署后，按代码执行；争议处理也回到代码文本本身。</p></div>
+        <span class="arr">→</span>
+        <div class="node"><b>代码即物理</b><p>此前讨论中的表述（原话）：规则部署后像自然规律一样运转——无例外、无客服；例如私钥丢失，资产即永久锁定，无人能破例找回。</p></div>
+      </div>
+      <p style="font-size:14.5px;color:var(--ink2)">此前讨论中的对照：智能合约把「规则的执行」从机构移到代码，对应第 1 集所述「计划的限度」的另一面——规则写死后按代码执行、不可通融；情况多变、写不全的规则一旦写死，其中的错误也会被自动执行到底。</p>
+    </div>
+
+    <div class="panel">
+      <h3>两个 Token：同名，不同物</h3>
+      <div class="token-vs">
+        <div>
+          <div class="t">CRYPTO · TOKEN</div>
+          <h4>资产凭证</h4>
+          <p>区块链上表示某种资产或权益的凭证：可以代表货币单位、股份式权益、某件物品的所有权记录等。其核心是「凭证」——指向某种可索取的价值，与第 5 集「货币是对他人劳动的索取权」是同一种结构。</p>
+        </div>
+        <div>
+          <div class="t">AI · TOKEN</div>
+          <h4>文本碎片计量单位</h4>
+          <p>语言模型处理文本时的最小计量单位：一段文字被切分为若干 token，模型按 token 读取与生成，用量计费也以 token 计。其核心是「计量」——与资产、权益无关，只是文本长度的度量衡。</p>
+        </div>
+      </div>
+      <p style="font-size:14.5px;color:var(--ink2)">两者的共同点仅在名称：一个是价值凭证，一个是计量单位。此前讨论中已确认这一区分。</p>
+    </div>
+
+    <div class="panel">
+      <h3>整条线收束</h3>
+      <ul>
+        <li>斯密的出发点：分工需要交换，交换需要消除双重巧合，于是有了货币。</li>
+        <li>第 5 集的定义：货币的本质不是材料，而是社会信用关系——对他人劳动的可转让索取权。</li>
+        <li>法币把这份信用放在国家与税收上；crypto 尝试把同一结构放在代码与分布式账本上；智能合约则把规则的执行本身自动化。</li>
+        <li>UP主在第 5 集删减说明中表示，财政、货币政策与 crypto 的展开原在 4 小时原稿之内，发布版未包含——上述衔接为概念链的对照整理，不冒充视频原述。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ BOOKS ============ -->
+  <div class="sources" id="books">
+    <h2>原版书籍</h2>
+    <ol>
+      <li><span class="t">英文原版</span>：Adam Smith, <i>An Inquiry into the Nature and Causes of the Wealth of Nations</i>（1776），Project Gutenberg 免费电子书<br><a href="https://www.gutenberg.org/ebooks/3300">https://www.gutenberg.org/ebooks/3300</a></li>
+      <li><span class="t">中文译本（郭大力、王亚南译）</span>豆瓣条目<br><a href="https://book.douban.com/subject/1261560/">https://book.douban.com/subject/1261560/</a></li>
+      <li><span class="t">商务印书馆</span>郭大力、王亚南译本页<br><a href="https://www.cp.com.cn/book/7-100-00500-0_69.html">https://www.cp.com.cn/book/7-100-00500-0_69.html</a></li>
+      <li><span class="t">杨敬年译本</span>：陕西人民出版社 2011 年版，为 UP主在本系列中所用译本。</li>
+    </ol>
+  </div>
+
+  <!-- ============ SOURCES ============ -->
+  <div class="sources" id="sources">
+    <h2>来源 · 五集视频（B站）</h2>
+    <ol>
+      <li><span class="t">第 1 集 · 导论</span>（44:22）<br><a href="https://www.bilibili.com/video/BV1iz421Q78G/">https://www.bilibili.com/video/BV1iz421Q78G/</a></li>
+      <li><span class="t">第 2 集 · 利己与利他</span>（46:53）<br><a href="https://www.bilibili.com/video/BV1cm41167VG/">https://www.bilibili.com/video/BV1cm41167VG/</a></li>
+      <li><span class="t">第 3 集 · 道德、贫富与高考红利</span>（77:45，本页为画面字幕抽样提纲）<br><a href="https://www.bilibili.com/video/BV1fF4m1A7CZ/">https://www.bilibili.com/video/BV1fF4m1A7CZ/</a></li>
+      <li><span class="t">第 4 集 · 学历不值钱与孔乙己的长衫</span>（21:05）<br><a href="https://www.bilibili.com/video/BV1cB4reVEUG/">https://www.bilibili.com/video/BV1cB4reVEUG/</a></li>
+      <li><span class="t">第 5 集 · 钱究竟是什么</span>（27:35）<br><a href="https://www.bilibili.com/video/BV1PHzBYDELt/">https://www.bilibili.com/video/BV1PHzBYDELt/</a></li>
+    </ol>
+    <footer>
+      UP主：清月已经不困了 · 系列：《国富论》深度解读。原著：亚当·斯密《国民财富的性质和原因的研究》（1776），本系列选用杨敬年译本。本页为字幕提炼与概念对照整理：逐集部分据视频字幕，判断归属已在文中标注；「货币与 Crypto」一节据此前讨论的概念链整理，其中第 5 集未发布的财政、货币政策与 crypto 内容不在视频范围之内。
+    </footer>
+  </div>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#chapNav a'));
+  var map = links.map(function(a){ return { a:a, el:document.querySelector(a.getAttribute('href')) }; }).filter(function(x){ return x.el; });
+  function onScroll(){
+    var y = window.scrollY + 120, cur = null;
+    map.forEach(function(x){ if (x.el.offsetTop <= y) cur = x; });
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if (cur) cur.a.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
